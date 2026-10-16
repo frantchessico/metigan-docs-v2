@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audiences · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="api" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="api-audiences" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 1100px">
+        <nav aria-label="Breadcrumb" class="crumb">API reference <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Audiences</span></nav>
+        <h1 class="h1"><span class="silver">Audiences</span></h1>
+        <p class="lead">Lists of contacts you email together. Guide: <a href="Audiences.dc.html" class="lk">Audiences</a>.</p>
+
+        <section class="sec" id="create" style="margin-top: 36px">
+          <h2>Create an audience</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/audiences</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Answers <span class="ic">201</span> with the audience and its <span class="ic">count</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">name</span><span class="pt">string</span><span class="req">required</span><p class="pd">A name you will recognise.</p></div><div class="param"><span class="pn">description</span><span class="pt">string</span><p class="pd">What it is for.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/audiences \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"name": "Newsletter", "description": "Monthly product news"}'</span></pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">201</span></div>
+<pre class="code sm">{
+  <span class="w">"_id"</span>: <span class="s">"69f2…"</span>,
+  <span class="w">"name"</span>: <span class="s">"Newsletter"</span>,
+  <span class="w">"description"</span>: <span class="s">"Monthly product news"</span>,
+  <span class="w">"createdAt"</span>: <span class="s">"2026-10-01T12:00:00.000Z"</span>,
+  <span class="w">"updatedAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>,
+  <span class="w">"count"</span>: <span class="v">0</span>
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="list">
+          <h2>List audiences</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/audiences</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">One page of audiences, each with its <span class="ic">count</span>. Search by name with <span class="ic">GET /api/audiences/search?q=</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Query</p><div style="margin-top: 4px"><div class="param"><span class="pn">page</span><span class="pt">integer</span><p class="pd">Default 1.</p></div><div class="param"><span class="pn">limit</span><span class="pt">integer</span><p class="pd">Page size.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl https://api.metigan.io/api/audiences?page=1 \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="get">
+          <h2>Get an audience</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/audiences/{id}</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">The audience and a page of its contacts.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Path</p><div style="margin-top: 4px"><div class="param"><span class="pn">id</span><span class="pt">string</span><span class="req">required</span><p class="pd">The audience id.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span></div>
+<pre class="code sm">{
+  <span class="w">"_id"</span>: <span class="s">"69f2…"</span>,
+  <span class="w">"name"</span>: <span class="s">"Newsletter"</span>,
+  <span class="w">"description"</span>: <span class="s">"Monthly product news"</span>,
+  <span class="w">"createdAt"</span>: <span class="s">"2026-10-01T12:00:00.000Z"</span>,
+  <span class="w">"updatedAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>,
+  <span class="w">"count"</span>: <span class="v">1240</span>,
+  <span class="w">"contacts"</span>: [
+    {
+      <span class="w">"_id"</span>: <span class="s">"6a1f…"</span>,
+      <span class="w">"email"</span>: <span class="s">"ana@client.com"</span>,
+      <span class="w">"status"</span>: <span class="s">"subscribed"</span>
+    }
+  ]
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="update">
+          <h2>Update an audience</h2>
+          <div class="ep"><span class="m put">PATCH</span>https://api.metigan.io<b>/api/audiences/{id}</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Rename it or change its description. <span class="ic">PUT</span> works the same way. <span class="ic">DELETE</span> on this path deletes it.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">name</span><span class="pt">string</span><p class="pd">New name.</p></div><div class="param"><span class="pn">description</span><span class="pt">string</span><p class="pd">New description.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">PATCH</span> https://api.metigan.io/api/audiences/69f2… \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"name": "Monthly newsletter"}'</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="stats">
+          <h2>Audience stats</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/audiences/{id}/stats</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Contacts by status. For the total alone, <span class="ic">GET /api/audiences/{id}/count</span> returns <span class="ic">{ "count": … }</span>.</p></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span></div>
+<pre class="code sm">{
+  <span class="w">"audienceId"</span>: <span class="s">"69f2…"</span>,
+  <span class="w">"name"</span>: <span class="s">"Newsletter"</span>,
+  <span class="w">"total"</span>: <span class="v">1240</span>,
+  <span class="w">"subscribed"</span>: <span class="v">1180</span>,
+  <span class="w">"unsubscribed"</span>: <span class="v">41</span>,
+  <span class="w">"pending"</span>: <span class="v">0</span>,
+  <span class="w">"bounced"</span>: <span class="v">16</span>,
+  <span class="w">"complained"</span>: <span class="v">3</span>,
+  <span class="w">"growthRate"</span>: <span class="v">4.2</span>,
+  <span class="w">"subscriptionRate"</span>: <span class="s">"95.16"</span>
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="merge">
+          <h2>Merge audiences</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/audiences/merge</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Moves every contact from the source into the target, then deletes the source. Answers with the target audience.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">sourceAudienceId</span><span class="pt">string</span><span class="req">required</span><p class="pd">Emptied and deleted.</p></div><div class="param"><span class="pn">targetAudienceId</span><span class="pt">string</span><span class="req">required</span><p class="pd">Receives the contacts.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/audiences/merge \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"sourceAudienceId": "6a00…", "targetAudienceId": "69f2…"}'</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="duplicate">
+          <h2>Duplicate an audience</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/audiences/{id}/duplicate</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Copies the audience and its contacts. Answers <span class="ic">201</span> with the copy.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">name</span><span class="pt">string</span><p class="pd">Name of the copy.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/audiences/69f2…/duplicate \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"name": "Newsletter (copy)"}'</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="clean">
+          <h2>Clean an audience</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/audiences/{id}/clean</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Deletes the contacts that unsubscribed or bounced.</p></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/audiences/69f2…/clean \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span></pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span></div>
+<pre class="code sm">{
+  <span class="w">"removed"</span>: <span class="v">57</span>
+}</pre></div></div>
+          </div>
+        </section>
+
+        <div class="pager"><a href="ApiContacts.dc.html">← Contacts</a><a href="ApiTemplates.dc.html">Templates →</a></div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

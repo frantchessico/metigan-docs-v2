@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API reference · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="api" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="api" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 860px">
+        <nav aria-label="Breadcrumb" class="crumb">API reference <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Overview</span></nav>
+        <h1 class="h1"><span class="silver">API reference</span></h1>
+        <p class="lead">A JSON API over HTTPS. Every SDK calls these same routes.</p>
+
+        <h2 class="h2" id="base">Base URL</h2>
+        <div class="ep"><span class="m get" style="min-width: 0">HTTPS</span>https://api.metigan.io</div>
+        <p class="p">Send and receive JSON (<span class="ic">Content-Type: application/json</span>). Dates are ISO 8601 in UTC.</p>
+
+        <h2 class="h2" id="auth">Authentication</h2>
+        <p class="p">Put an API key in the <span class="ic">X-API-Key</span> header. Create keys in the dashboard under <b style="font-weight: 500; color: #FFFFFF">API keys</b>; each belongs to one workspace.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 30%">Access</th><th>Can call</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip vi">Full access</span></td><td>Every route.</td></tr>
+              <tr><td><span class="chip gr">Sending access</span></td><td><span class="ic">/api/email/send</span>, <span class="ic">/api/transactional/send</span>, <span class="ic">/api/otp/send</span> and <span class="ic">/api/logs</span>. Anything else answers <span class="ic">403</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p">More in <a href="Auth.dc.html" class="lk">Authentication</a>.</p>
+
+        <h2 class="h2" id="errors">Errors</h2>
+        <p class="p">Errors use the HTTP status and a JSON body with a short <span class="ic">error</span>, and often a <span class="ic">message</span> and a <span class="ic">code</span> you can show or log.</p>
+        <div class="split" style="grid-template-columns: minmax(0, 1fr) minmax(0, 400px)">
+          <div class="card" style="overflow: hidden">
+            <table class="err" style="width: 100%; border-collapse: collapse">
+              <tbody>
+                <tr><td style="width: 72px"><span class="sc amb">400</span></td><td>A field is missing or invalid.</td></tr>
+                <tr><td><span class="sc amb">401</span></td><td>No API key was sent.</td></tr>
+                <tr><td><span class="sc bad">403</span></td><td>The key is invalid, can't call this route, or the sender's domain isn't verified.</td></tr>
+                <tr><td><span class="sc amb">404</span></td><td>The resource doesn't exist in this workspace.</td></tr>
+                <tr><td><span class="sc amb">409</span></td><td>A conflict, like a slug in use or a retry still running.</td></tr>
+                <tr><td><span class="sc bad">429</span></td><td>Too many requests, or a plan limit was reached.</td></tr>
+                <tr><td><span class="sc bad">5xx</span></td><td>Something failed on our side. Retry with the same idempotency key.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div class="bar"><span class="tab on"><span class="sc bad" style="height: 18px; padding: 0 6px; margin-right: 6px">403</span>Example</span></div>
+<pre class="code sm">{
+  <span class="s">"success"</span>: <span class="k">false</span>,
+  <span class="s">"error"</span>: <span class="s">"Domain not verified"</span>,
+  <span class="s">"code"</span>: <span class="s">"domain_not_verified"</span>,
+  <span class="s">"message"</span>: <span class="s">"The domain acme.com is not
+    verified in this account. …"</span>
+}</pre>
+          </div>
+        </div>
+
+        <h2 class="h2" id="limits">Rate limits</h2>
+        <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div class="card stat"><span class="num">100 / s</span><span class="lbl">requests per workspace</span></div>
+          <div class="card stat"><span class="num">Separate</span><span class="lbl">budget for sending routes</span></div>
+        </div>
+        <p class="p">Every response says where you stand. Past the limit you get <span class="ic">429</span> with <span class="ic">code: "rate_limited"</span>; wait the seconds in <span class="ic">Retry-After</span>.</p>
+        <div class="card" style="margin-top: 16px; overflow: hidden">
+<pre class="code">X-RateLimit-Limit: <span class="v">100</span>
+X-RateLimit-Remaining: <span class="v">97</span>
+X-RateLimit-Reset: <span class="v">1</span>          <span class="c"># seconds until it refills</span>
+Retry-After: <span class="v">1</span>          <span class="c"># only on 429</span></pre>
+        </div>
+
+        <h2 class="h2" id="idem">Idempotency</h2>
+        <p class="p">Send routes accept an <span class="ic">Idempotency-Key</span> header (or an <span class="ic">idempotencyKey</span> field). A retry with the same key doesn't send again: you get the first response back, marked <span class="ic">Idempotent-Replayed: true</span>, for 24 hours.</p>
+        <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>Reusing a key with a different body answers <span class="ic">422</span>. A retry while the first request is still running answers <span class="ic">409</span>.</span></div>
+
+        <h2 class="h2" id="endpoints">Endpoints</h2>
+        <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <a href="ApiSend.dc.html" class="card" style="padding: 20px"><b style="font-weight: 500">Email</b><p class="pd">Send, transactional, OTP, and look up one email.</p></a>
+          <a href="ApiContacts.dc.html" class="card" style="padding: 20px"><b style="font-weight: 500">Contacts</b><p class="pd">Create, list, update, tag, import and export.</p></a>
+          <a href="ApiAudiences.dc.html" class="card" style="padding: 20px"><b style="font-weight: 500">Audiences</b><p class="pd">Create, stats, merge, duplicate and clean.</p></a>
+          <a href="ApiTemplates.dc.html" class="card" style="padding: 20px"><b style="font-weight: 500">Templates</b><p class="pd">List templates and get one by id.</p></a>
+          <a href="ApiForms.dc.html" class="card" style="padding: 20px"><b style="font-weight: 500">Forms</b><p class="pd">Create, publish, analytics and submissions.</p></a>
+          <a href="Webhooks.dc.html" class="card" style="padding: 20px"><b style="font-weight: 500">Webhooks</b><p class="pd">13 events, signed with HMAC-SHA256.</p></a>
+        </div>
+
+        <div class="pager"><a href="Statuses.dc.html">← Email statuses</a><a href="ApiSend.dc.html">Send an email →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#base" class="toc-a on">Base URL</a><a href="#auth" class="toc-a">Authentication</a><a href="#errors" class="toc-a">Errors</a><a href="#limits" class="toc-a">Rate limits</a><a href="#idem" class="toc-a">Idempotency</a><a href="#endpoints" class="toc-a">Endpoints</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

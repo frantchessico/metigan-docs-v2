@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Domains &amp; senders · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.mono{font-family:'JetBrains Mono',monospace}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500}
+.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.bad{background:rgba(248,113,113,.12);color:#FCA5A5}.amb{background:rgba(251,191,36,.12);color:#FCD34D}.gr{background:rgba(255,255,255,.07);color:#D6D3E0}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.st{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.sn{width:28px;height:28px;flex:none;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED)}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="domains" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 780px">
+        <nav aria-label="Breadcrumb" class="crumb">Get started <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Domains &amp; senders</span></nav>
+        <h1 class="h1"><span class="silver">Domains &amp; senders</span></h1>
+        <p class="lead">Send from your own domain once it's verified. Until then, every account can send from <span class="ic">onboarding@metigan.io</span>.</p>
+
+        <h2 class="h2" id="shared">Start with the shared sender</h2>
+        <p class="p"><span class="ic">onboarding@metigan.io</span> works without any setup, from the API, the SDKs and SMTP. Use it to try Metigan, then switch <span class="ic">from</span> to your own address.</p>
+
+        <h2 class="h2" id="add">Add your domain</h2>
+        <div class="st"><span class="sn">1</span><p class="p" style="margin: 2px 0 0">In the dashboard, open <b style="font-weight: 500; color: #FFFFFF">Domains</b> and add the domain you send from, such as <span class="ic">yourbrand.com</span> or <span class="ic">mail.yourbrand.com</span>.</p></div>
+        <div class="st"><span class="sn">2</span><p class="p" style="margin: 2px 0 0">Add the four TXT records it shows at your DNS provider.</p></div>
+        <div class="st"><span class="sn">3</span><p class="p" style="margin: 2px 0 0">Click <b style="font-weight: 500; color: #FFFFFF">Verify</b>. Each record turns from <span class="chip amb">pending</span> to <span class="chip ok">valid</span>, and the domain is verified when all four are valid.</p></div>
+
+        <h2 class="h2" id="records">DNS records</h2>
+        <p class="p">All four are TXT records. Your dashboard shows the exact values for your domain.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 18%">Record</th><th style="width: 34%">Name</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Ownership</td><td class="mono">yourbrand.com</td><td class="mono">metigan-verification=&lt;token&gt;</td></tr>
+              <tr><td>SPF</td><td class="mono">yourbrand.com</td><td class="mono">v=spf1 include:_spf.metigan.io ~all</td></tr>
+              <tr><td>DKIM</td><td class="mono">metigan._domainkey.yourbrand.com</td><td class="mono">v=DKIM1; k=rsa; p=&lt;public key&gt;</td></tr>
+              <tr><td>DMARC</td><td class="mono">_dmarc.yourbrand.com</td><td class="mono">v=DMARC1; p=quarantine; rua=mailto:dmarc@yourbrand.com</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Already have an SPF record? Don't add a second one: add <span class="ic">include:_spf.metigan.io</span> to the one you have.</span></div>
+
+        <h2 class="h2" id="send">Send from it</h2>
+        <p class="p">Once verified, use any address on the domain as <span class="ic">from</span>. A verified domain also works in the other workspaces of the same account.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+<pre class="code"><span class="s">"from"</span>: <span class="s">"Acme &lt;orders@yourbrand.com&gt;"</span></pre>
+        </div>
+
+        <h2 class="h2" id="error">When the domain isn't verified</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="chip bad mono">403</span><span class="lbl">Response</span></div>
+<pre class="code">{
+  <span class="s">"success"</span>: <span class="k">false</span>,
+  <span class="s">"error"</span>: <span class="s">"Domain not verified"</span>,
+  <span class="s">"code"</span>: <span class="s">"domain_not_verified"</span>,
+  <span class="s">"message"</span>: <span class="s">"The domain yourbrand.com is not verified in this account. Verify it (Domains) or send from onboarding@metigan.io."</span>
+}</pre>
+        </div>
+
+        <div class="pager"><a href="Auth.dc.html">← Authentication</a><a href="Sdks.dc.html">SDKs →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#shared" class="toc-a">Shared sender</a><a href="#add" class="toc-a on">Add your domain</a><a href="#records" class="toc-a">DNS records</a><a href="#send" class="toc-a">Send from it</a><a href="#error" class="toc-a">Not verified</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

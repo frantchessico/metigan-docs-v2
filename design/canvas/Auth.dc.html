@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Authentication · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:17px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.mono{font-family:'JetBrains Mono',monospace}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500}
+.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.bad{background:rgba(248,113,113,.12);color:#FCA5A5}.amb{background:rgba(251,191,36,.12);color:#FCD34D}.vi{background:rgba(159,103,255,.18);color:#D2C0FF}.gr{background:rgba(255,255,255,.07);color:#D6D3E0}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="auth" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Get started <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Authentication</span></nav>
+        <h1 class="h1"><span class="silver">Authentication</span></h1>
+        <p class="lead">Every request carries an API key in the <span class="ic">X-API-Key</span> header. A key belongs to one workspace: what it sends, and the contacts it creates, stay in that workspace.</p>
+
+        <h2 class="h2" id="keys">API keys</h2>
+        <p class="p">Create keys in the dashboard under <b style="font-weight: 500; color: #FFFFFF">Developers → API keys</b>. A key looks like <span class="ic">mtg_live_</span> followed by 40 characters. It is shown once; afterwards the dashboard only shows its first 12 characters. Revoke a key there at any time.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">cURL</span><span class="tab">Node.js</span><span class="tab">Go</span><span class="tab">Python</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">curl https://api.metigan.io/api/audiences \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span></pre>
+        </div>
+        <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>Keep keys on your server, in an environment variable. Never ship them in a browser or mobile app.</span></div>
+
+        <h2 class="h2" id="access">Full access and sending access</h2>
+        <p class="p">Choose the access when you create the key. A key that only sends is the safest choice for an app that only sends email.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 34%">Access</th><th>What the key can call</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip vi">Full access</span></td><td>Every route: sending, contacts, audiences, templates, forms and email status.</td></tr>
+              <tr><td><span class="chip gr">Sending access</span></td><td><span class="ic">POST /api/email/send</span>, <span class="ic">POST /api/transactional/send</span>, <span class="ic">POST /api/otp/send</span> and <span class="ic">POST /api/logs</span>. Anything else answers <span class="ic">403</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h2" id="errors">Errors</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <tbody>
+              <tr><td style="width: 80px; border-top: 0"><span class="chip amb mono">401</span></td><td style="border-top: 0"><span class="ic">{"error":"No API key provided"}</span> — the header is missing or empty.</td></tr>
+              <tr><td><span class="chip bad mono">403</span></td><td><span class="ic">{"error":"Invalid API key"}</span> — the key is unknown, revoked or expired.</td></tr>
+              <tr><td><span class="chip bad mono">403</span></td><td><span class="ic">{"error":"This API key only has sending access"}</span> — a sending-access key called another route.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h2" id="limits">Rate limits</h2>
+        <p class="p">All the keys of a workspace share one budget of 100 requests per second. Sends have their own budget, shared by every workspace of the same account. Each response carries <span class="ic">X-RateLimit-Limit</span>, <span class="ic">X-RateLimit-Remaining</span> and <span class="ic">X-RateLimit-Reset</span>; a <span class="ic">429</span> adds <span class="ic">Retry-After</span>.</p>
+
+        <div class="pager"><a href="Quickstart.dc.html">← Quickstart</a><a href="Domains.dc.html">Domains &amp; senders →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#keys" class="toc-a on">API keys</a><a href="#access" class="toc-a">Full and sending access</a><a href="#errors" class="toc-a">Errors</a><a href="#limits" class="toc-a">Rate limits</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

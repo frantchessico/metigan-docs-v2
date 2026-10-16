@@ -1,0 +1,40 @@
+.pg-ApiSend a{color:inherit;text-decoration:none}
+.pg-ApiSend .page{position:relative;background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.pg-ApiSend .silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-ApiSend .card{position:relative;border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pg-ApiSend .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.pg-ApiSend .btn-p{color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(124,58,237,.6)}
+.pg-ApiSend .mono{font-family:'JetBrains Mono',monospace}
+.pg-ApiSend .ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.pg-ApiSend .lbl{font-size:12px;color:#6F6A80}
+.pg-ApiSend .tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.pg-ApiSend .tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pg-ApiSend .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A9A5B6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.pg-ApiSend .side-h{margin:22px 0 6px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6F6A80}
+.pg-ApiSend .side-a{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-size:13.5px;color:#A9A5B6}
+.pg-ApiSend .side-a.on{background:rgba(159,103,255,.12);color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pg-ApiSend .m{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;letter-spacing:.04em}
+.pg-ApiSend .m-post{background:rgba(159,103,255,.2);color:#D2C0FF}
+.pg-ApiSend .m-get{background:rgba(52,211,153,.14);color:#7EE6BE}
+.pg-ApiSend .m-patch{background:rgba(251,191,36,.14);color:#FCD34D}
+.pg-ApiSend .m-del{background:rgba(248,113,113,.14);color:#FCA5A5}
+.pg-ApiSend .p{margin:12px 0 0;font-size:15px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.pg-ApiSend .h2{margin:48px 0 0;font-size:20px;font-weight:500;letter-spacing:-0.025em;color:#FFFFFF}
+.pg-ApiSend .param{padding:18px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pg-ApiSend .pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pg-ApiSend .pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.pg-ApiSend .req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pg-ApiSend .pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.pg-ApiSend .code{margin:0;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.8;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.pg-ApiSend .k{color:#CDB8FF}
+.pg-ApiSend .s{color:#9EE6C4}
+.pg-ApiSend .c{color:#4E4A5C}
+.pg-ApiSend .w{color:#FFFFFF}
+.pg-ApiSend .chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500}
+.pg-ApiSend .ok{background:rgba(52,211,153,.12);color:#7EE6BE}
+.pg-ApiSend .bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.pg-ApiSend .amb{background:rgba(251,191,36,.12);color:#FCD34D}
+.pg-ApiSend .err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+@media (max-width:1180px){.pg-ApiSend .split{grid-template-columns:minmax(0,1fr)!important}
+.pg-ApiSend .stick{position:static!important}}
+@media (max-width:800px){.pg-ApiSend .side{display:none!important}}

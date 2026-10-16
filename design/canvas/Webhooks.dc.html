@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webhooks · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{position:relative;background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.btn-p{color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(124,58,237,.6)}
+.mono{font-family:'JetBrains Mono',monospace}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A9A5B6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.side-h{margin:22px 0 6px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6F6A80}
+.side-a{display:block;padding:7px 12px;border-radius:10px;font-size:13.5px;color:#A9A5B6}
+.side-a.on{background:rgba(159,103,255,.12);color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:56px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}
+.ev td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.ev th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.evn{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;white-space:nowrap}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.call.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="webhooks" hint-size="100%,64px"></dc-import>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="webhooks" hint-size="264px,1900px"></dc-import></div>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 780px">
+        <nav aria-label="Breadcrumb" class="lbl" style="font-size: 13px">Events <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Webhooks</span></nav>
+        <h1 style="margin: 16px 0 0; font-size: 46px; font-weight: 500; letter-spacing: -0.045em"><span class="silver">Webhooks</span></h1>
+        <p class="p" style="font-size: 17px; color: #A6A1B5">Metigan sends a signed <span class="ic">POST</span> to your server when something happens to an email, a contact or an audience — delivered, opened, bounced and more.</p>
+
+        <h2 class="h2" id="setup">Add an endpoint</h2>
+        <p class="p">In the dashboard, open <b style="font-weight: 500; color: #FFFFFF">Developers → Webhooks</b>, enter an HTTPS URL and choose the events. You get a signing secret for that endpoint. Failed deliveries are retried automatically, and every attempt shows in the dashboard.</p>
+
+        <h2 class="h2" id="events">Event types</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="ev" style="width: 100%; border-collapse: collapse">
+            <thead><tr><th>Event</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td class="evn">email.sent</td><td>The message was accepted and queued for delivery.</td></tr>
+              <tr><td class="evn">email.delivered</td><td>The receiving mail server accepted the message.</td></tr>
+              <tr><td class="evn">email.opened</td><td>The recipient opened the message (fires on each open).</td></tr>
+              <tr><td class="evn">email.clicked</td><td>The recipient clicked a tracked link (fires on each click).</td></tr>
+              <tr><td class="evn">email.bounced</td><td>The message bounced (hard or soft).</td></tr>
+              <tr><td class="evn">email.complained</td><td>The recipient marked the message as spam.</td></tr>
+              <tr><td class="evn">email.unsubscribed</td><td>The recipient unsubscribed with the one-click link.</td></tr>
+              <tr><td class="evn">email.failed</td><td>The message could not be sent.</td></tr>
+              <tr><td class="evn">contact.created</td><td>A contact was added to an audience.</td></tr>
+              <tr><td class="evn">contact.deleted</td><td>A contact was removed.</td></tr>
+              <tr><td class="evn">audience.created · updated · deleted</td><td>An audience changed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h2" id="payload">Payload</h2>
+        <p class="p">Every delivery has the same envelope: the event, the message it belongs to, its data and a timestamp in milliseconds.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div style="display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="tab on">email.opened</span><span class="tab">email.bounced</span><span class="tab">email.clicked</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">POST</span> https://yourapp.com/webhooks/metigan
+<span class="w">X-Webhook-Signature</span>: t=1760522320,v1=5257a869…
+<span class="w">X-Webhook-Id</span>: &lt;your endpoint id&gt;
+<span class="w">X-Webhook-Timestamp</span>: 1760522320
+
+{
+  <span class="s">"event"</span>: <span class="s">"email.opened"</span>,
+  <span class="s">"messageId"</span>: <span class="s">"d7a3746e-e79f-4caf-a911-3957a33541d0"</span>,
+  <span class="s">"data"</span>: {
+    <span class="s">"recipient"</span>: <span class="s">"ana@client.com"</span>,
+    <span class="s">"subject"</span>: <span class="s">"Your receipt"</span>,
+    <span class="s">"status"</span>: <span class="s">"opened"</span>,
+    <span class="s">"timestamp"</span>: <span class="s">"2026-10-15T09:58:40.000Z"</span>,
+    <span class="s">"metadata"</span>: { <span class="s">"device"</span>: <span class="s">"desktop"</span> }
+  },
+  <span class="s">"timestamp"</span>: 1760522320000
+}</pre>
+        </div>
+
+        <h2 class="h2" id="verify">Verify the signature</h2>
+        <p class="p"><span class="ic">X-Webhook-Signature</span> is <span class="ic">t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>, where <span class="ic">v1</span> is the HMAC-SHA256 of <span class="ic">"&lt;t&gt;.&lt;raw body&gt;"</span> with your endpoint's secret. Compute it on the raw body, before parsing the JSON.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div style="display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="tab on">Node.js</span><span class="tab">Go</span><span class="tab">Python</span><span class="tab">PHP</span><span style="flex: 1"></span><span class="lbl mono" style="align-self: center; margin-right: 6px">verify.ts</span></div>
+<pre class="code"><span class="k">import</span> crypto <span class="k">from</span> <span class="s">'node:crypto'</span>;
+
+<span class="k">export function</span> <span class="w">verifyMetigan</span>(rawBody: string, header: string, secret: string) {
+  <span class="k">const</span> { t, v1 } = Object.fromEntries(header.split(<span class="s">','</span>).map((p) =&gt; p.split(<span class="s">'='</span>)));
+  <span class="c">// Reject old deliveries to stop replays.</span>
+  <span class="k">if</span> (Math.abs(Date.now() / 1000 - Number(t)) &gt; 300) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">const</span> expected = crypto.createHmac(<span class="s">'sha256'</span>, secret).update(<span class="s">`${t}.${rawBody}`</span>).digest(<span class="s">'hex'</span>);
+  <span class="k">return</span> v1?.length === expected.length &amp;&amp; crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(expected));
+}</pre>
+        </div>
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Answer with a <span class="ic">2xx</span> quickly and do the work in the background. Opens and clicks fire once per open and click, so the same email can produce several events.</span></div>
+
+        <div style="margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; font-size: 13px; color: #A9A5B6"><a href="Forms.dc.html">← Forms &amp; submissions</a><a href="Statuses.dc.html">Email statuses →</a></div>
+      </div>
+    </main>
+
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#setup" class="toc-a">Add an endpoint</a><a href="#events" class="toc-a on">Event types</a><a href="#payload" class="toc-a">Payload</a><a href="#verify" class="toc-a">Verify the signature</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+.pg-SdkPython a{color:inherit;text-decoration:none}
+.pg-SdkPython .page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.pg-SdkPython .silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-SdkPython .card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.pg-SdkPython .ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.pg-SdkPython .lbl{font-size:12px;color:#6F6A80}
+.pg-SdkPython .crumb{font-size:13px;color:#6F6A80}
+.pg-SdkPython .h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.pg-SdkPython .lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.pg-SdkPython .p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.pg-SdkPython .h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.pg-SdkPython .h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.pg-SdkPython .tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.pg-SdkPython .tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pg-SdkPython .bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.pg-SdkPython .code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.pg-SdkPython .k{color:#CDB8FF}
+.pg-SdkPython .s{color:#9EE6C4}
+.pg-SdkPython .c{color:#4E4A5C}
+.pg-SdkPython .w{color:#FFFFFF}
+.pg-SdkPython .v{color:#FDBA74}
+.pg-SdkPython .stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.pg-SdkPython .num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.pg-SdkPython .call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.pg-SdkPython .tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.pg-SdkPython .warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.pg-SdkPython .info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.pg-SdkPython .tbl{width:100%;border-collapse:collapse}
+.pg-SdkPython .tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.pg-SdkPython .tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.pg-SdkPython .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pg-SdkPython .chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.pg-SdkPython .chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}
+.pg-SdkPython .chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.pg-SdkPython .chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}
+.pg-SdkPython .chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}
+.pg-SdkPython .chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.pg-SdkPython .m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.pg-SdkPython .m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}
+.pg-SdkPython .m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.pg-SdkPython .m.put{color:#FCD34D;background:rgba(251,191,36,.1)}
+.pg-SdkPython .m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.pg-SdkPython .route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.pg-SdkPython .route:first-child{border-top:0}
+.pg-SdkPython .route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.pg-SdkPython .lk{color:#D2C0FF}
+.pg-SdkPython .toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.pg-SdkPython .toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pg-SdkPython .pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.pg-SdkPython .param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pg-SdkPython .pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pg-SdkPython .pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.pg-SdkPython .req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pg-SdkPython .pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.pg-SdkPython .ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.pg-SdkPython .ep b{font-weight:500;color:#D2C0FF}
+.pg-SdkPython .split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.pg-SdkPython .stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.pg-SdkPython .code.sm{font-size:12.5px;padding:18px 20px}
+.pg-SdkPython .sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.pg-SdkPython .sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.pg-SdkPython .err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.pg-SdkPython .err tr:first-child td{border-top:0}
+.pg-SdkPython .sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.pg-SdkPython .sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}
+.pg-SdkPython .sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}
+.pg-SdkPython .sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+@media (max-width:1180px){.pg-SdkPython .split{grid-template-columns:minmax(0,1fr)!important}
+.pg-SdkPython .stick{position:static!important}}
+@media (max-width:1100px){.pg-SdkPython .toc{display:none!important}}
+@media (max-width:800px){.pg-SdkPython .side{display:none!important}}

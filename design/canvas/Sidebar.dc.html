@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docs sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Docs" style="width: 264px; box-sizing: border-box; padding: 18px 16px 48px 28px; border-right: 1px solid rgba(255,255,255,.06); background: #060509; color: #A9A5B6; font-family: Poppins, system-ui, sans-serif; min-height: 100%">
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+    <p style="margin: 22px 0 6px; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #6F6A80">{{g.title}}</p>
+    <sc-for list="{{g.items}}" as="it" hint-placeholder-count="5">
+      <a href="{{it.href}}" style="{{it.style}}">
+        <sc-if value="{{it.method}}" hint-placeholder-val="{{false}}"><span style="{{it.mstyle}}">{{it.method}}</span></sc-if>
+        {{it.label}}
+      </a>
+    </sc-for>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"text","default":"quickstart"},"$preview":{"width":264,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'quickstart';
+    const M = { POST: ['rgba(159,103,255,.2)', '#D2C0FF'], GET: ['rgba(52,211,153,.14)', '#7EE6BE'] };
+    const G = [
+      ['Get started', [['intro', 'Introduction', 'Main.dc.html'], ['quickstart', 'Quickstart', 'Quickstart.dc.html'], ['auth', 'Authentication', 'Auth.dc.html'], ['domains', 'Domains & senders', 'Domains.dc.html'], ['sdks', 'SDKs', 'Sdks.dc.html']]],
+      ['Sending', [['send', 'Send an email', 'SendGuide.dc.html'], ['txotp', 'Transactional & OTP', 'TxOtp.dc.html'], ['templates', 'Templates & variables', 'Templates.dc.html'], ['attachments', 'Attachments', 'Attachments.dc.html'], ['smtp', 'SMTP relay', 'Smtp.dc.html']]],
+      ['Audiences', [['contacts', 'Contacts', 'Contacts.dc.html'], ['audiences', 'Audiences', 'Audiences.dc.html'], ['forms', 'Forms & submissions', 'Forms.dc.html']]],
+      ['Events', [['webhooks', 'Webhooks', 'Webhooks.dc.html'], ['statuses', 'Email statuses', 'Statuses.dc.html']]],
+      ['API reference', [['api', 'Overview', 'ApiOverview.dc.html'], ['api-send', 'Send an email', 'ApiSend.dc.html', 'POST'], ['api-tx', 'Transactional', 'ApiTransactional.dc.html', 'POST'], ['api-otp', 'OTP', 'ApiOtp.dc.html', 'POST'], ['api-get', 'Get an email', 'ApiGetEmail.dc.html', 'GET'], ['api-contacts', 'Contacts', 'ApiContacts.dc.html'], ['api-audiences', 'Audiences', 'ApiAudiences.dc.html'], ['api-templates', 'Templates', 'ApiTemplates.dc.html'], ['api-forms', 'Forms & submissions', 'ApiForms.dc.html']]],
+      ['SDKs', [['sdk-node', 'Node.js', 'SdkNode.dc.html'], ['sdk-go', 'Go', 'SdkGo.dc.html'], ['sdk-python', 'Python', 'SdkPython.dc.html'], ['sdk-php', 'PHP', 'SdkPhp.dc.html'], ['sdk-nest', 'NestJS', 'SdkNest.dc.html'], ['sdk-angular', 'Angular', 'SdkAngular.dc.html']]],
+    ];
+    const base = 'display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; text-decoration: none; ';
+    const groups = G.map(([title, items]) => ({
+      title,
+      items: items.map(([id, label, href, method]) => {
+        const on = id === active;
+        const c = method ? M[method] : null;
+        return {
+          label, href, method: method || '',
+          style: base + (on ? 'background: rgba(159,103,255,.12); color: #FFFFFF; box-shadow: inset 2px 0 0 #A783FF;' : 'color: #A9A5B6;'),
+          mstyle: c ? 'display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-family: JetBrains Mono, monospace; font-size: 9.5px; font-weight: 500; background: ' + c[0] + '; color: ' + c[1] + ';' : '',
+        };
+      }),
+    }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

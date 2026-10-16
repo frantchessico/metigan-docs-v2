@@ -1,0 +1,218 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/docs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/installation",
+      "destination": "/sdks",
+      "permanent": true
+    },
+    {
+      "source": "/docs/quick-start",
+      "destination": "/quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/docs/authentication",
+      "destination": "/authentication",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api",
+      "destination": "/api",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api/authentication",
+      "destination": "/authentication",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api/email",
+      "destination": "/api/send-an-email",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api/templates",
+      "destination": "/api/templates",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api/audiences",
+      "destination": "/api/audiences",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api/forms",
+      "destination": "/api/forms",
+      "permanent": true
+    },
+    {
+      "source": "/docs/rest-api/contacts",
+      "destination": "/api/contacts",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/nodejs",
+      "destination": "/sdks/node",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/typescript",
+      "destination": "/sdks/node",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/nextjs",
+      "destination": "/sdks/node",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/react",
+      "destination": "/sdks/node",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/go",
+      "destination": "/sdks/go",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/python",
+      "destination": "/sdks/python",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/php",
+      "destination": "/sdks/php",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/angular",
+      "destination": "/sdks/angular",
+      "permanent": true
+    },
+    {
+      "source": "/docs/examples/nestjs",
+      "destination": "/sdks/nestjs",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/email-templates",
+      "destination": "/sending/templates",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/transactional-emails",
+      "destination": "/sending/transactional-and-otp",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/otp-emails",
+      "destination": "/sending/transactional-and-otp",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/form-builder",
+      "destination": "/audiences/forms",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/smtp",
+      "destination": "/sending/smtp",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/webhook-integration",
+      "destination": "/webhooks",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/sending-emails",
+      "destination": "/sending/send-an-email",
+      "permanent": true
+    },
+    {
+      "source": "/docs/guides/contact-management",
+      "destination": "/audiences/contacts",
+      "permanent": true
+    },
+    {
+      "source": "/docs/concepts/rate-limits",
+      "destination": "/api#limits",
+      "permanent": true
+    },
+    {
+      "source": "/docs/concepts/error-handling",
+      "destination": "/api#errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/concepts/security",
+      "destination": "/authentication",
+      "permanent": true
+    },
+    {
+      "source": "/docs/concepts/overview",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api/audiences",
+      "destination": "/api/audiences",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api/forms",
+      "destination": "/api/forms",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api/contacts",
+      "destination": "/api/contacts",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api/templates",
+      "destination": "/api/templates",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api/webhooks",
+      "destination": "/webhooks",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api/email",
+      "destination": "/api/send-an-email",
+      "permanent": true
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|logo/|favicon.ico).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

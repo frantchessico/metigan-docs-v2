@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forms · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="api" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="api-forms" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 1100px">
+        <nav aria-label="Breadcrumb" class="crumb">API reference <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Forms</span></nav>
+        <h1 class="h1"><span class="silver">Forms</span></h1>
+        <p class="lead">Create forms, publish them on a hosted link and read the answers. Guide: <a href="Forms.dc.html" class="lk">Forms</a>.</p>
+
+        <section class="sec" id="create" style="margin-top: 36px">
+          <h2>Create a form</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/forms</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Up to 200 fields. Answers with the form, not yet published.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">title</span><span class="pt">string</span><span class="req">required</span><p class="pd">Shown at the top.</p></div><div class="param"><span class="pn">fields</span><span class="pt">object[]</span><span class="req">required</span><p class="pd">Each with <span class="ic">id</span>, <span class="ic">type</span>, <span class="ic">label</span>; optional <span class="ic">required</span>, <span class="ic">options</span>, <span class="ic">placeholder</span>, <span class="ic">helpText</span>, <span class="ic">validation</span>.</p></div><div class="param"><span class="pn">description</span><span class="pt">string</span><p class="pd">Text under the title.</p></div><div class="param"><span class="pn">settings</span><span class="pt">object</span><p class="pd"><span class="ic">successMessage</span>, <span class="ic">redirectUrl</span>, <span class="ic">notifyEmail</span>, <span class="ic">allowMultipleSubmissions</span>, <span class="ic">showProgressBar</span>…</p></div><div class="param"><span class="pn">appearance</span><span class="pt">object</span><p class="pd">Background, input style, theme and accent colour.</p></div><div class="param"><span class="pn">buttonCustomization</span><span class="pt">object</span><p class="pd">Button text, style, size and position.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/forms \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"title": "Join the beta", "fields": [{"id": "email", "type": "email", "label": "Work email", "required": true}]}'</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="list">
+          <h2>List forms</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/forms</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">One page of forms. <span class="ic">GET /api/forms/{id}</span> returns one.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Query</p><div style="margin-top: 4px"><div class="param"><span class="pn">page</span><span class="pt">integer</span><p class="pd">Default 1.</p></div><div class="param"><span class="pn">limit</span><span class="pt">integer</span><p class="pd">Page size.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl https://api.metigan.io/api/forms \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="update">
+          <h2>Update a form</h2>
+          <div class="ep"><span class="m put">PUT</span>https://api.metigan.io<b>/api/forms/{id}</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Send the fields to change. <span class="ic">DELETE</span> on this path deletes the form.</p></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">PUT</span> https://api.metigan.io/api/forms/6b10… \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"title": "Join the private beta"}'</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="publish">
+          <h2>Publish a form</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/forms/{id}/publish</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Puts the form online at <span class="ic">f.metigan.io</span>. A taken slug answers <span class="ic">409 Slug already in use</span>. <span class="ic">DELETE</span> on this path unpublishes.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">slug</span><span class="pt">string</span><p class="pd">The link’s last part. Made from the title when left out.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/forms/6b10…/publish \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"slug": "join-the-beta"}'</span></pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span></div>
+<pre class="code sm">{
+  <span class="w">"publishedUrl"</span>: <span class="s">"https://f.metigan.io/f/join-the-beta"</span>,
+  <span class="w">"slug"</span>: <span class="s">"join-the-beta"</span>
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="analytics">
+          <h2>Form analytics</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/forms/{id}/analytics</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Views, unique visitors, submissions and average completion time.</p></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl https://api.metigan.io/api/forms/6b10…/analytics \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span></pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="submit">
+          <h2>Submit an answer</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/submissions</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">For your own UI. Call it from your server: it needs your API key. A form that isn’t accepting answers returns <span class="ic">403</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">formId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The form.</p></div><div class="param"><span class="pn">data</span><span class="pt">object</span><span class="req">required</span><p class="pd">Answers by field id, up to 200 keys.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/submissions \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"formId": "6b10…", "data": {"email": "ana@client.com"}}'</span></pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">201</span></div>
+<pre class="code sm">{
+  <span class="w">"success"</span>: <span class="k">true</span>,
+  <span class="w">"message"</span>: <span class="s">"…"</span>,
+  <span class="w">"id"</span>: <span class="s">"6c22…"</span>,
+  <span class="w">"submissionId"</span>: <span class="s">"6c22…"</span>,
+  <span class="w">"formId"</span>: <span class="s">"6b10…"</span>,
+  <span class="w">"submittedAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="submissions">
+          <h2>List answers</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/submissions</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">Every answer to one form, a page at a time.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Query</p><div style="margin-top: 4px"><div class="param"><span class="pn">formId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The form.</p></div><div class="param"><span class="pn">page</span><span class="pt">integer</span><p class="pd">Default 1.</p></div><div class="param"><span class="pn">limit</span><span class="pt">integer</span><p class="pd">Page size.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
+<pre class="code sm">curl https://api.metigan.io/api/submissions?formId=6b10… \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span></pre></div></div>
+          </div>
+        </section>
+
+        <div class="pager"><a href="ApiTemplates.dc.html">← Templates</a><a href="SdkNode.dc.html">Node.js SDK →</a></div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

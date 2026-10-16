@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docs header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="height: 64px; padding: 0 28px; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(6,5,9,.88); color: #F4F2F8; font-family: Poppins, system-ui, sans-serif">
+  <a href="Main.dc.html" aria-label="Metigan Docs" style="display: inline-flex; align-items: center; gap: 9px; color: #FFFFFF; text-decoration: none"><svg width="22" height="18" viewBox="84 80 232 190" aria-hidden="true"><path d="M84 270V190A70 70 0 0 1 224 190V270H176V190A22 22 0 0 0 132 190V270ZM176 270V150A70 70 0 0 1 316 150V270H268V150A22 22 0 0 0 224 150V270Z" fill="#FFFFFF"/></svg><span style="font-size: 17px; font-weight: 600; letter-spacing: -0.04em">metigan</span><span style="height: 22px; padding: 0 9px; border-radius: 999px; background: rgba(159,103,255,.16); color: #D2C0FF; font-size: 11.5px; font-weight: 500; display: inline-flex; align-items: center">Docs</span></a>
+  <nav style="display: flex; gap: 22px; margin-left: 18px; font-size: 13.5px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><a href="{{t.href}}" style="{{t.style}}">{{t.label}}</a></sc-for>
+  </nav>
+  <span style="flex: 1"></span>
+  <a href="Search.dc.html" style="display: flex; align-items: center; gap: 10px; width: 260px; height: 38px; padding: 0 8px 0 14px; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); font-size: 13px; color: #6F6A80; box-sizing: border-box; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8D899C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span style="flex: 1">Search docs…</span><span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #A9A5B6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14)">⌘K</span></a>
+  <a href="https://app.metigan.io" style="display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 500; color: #FFFFFF; text-decoration: none; background: linear-gradient(180deg, #A47BFF, #7C3AED); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(124,58,237,.6)">Dashboard</a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"section":{"editor":"enum","options":["guides","api","sdks","webhooks"],"default":"guides"},"$preview":{"width":1440,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.section ?? 'guides';
+    const T = [['guides', 'Guides', 'Quickstart.dc.html'], ['api', 'API reference', 'ApiOverview.dc.html'], ['sdks', 'SDKs', 'Sdks.dc.html'], ['webhooks', 'Webhooks', 'Webhooks.dc.html']];
+    return { tabs: T.map(([id, label, href]) => ({ label, href, style: 'text-decoration: none; color: ' + (id === s ? '#FFFFFF' : '#A9A5B6') })) };
+  }
+}
+</script>
+</body>
+</html>

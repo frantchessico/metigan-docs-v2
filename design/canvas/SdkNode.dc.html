@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Node.js SDK · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="sdks" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="sdk-node" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">SDKs <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Node.js</span></nav>
+        <h1 class="h1"><span class="silver">Node.js</span></h1>
+        <p class="lead">The <span class="ic">metigan</span> package for Node.js 18+ and TypeScript. Every method returns a promise.</p>
+        <div class="card" style="margin-top: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 12px"><span class="lbl">Install</span><span class="mono" style="flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #FFFFFF">npm install metigan</span><span class="lbl">Copy</span></div>
+
+        <h2 class="h2" id="client">Create a client</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">TypeScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">import</span> { Metigan } <span class="k">from</span> <span class="s">'metigan'</span>;
+
+<span class="k">const</span> metigan = <span class="k">new</span> Metigan({
+  apiKey: process.env.METIGAN_API_KEY,
+  webhookSecret: process.env.METIGAN_WEBHOOK_SECRET, <span class="c">// optional</span>
+});</pre>
+        </div>
+        <div class="card" style="margin-top: 14px; overflow: hidden"><table class="tbl"><tbody><tr><td style="width: 34%"><span class="ic">apiKey</span></td><td>Your API key. Required.</td></tr><tr><td style="width: 34%"><span class="ic">timeout</span></td><td>Per request, in milliseconds.</td></tr><tr><td style="width: 34%"><span class="ic">retryCount, retryDelay</span></td><td>Retries for network errors and 5xx.</td></tr><tr><td style="width: 34%"><span class="ic">webhookSecret</span></td><td>Used by webhooks.verify.</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="send">Send an email</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">TypeScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">const</span> res = <span class="k">await</span> metigan.email.sendEmail({
+  <span class="k">from</span>: <span class="s">'Acme &lt;hello@acme.com&gt;'</span>,
+  recipients: [<span class="s">'ana@client.com'</span>],
+  subject: <span class="s">'Welcome to Acme'</span>,
+  content: <span class="s">'&lt;p&gt;Glad you are here.&lt;/p&gt;'</span>,
+});
+
+console.log(res.successfulEmails[0].emailId);</pre>
+        </div>
+        <p class="p">Everything the API takes works here too. See <a href="SendGuide.dc.html" class="lk">Send an email</a>.</p>
+
+        <h2 class="h2" id="quick">Transactional, OTP and status</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">TypeScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">await</span> metigan.email.sendTransactional({
+  to: <span class="s">'ana@client.com'</span>, <span class="k">from</span>: <span class="s">'Acme &lt;orders@acme.com&gt;'</span>,
+  subject: <span class="s">'Order #1048 confirmed'</span>, content: <span class="s">'&lt;p&gt;Thanks!&lt;/p&gt;'</span>,
+});
+
+<span class="k">await</span> metigan.email.sendOtp({
+  to: <span class="s">'ana@client.com'</span>, <span class="k">from</span>: <span class="s">'Acme &lt;security@acme.com&gt;'</span>,
+  code: <span class="s">'482913'</span>, appName: <span class="s">'Acme'</span>, locale: <span class="s">'en'</span>,
+});
+
+<span class="k">const</span> email = <span class="k">await</span> metigan.email.getEmailStatus(emailId);</pre>
+        </div>
+
+        <h2 class="h2" id="contacts">Contacts and audiences</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">TypeScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">const</span> list = <span class="k">await</span> metigan.audiences.create({ name: <span class="s">'Newsletter'</span> });
+
+<span class="k">await</span> metigan.contacts.create({
+  email: <span class="s">'ana@client.com'</span>, audienceId: list._id, firstName: <span class="s">'Ana'</span>,
+});
+
+<span class="k">await</span> metigan.contacts.bulkImport(rows, list._id);</pre>
+        </div>
+
+        <h2 class="h2" id="webhooks">Verify webhooks</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">TypeScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">app.post(<span class="s">'/webhooks/metigan'</span>, express.raw({ type: <span class="s">'*/*'</span> }), <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> event = <span class="k">await</span> metigan.webhooks.verify(req.body, { headers: req.headers });
+  <span class="k">if</span> (event.event === <span class="s">'email.bounced'</span>) { /* … */ }
+  res.sendStatus(200);
+});</pre>
+        </div>
+        <p class="p">Pass the raw body, before any JSON parsing; a bad or old signature raises an error. See <a href="Webhooks.dc.html" class="lk">Webhooks</a>.</p>
+
+        <h2 class="h2" id="errors">Handle errors</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">TypeScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">import</span> { ApiError } <span class="k">from</span> <span class="s">'metigan'</span>;
+
+<span class="k">try</span> {
+  <span class="k">await</span> metigan.email.sendEmail(options);
+} <span class="k">catch</span> (err) {
+  <span class="k">if</span> (err instanceof ApiError) console.error(err.status, err.message);
+}</pre>
+        </div>
+
+        <div class="pager"><a href="ApiForms.dc.html">← Forms</a><a href="SdkGo.dc.html">Go →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#client" class="toc-a on">Create a client</a><a href="#send" class="toc-a">Send an email</a><a href="#quick" class="toc-a">Transactional, OTP and status</a><a href="#contacts" class="toc-a">Contacts and audiences</a><a href="#webhooks" class="toc-a">Verify webhooks</a><a href="#errors" class="toc-a">Handle errors</a><a href="https://github.com/metigan" style="display: block; margin-top: 20px; font-size: 13px; color: #D2C0FF">Source on GitHub →</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4620}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

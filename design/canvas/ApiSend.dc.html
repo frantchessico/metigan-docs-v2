@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send an email · API reference · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{position:relative;background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.btn-p{color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(124,58,237,.6)}
+.mono{font-family:'JetBrains Mono',monospace}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A9A5B6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.side-h{margin:22px 0 6px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6F6A80}
+.side-a{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;font-size:13.5px;color:#A9A5B6}
+.side-a.on{background:rgba(159,103,255,.12);color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.m{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;letter-spacing:.04em}
+.m-post{background:rgba(159,103,255,.2);color:#D2C0FF}.m-get{background:rgba(52,211,153,.14);color:#7EE6BE}.m-patch{background:rgba(251,191,36,.14);color:#FCD34D}.m-del{background:rgba(248,113,113,.14);color:#FCA5A5}
+.p{margin:12px 0 0;font-size:15px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:48px 0 0;font-size:20px;font-weight:500;letter-spacing:-0.025em;color:#FFFFFF}
+.param{padding:18px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.code{margin:0;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.8;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500}
+.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.bad{background:rgba(248,113,113,.12);color:#FCA5A5}.amb{background:rgba(251,191,36,.12);color:#FCD34D}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="api" hint-size="100%,64px"></dc-import>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="api-send" hint-size="264px,1900px"></dc-import></div>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 48px 96px; box-sizing: border-box">
+      <nav aria-label="Breadcrumb" class="lbl" style="font-size: 13px">API reference <span style="margin: 0 6px">/</span> Email <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Send an email</span></nav>
+      <h1 style="margin: 16px 0 0; font-size: 42px; font-weight: 500; letter-spacing: -0.045em"><span class="silver">Send an email</span></h1>
+      <div style="margin-top: 16px; display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 8px 0 10px; border-radius: 12px; background: #0E0C15; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1)"><span class="m m-post" style="height: 24px; font-size: 11px; padding: 0 9px">POST</span><span class="mono" style="font-size: 14px; color: #FFFFFF">https://api.metigan.io<b style="font-weight: 500; color: #D2C0FF">/api/email/send</b></span><span class="lbl" style="margin-left: 6px; padding: 0 8px">Copy</span></div>
+
+      <div class="split" style="margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: start">
+        <div>
+          <p class="p" style="margin-top: 0">Sends one email to up to 1,000 recipients from a verified domain or <span class="ic">onboarding@metigan.io</span>. Each recipient gets its own message and <span class="ic">emailId</span>. The request is accepted and queued; delivery is reported through statuses and webhooks.</p>
+
+          <h2 class="h2">Headers</h2>
+          <div style="margin-top: 8px">
+            <div class="param"><span class="pn">X-API-Key</span><span class="pt">string</span><span class="req">required</span><p class="pd">Your API key (<span class="ic">mtg_live_…</span>). A key with sending access is enough.</p></div>
+            <div class="param"><span class="pn">Content-Type</span><span class="pt">string</span><p class="pd"><span class="ic">application/json</span>, or <span class="ic">multipart/form-data</span> to upload attachments as files.</p></div>
+          </div>
+
+          <h2 class="h2">Body</h2>
+          <div style="margin-top: 8px">
+            <div class="param"><span class="pn">from</span><span class="pt">string</span><span class="req">required</span><p class="pd">Sender as <span class="ic">email</span> or <span class="ic">Name &lt;email&gt;</span>. Its domain must be verified in the workspace of the API key.</p></div>
+            <div class="param"><span class="pn">recipients</span><span class="pt">string[]</span><span class="req">required</span><p class="pd">Up to 1,000 addresses. Each one receives its own copy.</p></div>
+            <div class="param"><span class="pn">subject</span><span class="pt">string</span><span class="req">required</span><p class="pd">Subject line. Supports <span class="ic">{{variables}}</span>.</p></div>
+            <div class="param"><span class="pn">content</span><span class="pt">string</span><p class="pd">HTML body. Required unless you send <span class="ic">templateId</span>.</p></div>
+            <div class="param"><span class="pn">text</span><span class="pt">string</span><p class="pd">Plain-text version. Built from the HTML when left out.</p></div>
+            <div class="param"><span class="pn">type</span><span class="pt">"transactional" | "marketing"</span><p class="pd">Transactional mail (codes, receipts) goes out right away, without List-Unsubscribe or link tracking, to at most 5 recipients. Left out, one recipient means transactional.</p></div>
+            <div class="param"><span class="pn">templateId</span><span class="pt">string</span><p class="pd">A template made in the dashboard. Fill it with <span class="ic">variables</span>.</p></div>
+            <div class="param"><span class="pn">variables</span><span class="pt">object</span><p class="pd">Values for <span class="ic">{{name}}</span> placeholders in the subject, content or template.</p></div>
+            <div class="param"><span class="pn">cc</span>, <span class="pn">bcc</span><span class="pt">string[]</span><p class="pd">Copies; at most 49 addresses between them.</p></div>
+            <div class="param"><span class="pn">replyTo</span><span class="pt">string</span><p class="pd">Where replies go.</p></div>
+            <div class="param"><span class="pn">attachments</span><span class="pt">object[]</span><p class="pd">Up to 10 files of 7 MB each: <span class="ic">filename</span>, <span class="ic">content</span> (base64), <span class="ic">contentType</span>, and <span class="ic">contentId</span> to show an image inline.</p></div>
+            <div class="param"><span class="pn">trackOpens</span>, <span class="pn">trackClicks</span><span class="pt">boolean</span><p class="pd">Turn open and click tracking on or off for this send.</p></div>
+            <div class="param"><span class="pn">unsubscribe</span><span class="pt">boolean</span><p class="pd">Adds the one-click unsubscribe header and link to marketing mail.</p></div>
+            <div class="param"><span class="pn">headers</span><span class="pt">object</span><p class="pd">Extra email headers.</p></div>
+            <div class="param"><span class="pn">idempotencyKey</span><span class="pt">string</span><p class="pd">Retry safely: the same key sends once, and the first response is replayed for 24 hours. Also accepted as the <span class="ic">Idempotency-Key</span> header.</p></div>
+          </div>
+
+          <h2 class="h2">Errors</h2>
+          <div class="card" style="margin-top: 14px; overflow: hidden">
+            <table class="err" style="width: 100%; border-collapse: collapse">
+              <tbody>
+                <tr><td style="width: 80px; border-top: 0"><span class="chip amb mono">400</span></td><td style="border-top: 0">A field is missing or invalid — <span class="ic">Missing required fields</span>, <span class="ic">Invalid sender</span>, <span class="ic">Too many recipients</span>, <span class="ic">Too many attachments</span>…</td></tr>
+                <tr><td><span class="chip amb mono">401</span></td><td><span class="ic">No API key provided</span>.</td></tr>
+                <tr><td><span class="chip bad mono">403</span></td><td><span class="ic">Invalid API key</span>, or <span class="ic">domain_not_verified</span>: the sender's domain is not verified in this workspace.</td></tr>
+                <tr><td><span class="chip amb mono">404</span></td><td><span class="ic">Template not found</span>.</td></tr>
+                <tr><td><span class="chip amb mono">409</span></td><td>A request with the same <span class="ic">Idempotency-Key</span> is still running.</td></tr>
+                <tr><td><span class="chip amb mono">413</span></td><td><span class="ic">Payload too large</span> — the body is over 40 MB.</td></tr>
+                <tr><td><span class="chip bad mono">429</span></td><td><span class="ic">rate_limited</span>, or the monthly or daily email limit was reached.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="stick" style="position: sticky; top: 88px; display: flex; flex-direction: column; gap: 16px">
+          <div class="card" style="overflow: hidden">
+            <div style="display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="tab on">cURL</span><span class="tab">Node.js</span><span class="tab">Go</span><span class="tab">Python</span><span class="tab">PHP</span><span style="flex: 1"></span><span class="lbl" style="align-self: center; margin-right: 6px">Copy</span></div>
+<pre class="code">curl -X <span class="k">POST</span> https://api.metigan.io/api/email/send \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "from": "Acme &lt;orders@acme.com&gt;",
+    "recipients": ["ana@client.com"],
+    "subject": "Your receipt",
+    "content": "&lt;p&gt;Thanks for your order!&lt;/p&gt;",
+    "type": "transactional"
+  }'</span></pre>
+          </div>
+          <div class="card" style="overflow: hidden">
+            <div style="display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="tab on"><span class="chip ok mono" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span>Response</span><span class="tab">400</span><span class="tab">403</span><span class="tab">429</span></div>
+<pre class="code">{
+  <span class="s">"success"</span>: <span class="k">true</span>,
+  <span class="s">"message"</span>: <span class="s">"Emails queued for processing"</span>,
+  <span class="s">"recipientCount"</span>: 1,
+  <span class="s">"successfulEmails"</span>: [
+    {
+      <span class="s">"success"</span>: <span class="k">true</span>,
+      <span class="s">"recipient"</span>: <span class="s">"ana@client.com"</span>,
+      <span class="s">"emailId"</span>: <span class="s">"afa90b8b-3665-4646-afd9-…"</span>,
+      <span class="s">"trackingId"</span>: <span class="s">"a4168101-2a58-408d-aadc-…"</span>
+    }
+  ],
+  <span class="s">"failedEmails"</span>: [],
+  <span class="s">"emailsRemaining"</span>: 2958,
+  <span class="s">"hasAttachments"</span>: <span class="k">false</span>,
+  <span class="s">"attachmentsCount"</span>: 0
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; font-size: 13px; color: #A9A5B6"><a href="ApiOverview.dc.html">← Overview</a><a href="ApiTransactional.dc.html">Send a transactional email →</a></div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

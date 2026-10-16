@@ -1,0 +1,33 @@
+.pg-Main a{color:inherit;text-decoration:none}
+.pg-Main .page{position:relative;background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.pg-Main .wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box;position:relative}
+.pg-Main .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#B9A4FF}
+.pg-Main .eyebrow:before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#B9A4FF)}
+.pg-Main .h1{margin:0;font-size:64px;line-height:1.04;font-weight:500;letter-spacing:-0.045em}
+.pg-Main .h2{margin:0;font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-0.035em}
+.pg-Main .silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-Main em{font-style:normal;background:linear-gradient(100deg,#D9CCFF 0%,#A783FF 55%,#8B5CF6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-Main .lead{margin:0;font-size:17px;line-height:1.7;font-weight:300;color:#A6A1B5}
+.pg-Main .card{position:relative;border-radius:20px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.35)}
+.pg-Main .card.hl{background:linear-gradient(180deg,#191230,#0D0A16) padding-box,linear-gradient(180deg,rgba(201,182,255,.75),rgba(124,58,237,.25) 50%,rgba(124,58,237,.1)) border-box;box-shadow:0 40px 120px rgba(124,58,237,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.pg-Main .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:500;white-space:nowrap}
+.pg-Main .btn-p{color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(124,58,237,.6),0 10px 30px rgba(124,58,237,.4)}
+.pg-Main .btn-g{color:#EDEAF5;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.pg-Main .mono{font-family:'JetBrains Mono',monospace}
+.pg-Main .lbl{font-size:12px;color:#6F6A80}
+.pg-Main .ft{margin:0;font-size:16px;font-weight:500;letter-spacing:-0.015em;color:#FFFFFF}
+.pg-Main .fd{margin:6px 0 0;font-size:13.5px;line-height:1.6;font-weight:300;color:#958FA6}
+.pg-Main .ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#CDB8FF;background:linear-gradient(180deg,rgba(159,103,255,.22),rgba(159,103,255,.06));box-shadow:inset 0 0 0 1px rgba(183,156,255,.25)}
+.pg-Main .tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.pg-Main .tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pg-Main .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A9A5B6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.pg-Main .grid-bg{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 20%,transparent 75%)}
+.pg-Main .link{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px;color:#D6D3E0}
+.pg-Main .code{margin:0;padding:22px 24px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.pg-Main .k{color:#CDB8FF}
+.pg-Main .s{color:#9EE6C4}
+.pg-Main .c{color:#4E4A5C}
+.pg-Main .w{color:#FFFFFF}
+@media (max-width:980px){.pg-Main .grid2,.pg-Main .grid3,.pg-Main .grid4{grid-template-columns:minmax(0,1fr)!important}
+.pg-Main .wrap{padding:0 20px}
+.pg-Main .h1{font-size:44px}}

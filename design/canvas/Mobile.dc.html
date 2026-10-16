@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quickstart on a phone · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;border-radius:16px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.tab{height:26px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;color:#8D899C;flex:none}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.p{margin:12px 0 0;font-size:15px;line-height:1.7;font-weight:300;color:#C9C5D6}
+.h2{margin:40px 0 0;font-size:20px;font-weight:500;letter-spacing:-0.025em;color:#FFFFFF;display:flex;align-items:center;gap:12px}
+.step{width:26px;height:26px;flex:none;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED)}
+.code{margin:0;padding:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.8;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2300px; box-sizing: border-box; background: #060509; color: #F4F2F8; font-family: Poppins, system-ui, sans-serif">
+  <header style="position: sticky; top: 0; z-index: 5; height: 58px; padding: 0 12px 0 18px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(6,5,9,.9)">
+    <a href="Main.dc.html" aria-label="Metigan Docs" style="display: inline-flex; align-items: center; gap: 8px"><svg width="20" height="16" viewBox="84 80 232 190" aria-hidden="true"><path d="M84 270V190A70 70 0 0 1 224 190V270H176V190A22 22 0 0 0 132 190V270ZM176 270V150A70 70 0 0 1 316 150V270H268V150A22 22 0 0 0 224 150V270Z" fill="#FFFFFF"/></svg><span style="font-size: 16px; font-weight: 600; letter-spacing: -0.04em">metigan</span><span style="height: 20px; padding: 0 8px; border-radius: 999px; background: rgba(159,103,255,.16); color: #D2C0FF; font-size: 11px; font-weight: 500; display: inline-flex; align-items: center">Docs</span></a>
+    <span style="flex: 1"></span>
+    <a href="Search.dc.html" aria-label="Search" style="width: 44px; height: 44px; border-radius: 99px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D6D3E0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    <a href="MobileMenu.dc.html" aria-label="Open the menu" style="width: 44px; height: 44px; border-radius: 99px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></a>
+  </header>
+
+  <a href="MobileMenu.dc.html" style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px; color: #A9A5B6"><span>Get started</span><span>›</span><span style="color: #FFFFFF">Quickstart</span><span style="flex: 1"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8D899C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+
+  <main style="padding: 28px 18px 48px">
+    <h1 style="margin: 0; font-size: 36px; font-weight: 500; letter-spacing: -0.045em"><span class="silver">Quickstart</span></h1>
+    <p class="p" style="color: #A6A1B5">Create an API key, install an SDK and send your first email. <span class="ic">onboarding@metigan.io</span> works on every account.</p>
+
+    <details style="margin-top: 20px; border-radius: 14px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08)">
+      <summary style="list-style: none; cursor: pointer; display: flex; align-items: center; height: 46px; padding: 0 14px; font-size: 13.5px; color: #D6D3E0">On this page<span style="flex: 1"></span><span class="lbl">4 steps</span></summary>
+    </details>
+
+    <h2 class="h2"><span class="step">1</span>Create an API key</h2>
+    <p class="p">In the dashboard, open <b style="font-weight: 500; color: #FFFFFF">Developers → API keys</b>. Keys start with <span class="ic">mtg_live_</span> and are shown once.</p>
+
+    <h2 class="h2"><span class="step">2</span>Install the SDK</h2>
+    <div class="card" style="margin-top: 14px; overflow: hidden">
+      <div style="display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); overflow-x: auto"><span class="tab on">Node.js</span><span class="tab">Go</span><span class="tab">Python</span><span class="tab">PHP</span></div>
+      <pre class="code"><span class="c">$</span> npm i metigan</pre>
+    </div>
+
+    <h2 class="h2"><span class="step">3</span>Send your first email</h2>
+    <div class="card" style="margin-top: 14px; overflow: hidden">
+      <div style="display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); overflow-x: auto"><span class="tab on">Node.js</span><span class="tab">Go</span><span class="tab">Python</span><span class="tab">PHP</span><span class="tab">cURL</span></div>
+<pre class="code"><span class="k">await</span> metigan.email.<span class="w">sendEmail</span>({
+  from: <span class="s">'onboarding@metigan.io'</span>,
+  recipients: [<span class="s">'you@example.com'</span>],
+  subject: <span class="s">'Hello from Metigan'</span>,
+  content: <span class="s">'&lt;p&gt;It works!&lt;/p&gt;'</span>,
+});</pre>
+    </div>
+    <div style="margin-top: 16px; display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(52,211,153,.07); box-shadow: inset 0 0 0 1px rgba(126,230,190,.2); color: #C9EFE0; font-size: 13.5px; line-height: 1.6; font-weight: 300"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7EE6BE" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One recipient makes it a transactional email, sent right away.</span></div>
+
+    <h2 class="h2"><span class="step">4</span>Follow the email</h2>
+    <p class="p">Each email moves through <span class="ic">sent</span>, <span class="ic">delivered</span>, <span class="ic">opened</span>, <span class="ic">bounced</span> or <span class="ic">failed</span> — in the dashboard and on your webhooks.</p>
+
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="Main.dc.html" class="card" style="padding: 14px; min-height: 64px"><span class="lbl">Previous</span><span style="display: block; margin-top: 4px; font-size: 14px">Introduction</span></a>
+      <a href="Auth.dc.html" class="card" style="padding: 14px; min-height: 64px; text-align: right"><span class="lbl">Next</span><span style="display: block; margin-top: 4px; font-size: 14px">Authentication</span></a>
+    </div>
+  </main>
+
+  <footer style="padding: 24px 18px 32px; border-top: 1px solid rgba(255,255,255,.07); display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #6F6A80"><span>© 2026 Metigan</span><a href="https://app.metigan.io">Dashboard</a><a href="mailto:support@metigan.io">Support</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

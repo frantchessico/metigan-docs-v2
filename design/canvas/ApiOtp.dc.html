@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send an OTP · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="api" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="api-otp" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 1100px">
+        <nav aria-label="Breadcrumb" class="crumb">API reference <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Send an OTP</span></nav>
+        <h1 class="h1"><span class="silver">Send an OTP</span></h1>
+        <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/otp/send</b></div>
+        <div class="split">
+          <div>
+            <p class="p" style="margin-top: 0">Sends a sign-in or verification code in a ready-made email, in English, Portuguese or Spanish. You make the code; Metigan delivers it.</p>
+
+            <h2 class="h2" style="font-size: 20px">Body</h2>
+            <div style="margin-top: 8px">
+              <div class="param"><span class="pn">to</span><span class="pt">string</span><span class="req">required</span><p class="pd">The recipient. <span class="ic">email</span> works too.</p></div>
+              <div class="param"><span class="pn">from</span><span class="pt">string</span><span class="req">required</span><p class="pd">The sender, on a verified domain.</p></div>
+              <div class="param"><span class="pn">code</span><span class="pt">string | integer</span><span class="req">required</span><p class="pd">Up to 32 printable characters, or a whole number.</p></div>
+              <div class="param"><span class="pn">appName</span><span class="pt">string</span><p class="pd">Your product's name in the email. Default <span class="ic">Metigan</span>.</p></div>
+              <div class="param"><span class="pn">expiresInMinutes</span><span class="pt">integer</span><p class="pd">1 to 1,440. Default 10.</p></div>
+              <div class="param"><span class="pn">locale</span><span class="pt">"en" | "pt" | "es"</span><p class="pd">Language of the email. Default <span class="ic">pt</span>.</p></div>
+              <div class="param"><span class="pn">subject</span><span class="pt">string</span><p class="pd">Replaces the default subject.</p></div>
+              <div class="param"><span class="pn">templateId</span><span class="pt">string</span><p class="pd">Your own design. <span class="ic">{{code}}</span>, <span class="ic">{{appName}}</span> and <span class="ic">{{expiresInMinutes}}</span> are filled in for you.</p></div>
+              <div class="param"><span class="pn">replyTo</span>, <span class="pn">idempotencyKey</span><span class="pt">string</span><p class="pd">As in the other send routes.</p></div>
+            </div>
+
+            <h2 class="h2" style="font-size: 20px">Errors</h2>
+            <div class="card" style="margin-top: 14px; overflow: hidden">
+              <table class="err" style="width: 100%; border-collapse: collapse"><tbody>
+                <tr><td style="width: 72px"><span class="sc amb">400</span></td><td><span class="ic">OTP code is required</span>, <span class="ic">Invalid OTP code format</span>, <span class="ic">Invalid recipient email</span></td></tr>
+                <tr><td><span class="sc bad">403</span></td><td><span class="ic">domain_not_verified</span></td></tr>
+                <tr><td><span class="sc bad">429</span></td><td><span class="ic">Too many OTP requests</span>: 3 to 8 codes per recipient every 5 minutes, by plan</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+
+          <div class="stick">
+            <div class="card" style="overflow: hidden">
+              <div class="bar"><span class="tab on">cURL</span><span class="tab">Node.js</span><span class="tab">Go</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/otp/send \
+  -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "to": "ana@client.com",
+    "from": "Acme &lt;security@acme.com&gt;",
+    "code": "482913",
+    "appName": "Acme",
+    "locale": "en"
+  }'</span></pre>
+            </div>
+            <div class="card" style="overflow: hidden">
+              <div class="bar"><span class="tab on"><span class="sc bad" style="height: 18px; padding: 0 6px; margin-right: 6px">429</span>Too many codes</span></div>
+<pre class="code sm">{
+  <span class="s">"error"</span>: <span class="s">"Too many OTP requests"</span>,
+  <span class="s">"code"</span>: <span class="s">"recipient_rate_limited"</span>,
+  <span class="s">"message"</span>: <span class="s">"Limit of 3 OTPs per recipient
+    per 5 minutes exceeded."</span>,
+  <span class="s">"retryAfterSeconds"</span>: <span class="v">300</span>
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager"><a href="ApiTransactional.dc.html">← Send a transactional email</a><a href="ApiGetEmail.dc.html">Get an email →</a></div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

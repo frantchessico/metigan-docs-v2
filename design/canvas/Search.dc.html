@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#A9A5B6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.grp{margin:14px 0 6px;padding:0 12px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6F6A80}
+.res{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:12px}
+.res.on{background:rgba(159,103,255,.14);box-shadow:inset 0 0 0 1px rgba(183,156,255,.25)}
+.ri{width:32px;height:32px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#CDB8FF;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.rt{font-size:14px;font-weight:500;color:#FFFFFF}
+.rp{font-size:12.5px;font-weight:300;color:#8D899C;margin-top:2px}
+mark{background:none;color:#D2C0FF;font-weight:500}
+.m{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500}
+.m-post{background:rgba(159,103,255,.2);color:#D2C0FF}.m-get{background:rgba(52,211,153,.14);color:#7EE6BE}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #060509; color: #F4F2F8; font-family: Poppins, system-ui, sans-serif">
+  <div aria-hidden="true" style="position: absolute; inset: 0; padding: 0 28px; opacity: .55">
+    <div style="height: 64px; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid rgba(255,255,255,.07)"><span style="font-size: 17px; font-weight: 600">metigan</span><span style="flex: 1"></span><span style="width: 260px; height: 38px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1)"></span></div>
+    <div style="display: flex; gap: 56px; padding-top: 40px"><div style="width: 236px; display: flex; flex-direction: column; gap: 14px"><span style="height: 10px; width: 60%; border-radius: 9px; background: rgba(255,255,255,.08)"></span><span style="height: 10px; width: 80%; border-radius: 9px; background: rgba(255,255,255,.06)"></span><span style="height: 10px; width: 70%; border-radius: 9px; background: rgba(255,255,255,.06)"></span><span style="height: 10px; width: 75%; border-radius: 9px; background: rgba(255,255,255,.06)"></span></div><div style="flex: 1; display: flex; flex-direction: column; gap: 16px"><span style="height: 40px; width: 40%; border-radius: 12px; background: rgba(255,255,255,.08)"></span><span style="height: 12px; width: 70%; border-radius: 9px; background: rgba(255,255,255,.06)"></span><span style="height: 12px; width: 62%; border-radius: 9px; background: rgba(255,255,255,.06)"></span><span style="height: 220px; width: 76%; border-radius: 18px; background: rgba(255,255,255,.04)"></span></div></div>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(4,3,8,.72); backdrop-filter: blur(6px)"></div>
+
+  <div role="dialog" aria-modal="true" aria-label="Search the docs" style="position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: 640px; border-radius: 22px; background: #0E0C15; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.08), 0 40px 120px rgba(0,0,0,.7), 0 0 120px rgba(124,58,237,.18); overflow: hidden">
+    <label style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px 0 20px; border-bottom: 1px solid rgba(255,255,255,.07)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A4FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" value="webhook" aria-label="Search" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #FFFFFF; font: inherit; font-size: 16px">
+      <span class="kbd">esc</span>
+    </label>
+    <div style="padding: 6px 8px 10px; max-height: 520px">
+      <p class="grp">Guides</p>
+      <a href="Webhooks.dc.html" class="res on"><span class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg></span><span style="flex: 1; min-width: 0"><span class="rt" style="display: block"><mark>Webhook</mark>s</span><span class="rp" style="display: block">Events · Get a signed POST when something happens to an email</span></span><span class="kbd">↵</span></a>
+      <a href="Webhooks.dc.html" class="res"><span class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M5 12l4-4M5 12l4 4"/></svg></span><span style="flex: 1; min-width: 0"><span class="rt" style="display: block">Verify the signature</span><span class="rp" style="display: block"><mark>Webhook</mark>s › X-<mark>Webhook</mark>-Signature with HMAC-SHA256</span></span></a>
+      <a href="Webhooks.dc.html" class="res"><span class="ri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span style="flex: 1; min-width: 0"><span class="rt" style="display: block">Event types</span><span class="rp" style="display: block"><mark>Webhook</mark>s › email.delivered, email.opened, email.bounced…</span></span></a>
+      <p class="grp">API reference</p>
+      <a href="ApiSend.dc.html" class="res"><span class="ri"><span class="m m-post">POST</span></span><span style="flex: 1; min-width: 0"><span class="rt" style="display: block">Send an email</span><span class="rp" style="display: block">Statuses reach your <mark>webhook</mark>s · <span class="mono">/api/email/send</span></span></span></a>
+      <a href="ApiGetEmail.dc.html" class="res"><span class="ri"><span class="m m-get">GET</span></span><span style="flex: 1; min-width: 0"><span class="rt" style="display: block">Get an email</span><span class="rp" style="display: block">Status of one email, the same as the <mark>webhook</mark> events</span></span></a>
+      <p class="grp">SDKs</p>
+      <a href="SdkNode.dc.html" class="res"><span class="ri mono" style="font-size: 11px">JS</span><span style="flex: 1; min-width: 0"><span class="rt" style="display: block">Node.js — handle <mark>webhook</mark>s</span><span class="rp" style="display: block">Examples › Express and Next.js route handlers</span></span></a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-top: 1px solid rgba(255,255,255,.07); font-size: 12px; color: #6F6A80"><span style="display: flex; align-items: center; gap: 6px"><span class="kbd">↑</span><span class="kbd">↓</span>Move</span><span style="display: flex; align-items: center; gap: 6px"><span class="kbd">↵</span>Open</span><span style="display: flex; align-items: center; gap: 6px"><span class="kbd">esc</span>Close</span><span style="flex: 1"></span><span>6 results</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

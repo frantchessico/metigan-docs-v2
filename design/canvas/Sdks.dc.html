@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SDKs · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.mono{font-family:'JetBrains Mono',monospace}
+.ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#FFFFFF;background:linear-gradient(180deg,rgba(159,103,255,.22),rgba(159,103,255,.06));box-shadow:inset 0 0 0 1px rgba(183,156,255,.25)}
+.inst{display:block;margin-top:12px;padding:10px 12px;border-radius:10px;background:#13111B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#B9B5C6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx{width:100%;border-collapse:collapse}
+.mx th{padding:12px 10px;text-align:center;font-size:12px;font-weight:500;color:#D6D3E0;background:rgba(255,255,255,.02)}
+.mx th:first-child,.mx td:first-child{text-align:left;padding-left:18px}
+.mx td{padding:12px 10px;text-align:center;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6}
+.y{color:#7EE6BE;font-weight:500}.n{color:#4E4A5C}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="sdks" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="sdks" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 980px">
+        <nav aria-label="Breadcrumb" class="crumb">Get started <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">SDKs</span></nav>
+        <h1 class="h1"><span class="silver">SDKs</span></h1>
+        <p class="lead">Official libraries for six stacks. They all call the same REST API with your key in <span class="ic">X-API-Key</span>; anything an SDK lacks, you can call directly.</p>
+
+        <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+          <a href="SdkNode.dc.html" class="card" style="padding: 20px"><span style="display: flex; align-items: center; gap: 12px"><span class="ico">JS</span><span><b style="display: block; font-weight: 500">Node.js</b><span class="lbl">metigan</span></span></span><span class="inst">npm install metigan</span></a>
+          <a href="SdkGo.dc.html" class="card" style="padding: 20px"><span style="display: flex; align-items: center; gap: 12px"><span class="ico">Go</span><span><b style="display: block; font-weight: 500">Go</b><span class="lbl">github.com/metigan/go</span></span></span><span class="inst">go get github.com/metigan/go@latest</span></a>
+          <a href="SdkPython.dc.html" class="card" style="padding: 20px"><span style="display: flex; align-items: center; gap: 12px"><span class="ico">Py</span><span><b style="display: block; font-weight: 500">Python</b><span class="lbl">metigan</span></span></span><span class="inst">pip install metigan</span></a>
+          <a href="SdkPhp.dc.html" class="card" style="padding: 20px"><span style="display: flex; align-items: center; gap: 12px"><span class="ico">PHP</span><span><b style="display: block; font-weight: 500">PHP</b><span class="lbl">metigan/metigan-php</span></span></span><span class="inst">composer require metigan/metigan-php</span></a>
+          <a href="SdkNest.dc.html" class="card" style="padding: 20px"><span style="display: flex; align-items: center; gap: 12px"><span class="ico">Ns</span><span><b style="display: block; font-weight: 500">NestJS</b><span class="lbl">@metigan/nestjs</span></span></span><span class="inst">npm install @metigan/nestjs</span></a>
+          <a href="SdkAngular.dc.html" class="card" style="padding: 20px"><span style="display: flex; align-items: center; gap: 12px"><span class="ico">Ng</span><span><b style="display: block; font-weight: 500">Angular</b><span class="lbl">@metigan/angular</span></span></span><span class="inst">npm install @metigan/angular</span></a>
+        </div>
+
+        <h2 class="h2" id="coverage">What each SDK covers</h2>
+        <p class="p">Every SDK sends email and manages contacts. Transactional and OTP sends, and email status, are in the Node.js and Go SDKs; elsewhere, call the REST route.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="mx">
+            <thead><tr><th></th><th>Node.js</th><th>Go</th><th>Python</th><th>PHP</th><th>NestJS</th><th>Angular</th></tr></thead>
+            <tbody>
+              <tr><td>Send an email</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Transactional</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+              <tr><td>OTP</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+              <tr><td>Email status</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+              <tr><td>Contacts</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Audiences</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Templates</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Forms</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h2" id="none">No SDK for your language?</h2>
+        <p class="p">Send JSON to <span class="ic">https://api.metigan.io</span> with your key in <span class="ic">X-API-Key</span> (see the <a href="ApiOverview.dc.html" style="color: #D2C0FF">API reference</a>), or send over <a href="Smtp.dc.html" style="color: #D2C0FF">SMTP</a> with no code at all.</p>
+
+        <div class="pager"><a href="Domains.dc.html">← Domains &amp; senders</a><a href="SendGuide.dc.html">Send an email →</a></div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
