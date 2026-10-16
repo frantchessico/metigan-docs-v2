@@ -47,7 +47,7 @@ class Component extends DCLogic {
         const c = method ? M[method] : null;
         return {
           label, href, method: method || '',
-          style: base + (on ? 'background: rgba(159,103,255,.12); color: #FFFFFF; box-shadow: inset 2px 0 0 #A783FF;' : 'color: #A9A5B6;'),
+          style: base + (on ? 'background: rgba(159,103,255,.12); color: #FFFFFF;' : 'color: #A9A5B6;'),
           mstyle: c ? 'display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-family: JetBrains Mono, monospace; font-size: 9.5px; font-weight: 500; background: ' + c[0] + '; color: ' + c[1] + ';' : '',
         };
       }),

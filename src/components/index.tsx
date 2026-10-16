@@ -110,7 +110,7 @@ export function Sidebar({ active }: { active: string }) {
               const on = it.id === active
               const c = it.method ? METHOD_COLORS[it.method] : null
               return (
-                <a key={it.id} href={it.path} className={on ? "side-link on" : "side-link"} aria-current={on ? "page" : undefined} style={{ ...base, ...(on ? { background: "rgba(159,103,255,.12)", color: "#FFFFFF", boxShadow: "inset 2px 0 0 #A783FF" } : { color: "#A9A5B6" }) }}>
+                <a key={it.id} href={it.path} className={on ? "side-link on" : "side-link"} aria-current={on ? "page" : undefined} style={{ ...base, ...(on ? { background: "rgba(159,103,255,.12)", color: "#FFFFFF" } : { color: "#A9A5B6" }) }}>
                   {c && <span style={{ display: "inline-flex", alignItems: "center", height: 18, padding: "0 6px", borderRadius: 5, fontFamily: "JetBrains Mono, monospace", fontSize: 9.5, fontWeight: 500, background: c[0], color: c[1] }}>{it.method}</span>}
                   {it.label}
                 </a>
