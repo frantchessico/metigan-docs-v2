@@ -47,8 +47,8 @@ export default function Mcp() {
                   <span className="lbl">server URL, Streamable HTTP</span>
                 </div>{" "}
                 <div className="card stat">
-                  <span className="num">17</span>
-                  <span className="lbl">tools: sending, inbox, contacts, results, domains</span>
+                  <span className="num">19</span>
+                  <span className="lbl">tools: sending, inbox, auto-replies, contacts, results, domains</span>
                 </div>{" "}
               </div>{" "}
               <h2 className="h2" id="connect">
@@ -139,8 +139,8 @@ export default function Mcp() {
                       <td>
                         <span className="chip gr">Read only</span>
                       </td>
-                      <td>Look things up: sends, inbox, contacts, campaigns, domains. Never sends.</td>
-                      <td>12</td>
+                      <td>Look things up: sends, inbox, auto-replies, contacts, campaigns, domains. Never sends.</td>
+                      <td>13</td>
                     </tr>
                     <tr>
                       <td>
@@ -153,8 +153,8 @@ export default function Mcp() {
                       <td>
                         <span className="chip ok">Full access</span>
                       </td>
-                      <td>Everything, including organizing the inbox and contacts.</td>
-                      <td>17</td>
+                      <td>Everything, including organizing the inbox, auto-replies and contacts.</td>
+                      <td>19</td>
                     </tr>
                   </tbody>
                 </table>{" "}
@@ -250,6 +250,20 @@ export default function Mcp() {
                         <span className="ic">update_thread</span>
                       </td>
                       <td>Archive, mark read, spam or trash</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_autoreplies</span>
+                      </td>
+                      <td>The inbox’s auto-reply rules and what they sent</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">set_autoreply</span>
+                      </td>
+                      <td>Set, switch or delete an address’s auto-reply</td>
                       <td>Full access</td>
                     </tr>
                     <tr>

@@ -367,6 +367,13 @@ export const INDEX: Entry[] = [
   "page": "Inbox"
  },
  {
+  "title": "Auto-replies",
+  "path": "/inbox#autoreplies",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
   "title": "Spam and folders",
   "path": "/inbox#spam",
   "group": "Receiving",

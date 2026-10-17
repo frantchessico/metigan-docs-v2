@@ -35,6 +35,7 @@ export default function Inbox() {
                   ["replies", "Capture replies"],
                   ["webhook", "The email.received webhook"],
                   ["api", "Read and answer with the API"],
+                  ["autoreplies", "Auto-replies"],
                   ["spam", "Spam and folders"],
                   ["limits", "Limits"],
                 ]}
@@ -392,6 +393,97 @@ export default function Inbox() {
                 </pre>{" "}
               </div>{" "}
               <p className="p">The reply goes from the address that received the message, to its sender only, with the threading headers set.</p>{" "}
+              <h2 className="h2" id="autoreplies">
+                Auto-replies
+              </h2>{" "}
+              <p className="p">
+                {"An auto-reply answers whoever writes to an address, or to a whole receiving domain, by itself. Set it up in "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Inbox → Receiving → Auto-replies</b>. A rule on an address comes before the rule of its
+                domain, and only one rule answers a message.
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "26%" }}>Mode</th>
+                      <th>When it answers</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">always</span>
+                      </td>
+                      <td>Every new conversation: “We got your message and reply within 24 hours.”</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">outside_hours</span>
+                      </td>
+                      <td>Only outside your weekly opening hours, in your time zone, and on the holidays you list.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">away</span>
+                      </td>
+                      <td>Between a start and an end date. After the end it stops by itself.</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <p className="p">
+                {"The text can use "}
+                <span className="ic">{"{{name}}"}</span>
+                {", "}
+                <span className="ic">{"{{email}}"}</span>
+                {", "}
+                <span className="ic">{"{{subject}}"}</span>
+                {" and "}
+                <span className="ic">{"{{workspace}}"}</span>
+                {
+                  ". The answer goes to the sender only, in the same conversation, from the address that received the mail when its domain is verified for sending (otherwise from Metigan’s sender, with replies back to your inbox). It shows in the conversation with an "
+                }
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Auto-reply</b>
+                {" badge, and the conversation’s details say why one was or wasn’t sent."}
+              </p>{" "}
+              <div className="call info">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#D2C0FF"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  style={{ flex: "none", marginTop: "2px" }}
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8h.01M11 12h1v5h1" />
+                </svg>
+                <span>
+                  {
+                    "Auto-replies never answer mailing lists and newsletters, other automatic replies, bounces, spam, senders that fail SPF, DKIM or DMARC, noreply addresses or your own domains. Each sender gets at most one auto-reply every 4 days (1 to 30, per rule), and the reply is marked "
+                  }
+                  <span className="ic">Auto-Submitted: auto-replied</span>
+                  {" so other robots don’t answer it."}
+                </span>
+              </div>{" "}
+              <p className="p">
+                {
+                  "Each auto-reply uses one sending credit. Per account, per day: 50 on Free, 1,000 on Pro, 5,000 on Growth and 20,000 on Business. Free has one rule in "
+                }
+                <span className="ic">always</span>
+                {" mode; outside hours and away start on Pro. With an API key, "}
+                <span className="ic">GET /api/v1/inbox/autoreplies</span>
+                {" lists the rules and "}
+                <span className="ic">{"PUT /api/v1/inbox/autoreplies/{addressOrDomainId}"}</span>
+                {" sets one; the MCP server has "}
+                <span className="ic">get_autoreplies</span>
+                {" and "}
+                <span className="ic">set_autoreply</span>.
+              </p>{" "}
               <h2 className="h2" id="spam">
                 Spam and folders
               </h2>{" "}
@@ -497,6 +589,9 @@ export default function Inbox() {
             </TocA>
             <TocA href="#api" className="toc-a">
               Read and answer with the API
+            </TocA>
+            <TocA href="#autoreplies" className="toc-a">
+              Auto-replies
             </TocA>
             <TocA href="#spam" className="toc-a">
               Spam and folders
