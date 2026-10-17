@@ -227,7 +227,7 @@ export default function Smtp() {
               </div>{" "}
               <div className="pager">
                 <a href="/sending/attachments">← Attachments</a>
-                <a href="/audiences/contacts">Contacts →</a>
+                <a href="/inbox">Inbox →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}

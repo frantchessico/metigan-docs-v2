@@ -27,7 +27,7 @@
 .pg-Domains .amb{background:rgba(251,191,36,.12);color:#FCD34D}
 .pg-Domains .gr{background:rgba(255,255,255,.07);color:#D6D3E0}
 .pg-Domains .toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
-.pg-Domains .toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pg-Domains .toc-a.on{color:#FFFFFF}
 .pg-Domains .pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
 .pg-Domains .st{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
 .pg-Domains .sn{width:28px;height:28px;flex:none;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:#FFFFFF;background:linear-gradient(180deg,#A47BFF,#7C3AED)}

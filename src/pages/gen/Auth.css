@@ -33,7 +33,7 @@
 .pg-Auth .vi{background:rgba(159,103,255,.18);color:#D2C0FF}
 .pg-Auth .gr{background:rgba(255,255,255,.07);color:#D6D3E0}
 .pg-Auth .toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
-.pg-Auth .toc-a.on{color:#FFFFFF;box-shadow:inset 2px 0 0 #A783FF}
+.pg-Auth .toc-a.on{color:#FFFFFF}
 .pg-Auth .pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
 @media (max-width:1100px){.pg-Auth .toc{display:none!important}}
 @media (max-width:800px){.pg-Auth .side{display:none!important}}

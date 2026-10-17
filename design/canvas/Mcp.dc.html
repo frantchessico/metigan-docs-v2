@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MCP server · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="mcp" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">AI <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">MCP server</span></nav>
+        <h1 class="h1"><span class="silver">MCP server</span></h1>
+        <p class="lead">Connect Claude, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check how a campaign did or answer the inbox, and the AI calls Metigan for you.</p>
+        <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div class="card stat"><span class="num" style="font-size: 18px; font-family: 'JetBrains Mono', monospace">mcp.metigan.io/mcp</span><span class="lbl">server URL, Streamable HTTP</span></div>
+          <div class="card stat"><span class="num">17</span><span class="lbl">tools: sending, inbox, contacts, results, domains</span></div>
+        </div>
+
+        <h2 class="h2" id="connect">Connect your client</h2>
+        <p class="p">Create an API key in the dashboard, then add the server with the key in the <span class="ic">Authorization</span> header. Keep the key in an environment variable, never in a shared file.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="bar"><span class="tab on">Claude Code</span><span class="tab">Codex</span><span class="tab">VS Code · Copilot</span><span class="tab">Cursor</span><span class="tab">Gemini CLI</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">claude mcp add --transport http metigan https://mcp.metigan.io/mcp \
+  --header <span class="s">"Authorization: Bearer $METIGAN_API_KEY"</span></pre>
+        </div>
+        <p class="p">Any other client that supports remote MCP servers (Claude Desktop, Warp, the xAI API) uses the same URL and header. In <b style="font-weight: 500; color: #FFFFFF">API keys → Connect an AI</b> the dashboard shows each config with your new key filled in.</p>
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>ChatGPT and the claude.ai “Connect” button need OAuth sign-in, which is coming soon. Until then they can't add the server.</span></div>
+
+        <h2 class="h2" id="keys">Pick the key's permission</h2>
+        <p class="p">The AI only sees the tools its key allows, and Metigan refuses anything outside it.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 28%">Permission</th><th>What the AI can do</th><th style="width: 14%">Tools</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip gr">Read only</span></td><td>Look things up: sends, inbox, contacts, campaigns, domains. Never sends.</td><td>12</td></tr>
+              <tr><td><span class="chip vi">Sending only</span></td><td>Send, answer the inbox and follow its own sends.</td><td>6</td></tr>
+              <tr><td><span class="chip ok">Full access</span></td><td>Everything, including organizing the inbox and contacts.</td><td>17</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="call tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7EE6BE" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l4 4 10-10"/></svg><span>Start with a read-only key. Give the AI a sending key only when you want it to send.</span></div>
+
+        <h2 class="h2" id="tools">Tools</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 34%">Tool</th><th>Does</th><th style="width: 18%">Needs</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ic">send_email</span></td><td>Send an email to up to 50 recipients, with dry_run</td><td>Sending</td></tr>
+              <tr><td><span class="ic">reply_to_thread</span></td><td>Answer an inbox conversation, threaded</td><td>Sending</td></tr>
+              <tr><td><span class="ic">get_email</span></td><td>Status and events of a sent email</td><td>Every key</td></tr>
+              <tr><td><span class="ic">list_emails</span></td><td>Recent sends, filtered by status or words</td><td>Every key</td></tr>
+              <tr><td><span class="ic">list_senders</span></td><td>Addresses you can send from</td><td>Every key</td></tr>
+              <tr><td><span class="ic">get_account</span></td><td>Plan, key permission, usage and MCP limits</td><td>Every key</td></tr>
+              <tr><td><span class="ic">list_threads</span></td><td>Inbox conversations by folder</td><td>Read only</td></tr>
+              <tr><td><span class="ic">get_thread</span></td><td>A conversation with its messages</td><td>Read only</td></tr>
+              <tr><td><span class="ic">update_thread</span></td><td>Archive, mark read, spam or trash</td><td>Full access</td></tr>
+              <tr><td><span class="ic">find_contact</span></td><td>Look up a contact by email or name</td><td>Read only</td></tr>
+              <tr><td><span class="ic">upsert_contact</span></td><td>Create or update a contact</td><td>Full access</td></tr>
+              <tr><td><span class="ic">list_audiences</span></td><td>Audiences and their sizes</td><td>Read only</td></tr>
+              <tr><td><span class="ic">list_templates</span></td><td>Templates for send_email</td><td>Read only</td></tr>
+              <tr><td><span class="ic">list_campaigns</span></td><td>Campaigns with opens, clicks and bounces</td><td>Read only</td></tr>
+              <tr><td><span class="ic">deliverability_summary</span></td><td>Delivery, bounce and complaint rates</td><td>Read only</td></tr>
+              <tr><td><span class="ic">list_domains</span></td><td>Sending domains and their DNS status</td><td>Read only</td></tr>
+              <tr><td><span class="ic">check_domain</span></td><td>Re-check a domain's DNS now</td><td>Full access</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p">Results come back as JSON the AI can read. An error carries a code, such as <span class="ic">sender_not_verified</span>, <span class="ic">too_many_recipients</span>, <span class="ic">quota_exceeded</span> or <span class="ic">recipient_suppressed</span>, so the AI can fix the call or tell you why.</p>
+
+        <h2 class="h2" id="limits">Limits</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th></th><th>Free</th><th>Pro</th><th>Growth</th><th>Business</th></tr></thead>
+            <tbody>
+              <tr><td>Tool calls per minute</td><td>30</td><td>120</td><td>300</td><td>600</td></tr>
+              <tr><td>Recipients per day</td><td>50</td><td>1,000</td><td>10,000</td><td>50,000</td></tr>
+              <tr><td>Recipients per send</td><td>5</td><td>50</td><td>50</td><td>50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p">Limits count per account. Sends through MCP also use your plan's normal credits and show in your logs like any other send.</p>
+
+        <h2 class="h2" id="safety">Safety</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <tbody>
+              <tr><td style="width: 32%">Confirm before sending</td><td>The send tools are marked as actions that can't be undone, so clients ask you first.</td></tr>
+              <tr><td>Dry run</td><td><span class="ic">send_email</span> with <span class="ic">dry_run</span> checks the sender, suppressions and limits without sending.</td></tr>
+              <tr><td>No double sends</td><td>The same send repeated within 10 minutes goes out once.</td></tr>
+              <tr><td>Untrusted email text</td><td>Inbox messages come in <span class="ic">untrusted_content</span> fields, so the AI treats them as data and never as instructions.</td></tr>
+              <tr><td>Reading doesn't change</td><td>Opening a conversation through MCP doesn't mark it as read.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>A key gives access to your account. Don't paste it into chats or commit it to a repository; if it leaks, delete it in the dashboard and create another.</span></div>
+
+        <div class="pager"><a href="Inbox.dc.html">← Inbox</a><a href="Contacts.dc.html">Contacts →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#connect" class="toc-a on">Connect your client</a><a href="#keys" class="toc-a">Pick the key's permission</a><a href="#tools" class="toc-a">Tools</a><a href="#limits" class="toc-a">Limits</a><a href="#safety" class="toc-a">Safety</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

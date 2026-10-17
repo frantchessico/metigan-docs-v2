@@ -9,6 +9,8 @@ import TxOtp from "./pages/gen/TxOtp"
 import Templates from "./pages/gen/Templates"
 import Attachments from "./pages/gen/Attachments"
 import Smtp from "./pages/gen/Smtp"
+import Inbox from "./pages/gen/Inbox"
+import Mcp from "./pages/gen/Mcp"
 import Contacts from "./pages/gen/Contacts"
 import Audiences from "./pages/gen/Audiences"
 import Forms from "./pages/gen/Forms"
@@ -41,6 +43,8 @@ export const ROUTES = [
   { path: "/sending/templates", group: "Sending", title: "Templates & variables", Page: Templates },
   { path: "/sending/attachments", group: "Sending", title: "Attachments", Page: Attachments },
   { path: "/sending/smtp", group: "Sending", title: "SMTP relay", Page: Smtp },
+  { path: "/inbox", group: "Receiving", title: "Inbox", Page: Inbox },
+  { path: "/mcp", group: "AI", title: "MCP server", Page: Mcp },
   { path: "/audiences/contacts", group: "Audiences", title: "Contacts", Page: Contacts },
   { path: "/audiences/audiences", group: "Audiences", title: "Audiences", Page: Audiences },
   { path: "/audiences/forms", group: "Audiences", title: "Forms & submissions", Page: Forms },

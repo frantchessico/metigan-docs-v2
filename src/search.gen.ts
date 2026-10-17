@@ -325,6 +325,104 @@ export const INDEX: Entry[] = [
   "page": "SMTP relay"
  },
  {
+  "title": "Inbox",
+  "path": "/inbox",
+  "group": "Receiving",
+  "kind": "page",
+  "text": "Receive email at addresses of your own, read and answer it in the dashboard or through the API, and get a webhook for every message. Replies to what you send can land here too, threaded with the email they answer."
+ },
+ {
+  "title": "Addresses",
+  "path": "/inbox#addresses",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "Use your own subdomain",
+  "path": "/inbox#domain",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "Capture replies to what you send",
+  "path": "/inbox#replies",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "The email.received webhook",
+  "path": "/inbox#webhook",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "Read and answer with the API",
+  "path": "/inbox#api",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "Spam and folders",
+  "path": "/inbox#spam",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "Limits",
+  "path": "/inbox#limits",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
+  "title": "MCP server",
+  "path": "/mcp",
+  "group": "AI",
+  "kind": "page",
+  "text": "Connect Claude, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check how a campaign did or answer the inbox, and the AI calls Metigan for you."
+ },
+ {
+  "title": "Connect your client",
+  "path": "/mcp#connect",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
+  "title": "Pick the key's permission",
+  "path": "/mcp#keys",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
+  "title": "Tools",
+  "path": "/mcp#tools",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
+  "title": "Limits",
+  "path": "/mcp#limits",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
+  "title": "Safety",
+  "path": "/mcp#safety",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
   "title": "Contacts",
   "path": "/audiences/contacts",
   "group": "Audiences",

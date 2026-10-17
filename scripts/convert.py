@@ -24,6 +24,8 @@ PAGES = [
     ('Templates', '/sending/templates', 'Sending', 'Templates & variables'),
     ('Attachments', '/sending/attachments', 'Sending', 'Attachments'),
     ('Smtp', '/sending/smtp', 'Sending', 'SMTP relay'),
+    ('Inbox', '/inbox', 'Receiving', 'Inbox'),
+    ('Mcp', '/mcp', 'AI', 'MCP server'),
     ('Contacts', '/audiences/contacts', 'Audiences', 'Contacts'),
     ('Audiences', '/audiences/audiences', 'Audiences', 'Audiences'),
     ('Forms', '/audiences/forms', 'Audiences', 'Forms & submissions'),

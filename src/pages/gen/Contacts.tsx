@@ -269,7 +269,7 @@ export default function Contacts() {
                 {" hold anything else, like plan or city."}
               </p>{" "}
               <div className="pager">
-                <a href="/sending/smtp">← SMTP relay</a>
+                <a href="/mcp">← MCP server</a>
                 <a href="/audiences/audiences">Audiences →</a>
               </div>{" "}
             </div>{" "}

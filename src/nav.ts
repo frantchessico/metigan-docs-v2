@@ -25,6 +25,14 @@ export const GROUPS: NavGroup[] = [
     ],
   },
   {
+    title: "Receiving",
+    items: [{ id: "inbox", label: "Inbox", path: "/inbox" }],
+  },
+  {
+    title: "AI",
+    items: [{ id: "mcp", label: "MCP server", path: "/mcp" }],
+  },
+  {
     title: "Audiences",
     items: [
       { id: "contacts", label: "Contacts", path: "/audiences/contacts" },

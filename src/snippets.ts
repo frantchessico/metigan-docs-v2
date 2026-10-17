@@ -520,5 +520,17 @@ fmt.Println(status.Status)`),
   "ApiGetEmail#1": {
     "404": json({ success: false, error: "Email not found", message: "No email with this id. One accepted a moment ago may still be queued: retry in a few seconds." }),
   },
-}
 
+  "Mcp#0": {
+    Codex: {
+      lang: "sh",
+      code: `# ~/.codex/config.toml
+[mcp_servers.metigan]
+url = "https://mcp.metigan.io/mcp"
+bearer_token_env_var = "METIGAN_API_KEY"`,
+    },
+    "VS Code · Copilot": json({ servers: { metigan: { type: "http", url: "https://mcp.metigan.io/mcp", headers: { Authorization: "Bearer ${input:metigan-key}" } } }, inputs: [{ type: "promptString", id: "metigan-key", description: "Metigan API key", password: true }] }),
+    Cursor: json({ mcpServers: { metigan: { url: "https://mcp.metigan.io/mcp", headers: { Authorization: "Bearer <your API key>" } } } }),
+    "Gemini CLI": json({ mcpServers: { metigan: { httpUrl: "https://mcp.metigan.io/mcp", headers: { Authorization: "Bearer <your API key>" } } } }),
+  },
+}
