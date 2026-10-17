@@ -25,12 +25,13 @@ export default function Mcp() {
                 <span className="silver">MCP server</span>
               </h1>{" "}
               <p className="lead">
-                Connect Claude, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check how a
-                campaign did or answer the inbox, and the AI calls Metigan for you.
+                Connect Claude, ChatGPT, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check
+                how a campaign did or answer the inbox, and the AI calls Metigan for you.
               </p>
               <MobileToc
                 items={[
                   ["connect", "Connect your client"],
+                  ["oauth", "Sign in from claude.ai or ChatGPT"],
                   ["keys", "Pick the key's permission"],
                   ["tools", "Tools"],
                   ["limits", "Limits"],
@@ -85,23 +86,40 @@ export default function Mcp() {
                 <b style={{ fontWeight: "500", color: "#FFFFFF" }}>API keys → Connect an AI</b>
                 {" the dashboard shows each config with your new key filled in."}
               </p>{" "}
-              <div className="call info">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#D2C0FF"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                  style={{ flex: "none", marginTop: "2px" }}
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 8h.01M11 12h1v5h1" />
-                </svg>
-                <span>ChatGPT and the claude.ai “Connect” button need OAuth sign-in, which is coming soon. Until then they can't add the server.</span>
+              <h2 className="h2" id="oauth">
+                Sign in from claude.ai or ChatGPT
+              </h2>{" "}
+              <p className="p">
+                {"Apps with connectors sign in with your Metigan account instead of a key. Add a custom connector with the URL "}
+                <span className="ic">https://mcp.metigan.io/mcp</span>; the app opens Metigan, and you choose the workspace and what the app can do.
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <tbody>
+                    <tr>
+                      <td style={{ width: "32%" }}>Claude</td>
+                      <td>Settings → Connectors → Add custom connector</td>
+                    </tr>
+                    <tr>
+                      <td>ChatGPT</td>
+                      <td>Settings → Apps &amp; Connectors → Create (developer mode)</td>
+                    </tr>
+                    <tr>
+                      <td>Other OAuth clients</td>
+                      <td>
+                        {"Discovered from "}
+                        <span className="ic">/.well-known/oauth-protected-resource</span>; PKCE and dynamic client registration supported
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
               </div>{" "}
+              <p className="p">
+                {"The connection shows in "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>API keys</b>
+                {" as an app connected through OAuth. Its access renews itself until you disconnect it there; only a workspace owner can connect an app."}
+              </p>{" "}
               <h2 className="h2" id="keys">
                 Pick the key's permission
               </h2>{" "}
@@ -416,6 +434,9 @@ export default function Mcp() {
             </p>{" "}
             <TocA href="#connect" className="toc-a on">
               Connect your client
+            </TocA>
+            <TocA href="#oauth" className="toc-a">
+              Sign in from claude.ai or ChatGPT
             </TocA>
             <TocA href="#keys" className="toc-a">
               Pick the key's permission

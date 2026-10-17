@@ -385,11 +385,18 @@ export const INDEX: Entry[] = [
   "path": "/mcp",
   "group": "AI",
   "kind": "page",
-  "text": "Connect Claude, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check how a campaign did or answer the inbox, and the AI calls Metigan for you."
+  "text": "Connect Claude, ChatGPT, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check how a campaign did or answer the inbox, and the AI calls Metigan for you."
  },
  {
   "title": "Connect your client",
   "path": "/mcp#connect",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
+  "title": "Sign in from claude.ai or ChatGPT",
+  "path": "/mcp#oauth",
   "group": "AI",
   "kind": "section",
   "page": "MCP server"
