@@ -549,6 +549,90 @@ export const INDEX: Entry[] = [
   "page": "Forms & submissions"
  },
  {
+  "title": "After a submission",
+  "path": "/audiences/forms#after",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Forms & submissions"
+ },
+ {
+  "title": "After a submission",
+  "path": "/forms/actions",
+  "group": "Audiences",
+  "kind": "page",
+  "text": "When Metigan accepts an answer to one of your forms, it can add the person to an audience, start your welcome emails, call your webhooks, fire your workflows and email you. Nothing to code: you set it up on the form."
+ },
+ {
+  "title": "The four actions, in order",
+  "path": "/forms/actions#order",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Add respondents to an audience",
+  "path": "/forms/actions#contact",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Send a welcome email",
+  "path": "/forms/actions#welcome",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Notification email",
+  "path": "/forms/actions#notify",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Workflows",
+  "path": "/forms/actions#workflows",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Webhook",
+  "path": "/forms/actions#webhook",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Every channel, every form",
+  "path": "/forms/actions#channels",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "When they run",
+  "path": "/forms/actions#timing",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "See what ran",
+  "path": "/forms/actions#outcome",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
+  "title": "Form settings",
+  "path": "/forms/actions#settings",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "After a submission"
+ },
+ {
   "title": "Forms embed",
   "path": "/forms-embed",
   "group": "Forms embed",
@@ -1001,7 +1085,7 @@ export const INDEX: Entry[] = [
   "path": "/webhooks",
   "group": "Events",
   "kind": "page",
-  "text": "Metigan sends a signed POST to your server when something happens to an email, a contact or an audience — delivered, opened, bounced and more."
+  "text": "Metigan sends a signed POST to your server when something happens to an email, a contact, an audience, a form or a workflow — delivered, opened, bounced, a form answered and more."
  },
  {
   "title": "Add an endpoint",
@@ -1020,6 +1104,20 @@ export const INDEX: Entry[] = [
  {
   "title": "Payload",
   "path": "/webhooks#payload",
+  "group": "Events",
+  "kind": "section",
+  "page": "Webhooks"
+ },
+ {
+  "title": "form.submitted",
+  "path": "/webhooks#form-submitted",
+  "group": "Events",
+  "kind": "section",
+  "page": "Webhooks"
+ },
+ {
+  "title": "automation.triggered",
+  "path": "/webhooks#automation-triggered",
   "group": "Events",
   "kind": "section",
   "page": "Webhooks"
@@ -1340,7 +1438,7 @@ export const INDEX: Entry[] = [
   "path": "/api/forms",
   "group": "API reference",
   "kind": "page",
-  "text": "Create forms, publish them on a hosted link and read the answers. Guide: Forms."
+  "text": "Create forms, publish them on a hosted link and read the answers. Guides: Forms, and After a submission for what runs on each answer (audience, sequences, workflows, webhooks, notification email)."
  },
  {
   "title": "Create a form",

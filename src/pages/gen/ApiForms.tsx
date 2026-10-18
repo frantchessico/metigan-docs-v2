@@ -25,11 +25,15 @@ export default function ApiForms() {
                 <span className="silver">Forms</span>
               </h1>{" "}
               <p className="lead">
-                {"Create forms, publish them on a hosted link and read the answers. Guide: "}
+                {"Create forms, publish them on a hosted link and read the answers. Guides: "}
                 <a href="/audiences/forms" className="lk">
                   Forms
                 </a>
-                .
+                {", and "}
+                <a href="/forms/actions" className="lk">
+                  After a submission
+                </a>
+                {" for what runs on each answer (audience, sequences, workflows, webhooks, notification email)."}
               </p>{" "}
               <section className="sec" id="create" style={{ marginTop: "36px" }}>
                 {" "}
@@ -82,6 +86,17 @@ export default function ApiForms() {
                         <p className="pd">Text under the title.</p>
                       </div>
                       <div className="param">
+                        <span className="pn">audienceId</span>
+                        <span className="pt">string</span>
+                        <p className="pd">
+                          {"Audience the respondents join as contacts (see "}
+                          <a href="/forms/actions#contact" className="lk">
+                            After a submission
+                          </a>
+                          ).
+                        </p>
+                      </div>
+                      <div className="param">
                         <span className="pn">settings</span>
                         <span className="pt">object</span>
                         <p className="pd">
@@ -90,7 +105,7 @@ export default function ApiForms() {
                           <span className="ic">redirectUrl</span>
                           {", "}
                           <span className="ic">notifyEmail</span>
-                          {", "}
+                          {" (up to 5 addresses of people of your account, comma separated), "}
                           <span className="ic">allowMultipleSubmissions</span>
                           {", "}
                           <span className="ic">showProgressBar</span>…
@@ -320,7 +335,12 @@ export default function ApiForms() {
                         embed endpoint
                       </a>
                       {" instead. A form that isn’t accepting answers returns "}
-                      <span className="ic">403</span>.
+                      <span className="ic">403</span>
+                      {". Accepted answers run the form’s "}
+                      <a href="/forms/actions" className="lk">
+                        actions
+                      </a>
+                      {" a few seconds later, as answers from the hosted page do."}
                     </p>
                     <p className="lbl" style={{ margin: "22px 0 0", fontWeight: "500", letterSpacing: ".1em", textTransform: "uppercase" }}>
                       Body
@@ -406,7 +426,13 @@ export default function ApiForms() {
                   {" "}
                   <div>
                     <p className="p" style={{ marginTop: "0" }}>
-                      Every answer to one form, a page at a time.
+                      {
+                        "Every answer to one form, a page at a time. What ran after each answer (contact, webhook, workflows, notification) is shown on the submission in the dashboard; see "
+                      }
+                      <a href="/forms/actions#outcome" className="lk">
+                        See what ran
+                      </a>
+                      .
                     </p>
                     <p className="lbl" style={{ margin: "22px 0 0", fontWeight: "500", letterSpacing: ".1em", textTransform: "uppercase" }}>
                       Query

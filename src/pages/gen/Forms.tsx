@@ -31,6 +31,7 @@ export default function Forms() {
                   ["fields", "Field types"],
                   ["publish", "Publish it"],
                   ["answers", "Read the answers"],
+                  ["after", "After a submission"],
                 ]}
               />{" "}
               <h2 className="h2" id="create">
@@ -203,9 +204,23 @@ export default function Forms() {
                   {" with your API key is for your server only, never the browser."}
                 </span>
               </div>{" "}
+              <h2 className="h2" id="after">
+                After a submission
+              </h2>{" "}
+              <p className="p">
+                {"Each accepted answer can add the person to an audience (which starts your welcome sequences), send the "}
+                <span className="ic">form.submitted</span>
+                {" webhook, fire your "}
+                <b>Form submitted</b>
+                {" workflows and email you the answers. Link the form to an audience and set a notification address in the builder; see "}
+                <a href="/forms/actions" className="lk">
+                  After a submission
+                </a>
+                {" for how answers become contacts and how to send a welcome email."}
+              </p>{" "}
               <div className="pager">
                 <a href="/audiences/audiences">← Audiences</a>
-                <a href="/forms-embed">Forms embed →</a>
+                <a href="/forms/actions">After a submission →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}
@@ -225,6 +240,9 @@ export default function Forms() {
             </TocA>
             <TocA href="#answers" className="toc-a">
               Read the answers
+            </TocA>
+            <TocA href="#after" className="toc-a">
+              After a submission
             </TocA>{" "}
           </aside>{" "}
         </div>{" "}

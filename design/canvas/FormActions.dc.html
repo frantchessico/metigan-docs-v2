@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>After a submission · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="forms-actions" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Audiences <span style="margin: 0 6px">/</span> Forms <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">After a submission</span></nav>
+        <h1 class="h1"><span class="silver">After a submission</span></h1>
+        <p class="lead">When Metigan accepts an answer to one of your forms, it can add the person to an audience, start your welcome emails, call your webhooks, fire your workflows and email you. Nothing to code: you set it up on the form.</p>
+
+        <h2 class="h2" id="order">The four actions, in order</h2>
+
+        <p class="p">Each accepted submission runs these four steps, one after the other. A step that has nothing to do is skipped; the others still run.</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>#</th><th>Action</th><th>Runs when</th></tr></thead><tbody><tr><td>1</td><td><b>Add to the audience</b></td><td>The form is linked to an audience, <b>Add respondents to the audience</b> is on (it is by default) and an email field was answered.</td></tr><tr><td>2</td><td><b>Webhook</b> <span class="ic">form.submitted</span></td><td>You have a webhook endpoint subscribed to <span class="ic">form.submitted</span>.</td></tr><tr><td>3</td><td><b>Workflows</b></td><td>You have an active workflow with the trigger <b>Form submitted</b> (<span class="ic">form_submitted</span>) for this form.</td></tr><tr><td>4</td><td><b>Notification email</b></td><td>The form has a notification address (<span class="ic">settings.notifyEmail</span>).</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="contact">Add respondents to an audience</h2>
+
+        <p class="p">Link the form to an audience in the form builder settings. Each answer then becomes a contact of that audience, with <span class="ic">source: "form"</span>. Metigan reads the answers by each field&#8217;s integration name (the name you give the field in the builder, also the key in <span class="ic">data</span>):</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Contact field</th><th>Taken from</th></tr></thead><tbody><tr><td><b>Email</b></td><td>The email field named <span class="ic">email</span>; otherwise the first email field that was answered. No email answered: no contact.</td></tr><tr><td><b>First name</b></td><td><span class="ic">first_name</span>, <span class="ic">firstname</span>, <span class="ic">given_name</span>, <span class="ic">primeiro_nome</span>, <span class="ic">nome_proprio</span></td></tr><tr><td><b>Last name</b></td><td><span class="ic">last_name</span>, <span class="ic">lastname</span>, <span class="ic">family_name</span>, <span class="ic">surname</span>, <span class="ic">apelido</span>, <span class="ic">sobrenome</span>, <span class="ic">ultimo_nome</span></td></tr><tr><td><b>Full name</b></td><td><span class="ic">name</span>, <span class="ic">full_name</span>, <span class="ic">fullname</span>, <span class="ic">your_name</span>, <span class="ic">nome</span>, <span class="ic">nome_completo</span>, <span class="ic">seu_nome</span>, <span class="ic">o_seu_nome</span>. Split at the first space: “Jane van Doe” is first name “Jane”, last name “van Doe”.</td></tr><tr><td><b>Phone</b></td><td>The first <span class="ic">phone</span> field.</td></tr><tr><td><b>Custom fields</b></td><td>Every other answer, as <span class="ic">customFields.&lt;integration name&gt;</span>. Password and file fields are never copied.</td></tr><tr><td><b>Tags</b></td><td>The tags you set on the form (up to 10, each up to 50 characters), added to the contact.</td></tr></tbody></table></div>
+
+        <h3 class="h3">New and existing contacts</h3>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px"><b>New email in that audience:</b> Metigan creates the contact. It counts toward your plan&#8217;s contact limit; when the plan is full the contact is not created (reason <span class="ic">contact_limit</span>) and the other actions still run. A new contact is like any other: it starts the audience&#8217;s <a href="#welcome" class="lk">welcome sequences</a>, sends the <span class="ic">contact.created</span> webhook and fires the audience&#8217;s <b>Subscriber joins</b> workflows.</li><li style="margin-top: 8px"><b>Email already in that audience:</b> Metigan updates the name, phone and custom fields and adds the tags. The contact&#8217;s status never changes: someone who unsubscribed stays unsubscribed (reason <span class="ic">unsubscribed</span>), and an existing contact does not start the welcome emails again.</li></ul>
+
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>To keep the answers without adding contacts (a feedback survey, say), turn <b>Add respondents to the audience</b> off or leave the form without an audience.</span></div>
+
+        <h2 class="h2" id="welcome">Send a welcome email</h2>
+
+        <p class="p">Welcome emails are an email sequence that starts when someone joins the audience. The form puts them in the audience; the sequence does the sending.</p>
+
+        <ol class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">In the form builder settings, link the form to an audience.</li><li style="margin-top: 8px">Keep <b>Add respondents to the audience</b> on.</li><li style="margin-top: 8px">Create an email sequence for that audience with the trigger <b>Subscriber joins</b>, write the first email and set the sequence active.</li><li style="margin-top: 8px">Answer the form with a new email address. The contact appears in the audience and the first email of the sequence goes out on its schedule.</li></ol>
+
+        <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>The sequence starts only for new contacts. Someone already in the audience who answers again is updated, not welcomed twice. Workflows do not send emails themselves: use a sequence for the emails after a sign-up.</span></div>
+
+        <h2 class="h2" id="notify">Notification email</h2>
+
+        <p class="p">Put up to five addresses, comma separated, in the form&#8217;s notification setting (<span class="ic">settings.notifyEmail</span>). Each one gets an email with the answers when someone submits the form.</p>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px"><b>Who receives it:</b> only people of your account, that is the account owner&#8217;s email and the emails of your workspace members. Any other address is skipped and listed in <span class="ic">notifySkipped</span>. This stops a public form from being used to send email to strangers through Metigan.</li><li style="margin-top: 8px"><b>From and Reply-To:</b> it comes from <span class="ic">Metigan &lt;no-reply@metigan.io&gt;</span> with Reply-To set to the respondent&#8217;s email, so you can answer them with one click.</li><li style="margin-top: 8px"><b>Content:</b> the subject is “New response: &lt;form title&gt;”, in the language of the respondent&#8217;s browser (English or Portuguese). It lists up to 25 answers and links to the form&#8217;s submissions in the dashboard.</li><li style="margin-top: 8px"><b>Limit:</b> at most 100 notifications per form per hour. Past that, answers are still saved and the other actions run, but no email is sent (<span class="ic">notifyError: "rate_limited"</span>).</li></ul>
+
+        <p class="p">An address that is not an email, or more than five, is refused when you save the form (<span class="ic">400 settings.notifyEmail: …</span>).</p>
+
+        <h2 class="h2" id="workflows">Workflows</h2>
+
+        <p class="p">Create a workflow with the trigger <b>Form submitted</b> and pick the form. While the workflow is active, every submission of that form counts as a run in the workflow&#8217;s stats and sends the <a href="Webhooks.dc.html#automation-triggered" class="lk"><span class="ic">automation.triggered</span></a> webhook, with the workflow and the submission. Use it to start your own process on your server.</p>
+
+        <h2 class="h2" id="webhook">Webhook</h2>
+
+        <p class="p">Subscribe an endpoint to <a href="Webhooks.dc.html#form-submitted" class="lk"><span class="ic">form.submitted</span></a> in <b>Developers → Webhooks</b>. Each submission is delivered once, signed and retried like every other webhook, with the form, the channel, the origin, the UTM parameters, the answers and the contact (when one was added). Password answers are never included.</p>
+
+        <h2 class="h2" id="channels">Every channel, every form</h2>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">The actions run for every accepted submission, however it came in: the hosted page, the embed script or components, a plain HTML post, and <span class="ic">POST /api/submissions</span> from your server with the API key.</li><li style="margin-top: 8px">Forms that keep no responses (<span class="ic">settings.storeResponses: false</span>) still run them. The answer is not saved, so the webhook has an empty <span class="ic">submissionId</span>.</li><li style="margin-top: 8px">Suspected bots (the honeypot was filled, or the form was sent too fast) run nothing: no contact, no webhook, no workflow, no email.</li></ul>
+
+        <h2 class="h2" id="timing">When they run</h2>
+
+        <p class="p">The submission is saved and answered first; the actions run a few seconds later, in the background, so the person filling the form never waits for them. If a step fails (your webhook endpoint is down, say) Metigan retries it, and steps that already finished are not repeated: one submission gives one contact, one webhook delivery and one notification.</p>
+
+        <h2 class="h2" id="outcome">See what ran</h2>
+
+        <p class="p">Once the actions have run, the submission shows the outcome. In the dashboard it is on the submission; in the form&#8217;s submissions as the API returns them to the dashboard (<span class="ic">GET /api/v2/submissions?formId=…</span>) it is the <span class="ic">actions</span> object. It is absent while the actions are pending, and for submissions made before this feature.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">submission.actions</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">{
+  <span class="w">"actions"</span>: {
+    <span class="w">"contact"</span>: { <span class="w">"status"</span>: <span class="s">"created"</span>, <span class="w">"contactId"</span>: <span class="s">"6ac11b951ad575b2f7fb9b42"</span> },
+    <span class="w">"notified"</span>: [<span class="s">"owner@acme.com"</span>],
+    <span class="w">"notifySkipped"</span>: [<span class="s">"someone@gmail.com"</span>],
+    <span class="w">"workflows"</span>: <span class="v">1</span>,
+    <span class="w">"webhook"</span>: <span class="k">true</span>,
+    <span class="w">"at"</span>: <span class="s">"2026-10-18T12:00:00Z"</span>
+  }
+}</pre></div>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Key</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="ic">contact.status</span></td><td><span class="chip ok">created</span></td><td>A new contact was added to the audience.</td></tr><tr><td></td><td><span class="chip vi">updated</span></td><td>The email was already in the audience; its details and tags were updated.</td></tr><tr><td></td><td><span class="chip gr">skipped</span></td><td>No contact was added; <span class="ic">reason</span> says why.</td></tr><tr><td></td><td><span class="chip bad">failed</span></td><td>Adding the contact failed (<span class="ic">reason: "error"</span>); it is retried.</td></tr><tr><td><span class="ic">contact.reason</span></td><td><span class="ic">no_audience</span></td><td>The form is not linked to an audience.</td></tr><tr><td></td><td><span class="ic">disabled</span></td><td><b>Add respondents to the audience</b> is off.</td></tr><tr><td></td><td><span class="ic">no_email</span></td><td>No email field was answered.</td></tr><tr><td></td><td><span class="ic">audience_missing</span></td><td>The linked audience was deleted.</td></tr><tr><td></td><td><span class="ic">contact_limit</span></td><td>Your plan&#8217;s contact limit is reached.</td></tr><tr><td></td><td><span class="ic">unsubscribed</span></td><td>The contact had unsubscribed; it stays unsubscribed (status <span class="ic">updated</span>).</td></tr><tr><td></td><td><span class="ic">error</span></td><td>Something went wrong on our side.</td></tr><tr><td><span class="ic">contact.contactId</span></td><td>string</td><td>The contact that was created or updated.</td></tr><tr><td><span class="ic">notified</span></td><td>string[]</td><td>Addresses the notification email was sent to.</td></tr><tr><td><span class="ic">notifySkipped</span></td><td>string[]</td><td>Addresses skipped because they are not people of your account.</td></tr><tr><td><span class="ic">notifyError</span></td><td><span class="ic">invalid_address</span></td><td>The notification address is not a valid email.</td></tr><tr><td></td><td><span class="ic">rate_limited</span></td><td>More than 100 notifications for this form in the last hour.</td></tr><tr><td></td><td><span class="ic">send_failed</span></td><td>The email could not be sent.</td></tr><tr><td><span class="ic">workflows</span></td><td>number</td><td>How many workflows fired.</td></tr><tr><td><span class="ic">webhook</span></td><td>boolean</td><td>Whether the <span class="ic">form.submitted</span> webhook was dispatched.</td></tr><tr><td><span class="ic">at</span></td><td>string</td><td>When the actions finished.</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="settings">Form settings</h2>
+
+        <p class="p">The builder sets these for you. In the form&#8217;s JSON they are <span class="ic">audienceId</span>, <span class="ic">settings.notifyEmail</span> and an <span class="ic">actions</span> object, always returned with its defaults:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">form</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">{
+  <span class="w">"audienceId"</span>: <span class="s">"6ac11b811ad575b2f7fb9b41"</span>,
+  <span class="w">"settings"</span>: { <span class="w">"notifyEmail"</span>: <span class="s">"owner@acme.com, sales@acme.com"</span> },
+  <span class="w">"actions"</span>: { <span class="w">"addContact"</span>: <span class="k">true</span>, <span class="w">"contactTags"</span>: [<span class="s">"site"</span>, <span class="s">"lead"</span>] }
+}</pre></div>
+
+        <p class="p">Tags are trimmed and deduplicated; more than 10, or one longer than 50 characters, is refused with <span class="ic">400 actions.contactTags: …</span>.</p>
+
+        <div class="pager"><a href="Forms.dc.html">← Forms</a><a href="EmbedOverview.dc.html">Forms embed →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#order" class="toc-a on">The four actions</a><a href="#contact" class="toc-a">Add to an audience</a><a href="#welcome" class="toc-a">Send a welcome email</a><a href="#notify" class="toc-a">Notification email</a><a href="#workflows" class="toc-a">Workflows</a><a href="#webhook" class="toc-a">Webhook</a><a href="#channels" class="toc-a">Every channel</a><a href="#timing" class="toc-a">When they run</a><a href="#outcome" class="toc-a">See what ran</a><a href="#settings" class="toc-a">Form settings</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

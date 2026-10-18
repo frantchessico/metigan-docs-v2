@@ -27,7 +27,9 @@ export default function Webhooks() {
               <p className="p" style={{ fontSize: "17px", color: "#A6A1B5" }}>
                 {"Metigan sends a signed "}
                 <span className="ic">POST</span>
-                {" to your server when something happens to an email, a contact or an audience — delivered, opened, bounced and more."}
+                {
+                  " to your server when something happens to an email, a contact, an audience, a form or a workflow — delivered, opened, bounced, a form answered and more."
+                }
               </p>{" "}
               <h2 className="h2" id="setup">
                 Add an endpoint
@@ -89,6 +91,26 @@ export default function Webhooks() {
                     <tr>
                       <td className="evn">contact.deleted</td>
                       <td>A contact was removed.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">form.submitted</td>
+                      <td>
+                        {"Someone answered one of your forms: hosted page, embed, HTML post or API. See "}
+                        <a href="#form-submitted" style={{ color: "#D2C0FF" }}>
+                          payload
+                        </a>
+                        .
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">automation.triggered</td>
+                      <td>
+                        {"An active workflow fired: a contact joined its audience, or its form was answered. See "}
+                        <a href="#automation-triggered" style={{ color: "#D2C0FF" }}>
+                          payload
+                        </a>
+                        .
+                      </td>
                     </tr>
                     <tr>
                       <td className="evn">audience.created · updated · deleted</td>
@@ -161,6 +183,394 @@ export default function Webhooks() {
                   </pre>{" "}
                 </div>
               </TabCard>{" "}
+              <h2 className="h2" id="form-submitted">
+                form.submitted
+              </h2>{" "}
+              <p className="p">
+                {
+                  "Sent once for each accepted form submission, from every channel, a few seconds after it arrives. Suspected bots send nothing. Password answers are never included. See "
+                }
+                <a href="/forms/actions" style={{ color: "#D2C0FF" }}>
+                  After a submission
+                </a>
+                {" for everything else that runs."}
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <div style={{ display: "flex", alignItems: "center", gap: "4px", padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
+                  <span className="tab on">form.submitted</span>
+                  <span style={{ flex: "1" }}></span>
+                  <Copy className="lbl" style={{ marginRight: "6px" }}>
+                    Copy
+                  </Copy>
+                </div>{" "}
+                <pre className="code">
+                  {"{\n  "}
+                  <span className="s">{'"event"'}</span>
+                  {": "}
+                  <span className="s">{'"form.submitted"'}</span>
+                  {",\n  "}
+                  <span className="s">{'"messageId"'}</span>
+                  {": "}
+                  <span className="s">{'"form_6ac11c3b1ad575b2f7fb9b51"'}</span>
+                  {",\n  "}
+                  <span className="s">{'"data"'}</span>
+                  {": {\n    "}
+                  <span className="w">{'"formId"'}</span>
+                  {": "}
+                  <span className="s">{'"form-6ac11c2a1ad575b2f7fb9b50"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"formTitle"'}</span>
+                  {": "}
+                  <span className="s">{'"Contact us"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"submissionId"'}</span>
+                  {": "}
+                  <span className="s">{'"6ac11c3b1ad575b2f7fb9b51"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"submittedAt"'}</span>
+                  {": "}
+                  <span className="s">{'"2026-01-15T12:00:00Z"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"channel"'}</span>
+                  {": "}
+                  <span className="s">{'"embed"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"origin"'}</span>
+                  {": "}
+                  <span className="s">{'"https://acme.com"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"utm"'}</span>
+                  {": { "}
+                  <span className="w">{'"source"'}</span>
+                  {": "}
+                  <span className="s">{'"google"'}</span>
+                  {", "}
+                  <span className="w">{'"campaign"'}</span>
+                  {": "}
+                  <span className="s">{'"spring"'}</span>
+                  {" },\n    "}
+                  <span className="w">{'"data"'}</span>
+                  {": { "}
+                  <span className="w">{'"email"'}</span>
+                  {": "}
+                  <span className="s">{'"jane@example.com"'}</span>
+                  {", "}
+                  <span className="w">{'"name"'}</span>
+                  {": "}
+                  <span className="s">{'"Jane Doe"'}</span>
+                  {", "}
+                  <span className="w">{'"message"'}</span>
+                  {": "}
+                  <span className="s">{'"Hi!"'}</span>
+                  {" },\n    "}
+                  <span className="w">{'"answers"'}</span>
+                  {": [\n      { "}
+                  <span className="w">{'"id"'}</span>
+                  {": "}
+                  <span className="s">{'"q-8x86ctv"'}</span>
+                  {", "}
+                  <span className="w">{'"name"'}</span>
+                  {": "}
+                  <span className="s">{'"email"'}</span>
+                  {", "}
+                  <span className="w">{'"label"'}</span>
+                  {": "}
+                  <span className="s">{'"Email"'}</span>
+                  {", "}
+                  <span className="w">{'"type"'}</span>
+                  {": "}
+                  <span className="s">{'"email"'}</span>
+                  {", "}
+                  <span className="w">{'"value"'}</span>
+                  {": "}
+                  <span className="s">{'"jane@example.com"'}</span>
+                  {" },\n      { "}
+                  <span className="w">{'"id"'}</span>
+                  {": "}
+                  <span className="s">{'"q-2m4kd9a"'}</span>
+                  {", "}
+                  <span className="w">{'"name"'}</span>
+                  {": "}
+                  <span className="s">{'"name"'}</span>
+                  {", "}
+                  <span className="w">{'"label"'}</span>
+                  {": "}
+                  <span className="s">{'"Your name"'}</span>
+                  {", "}
+                  <span className="w">{'"type"'}</span>
+                  {": "}
+                  <span className="s">{'"text"'}</span>
+                  {", "}
+                  <span className="w">{'"value"'}</span>
+                  {": "}
+                  <span className="s">{'"Jane Doe"'}</span>
+                  {" },\n      { "}
+                  <span className="w">{'"id"'}</span>
+                  {": "}
+                  <span className="s">{'"q-7p0rt3c"'}</span>
+                  {", "}
+                  <span className="w">{'"name"'}</span>
+                  {": "}
+                  <span className="s">{'"message"'}</span>
+                  {", "}
+                  <span className="w">{'"label"'}</span>
+                  {": "}
+                  <span className="s">{'"Message"'}</span>
+                  {", "}
+                  <span className="w">{'"type"'}</span>
+                  {": "}
+                  <span className="s">{'"textarea"'}</span>
+                  {", "}
+                  <span className="w">{'"value"'}</span>
+                  {": "}
+                  <span className="s">{'"Hi!"'}</span>
+                  {" }\n    ],\n    "}
+                  <span className="w">{'"contact"'}</span>
+                  {": { "}
+                  <span className="w">{'"id"'}</span>
+                  {": "}
+                  <span className="s">{'"6ac11b951ad575b2f7fb9b42"'}</span>
+                  {", "}
+                  <span className="w">{'"status"'}</span>
+                  {": "}
+                  <span className="s">{'"created"'}</span>
+                  {", "}
+                  <span className="w">{'"audienceId"'}</span>
+                  {": "}
+                  <span className="s">{'"6ac11b811ad575b2f7fb9b41"'}</span>
+                  {" }\n  },\n  "}
+                  <span className="s">{'"timestamp"'}</span>
+                  {": 1768478400000\n}"}
+                </pre>{" "}
+              </div>{" "}
+              <div className="card" style={{ marginTop: "18px", overflowX: "auto" }}>
+                <table className="ev" style={{ width: "100%", borderCollapse: "collapse" }}>
+                  <thead>
+                    <tr>
+                      <th>Field</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="evn">formId</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"The form, as "}
+                        <span className="ic">{"form-<id>"}</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">formTitle</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>The form’s title.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">submissionId</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        The saved submission. Empty (<span className="ic">""</span>) when the form keeps no responses.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">submittedAt</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>When it was submitted, RFC 3339 in UTC.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">channel</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"How it came in: "}
+                        <span className="ic">hosted</span>
+                        {", "}
+                        <span className="ic">embed</span>
+                        {", "}
+                        <span className="ic">html</span>
+                        {" or "}
+                        <span className="ic">api</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">origin</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"The page it was sent from, for example "}
+                        <span className="ic">https://acme.com</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">utm</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>object</td>
+                      <td>
+                        {"The "}
+                        <span className="ic">utm_*</span>
+                        {" parameters of the page URL, without the prefix. Absent when there were none."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">data</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>object</td>
+                      <td>Answers keyed by each field’s integration name.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">answers</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>object[]</td>
+                      <td>
+                        {"The same answers in form order, each with "}
+                        <span className="ic">id</span>
+                        {", "}
+                        <span className="ic">name</span>
+                        {", "}
+                        <span className="ic">label</span>
+                        {", "}
+                        <span className="ic">type</span>
+                        {" and "}
+                        <span className="ic">value</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">contact</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>object</td>
+                      <td>
+                        {"The contact the submission created or updated: "}
+                        <span className="ic">id</span>
+                        {", "}
+                        <span className="ic">status</span>
+                        {" ("}
+                        <span className="ic">created</span>
+                        {" or "}
+                        <span className="ic">updated</span>
+                        {") and "}
+                        <span className="ic">audienceId</span>. Absent when no contact was added.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>{" "}
+              <h2 className="h2" id="automation-triggered">
+                automation.triggered
+              </h2>{" "}
+              <p className="p">
+                {"Sent each time an active workflow fires, so your server can run the next step. Workflows with the trigger "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Form submitted</b>
+                {" fire on every submission of their form; "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Subscriber joins</b>
+                {" workflows fire when a new contact joins their audience. Each fire is delivered once."}
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <div style={{ display: "flex", alignItems: "center", gap: "4px", padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
+                  <span className="tab on">automation.triggered</span>
+                  <span style={{ flex: "1" }}></span>
+                  <Copy className="lbl" style={{ marginRight: "6px" }}>
+                    Copy
+                  </Copy>
+                </div>{" "}
+                <pre className="code">
+                  {"{\n  "}
+                  <span className="s">{'"event"'}</span>
+                  {": "}
+                  <span className="s">{'"automation.triggered"'}</span>
+                  {",\n  "}
+                  <span className="s">{'"messageId"'}</span>
+                  {": "}
+                  <span className="s">{'"wf_6ac11d4c1ad575b2f7fb9b60_6ac11c3b1ad575b2f7fb9b51"'}</span>
+                  {",\n  "}
+                  <span className="s">{'"data"'}</span>
+                  {": {\n    "}
+                  <span className="w">{'"workflowId"'}</span>
+                  {": "}
+                  <span className="s">{'"6ac11d4c1ad575b2f7fb9b60"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"workflowName"'}</span>
+                  {": "}
+                  <span className="s">{'"Welcome"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"trigger"'}</span>
+                  {": "}
+                  <span className="s">{'"form_submitted"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"source"'}</span>
+                  {": "}
+                  <span className="s">{'"form_submitted"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"data"'}</span>
+                  {": {\n      "}
+                  <span className="w">{'"formId"'}</span>
+                  {": "}
+                  <span className="s">{'"form-6ac11c2a1ad575b2f7fb9b50"'}</span>
+                  {",\n      "}
+                  <span className="w">{'"email"'}</span>
+                  {": "}
+                  <span className="s">{'"jane@example.com"'}</span>
+                  {",\n      "}
+                  <span className="c">{"// … and the rest of the form.submitted data"}</span>
+                  {"\n    }\n  },\n  "}
+                  <span className="s">{'"timestamp"'}</span>
+                  {": 1768478400000\n}"}
+                </pre>{" "}
+              </div>{" "}
+              <div className="card" style={{ marginTop: "18px", overflowX: "auto" }}>
+                <table className="ev" style={{ width: "100%", borderCollapse: "collapse" }}>
+                  <thead>
+                    <tr>
+                      <th>Field</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="evn">workflowId</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>The workflow that fired.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">workflowName</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>Its name.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">trigger</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"The workflow’s trigger: "}
+                        <span className="ic">form_submitted</span>
+                        {" or "}
+                        <span className="ic">subscriber_joins</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">source</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>What fired it this time.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">data</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>object</td>
+                      <td>
+                        {"For "}
+                        <span className="ic">form_submitted</span>
+                        {": the "}
+                        <span className="ic">form.submitted</span>
+                        {" data plus the respondent’s "}
+                        <span className="ic">email</span>
+                        {". For "}
+                        <span className="ic">subscriber_joins</span>
+                        {": "}
+                        <span className="ic">contactId</span>
+                        {", "}
+                        <span className="ic">email</span>
+                        {" and "}
+                        <span className="ic">audienceId</span>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>{" "}
               <h2 className="h2" id="verify">
                 Verify the signature
               </h2>{" "}
@@ -271,6 +681,12 @@ export default function Webhooks() {
             </TocA>
             <TocA href="#payload" className="toc-a">
               Payload
+            </TocA>
+            <TocA href="#form-submitted" className="toc-a">
+              form.submitted
+            </TocA>
+            <TocA href="#automation-triggered" className="toc-a">
+              automation.triggered
             </TocA>
             <TocA href="#verify" className="toc-a">
               Verify the signature

@@ -285,8 +285,17 @@ export default function EmbedOverview() {
                 Where answers show up
               </h2>{" "}
               <p className="p">
-                Embedded answers land with the others, in the form’s submissions, its audience and your webhooks. Each submission records how it came in (
-                <span className="ic">channel</span>
+                {
+                  "Embedded answers land with the others, in the form’s submissions. From there they can flow on, exactly as answers from the hosted page do: into the form’s audience as contacts, into the audience’s welcome sequences, to your "
+                }
+                <b>Form submitted</b>
+                {" workflows, to your "}
+                <span className="ic">form.submitted</span>
+                {" webhook and to your inbox as a notification email (see "}
+                <a href="/forms/actions" className="lk">
+                  After a submission
+                </a>
+                ). Each submission records how it came in (<span className="ic">channel</span>
                 {": "}
                 <span className="ic">hosted</span>
                 {", "}
@@ -333,7 +342,7 @@ export default function EmbedOverview() {
                 </li>
               </ul>{" "}
               <div className="pager">
-                <a href="/audiences/forms">← Forms</a>
+                <a href="/forms/actions">← After a submission</a>
                 <a href="/forms-embed/html">HTML, PHP &amp; CMS →</a>
               </div>{" "}
             </div>{" "}
