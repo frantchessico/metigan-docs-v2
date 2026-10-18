@@ -517,10 +517,17 @@ export default function Inbox() {
                   <tbody>
                     <tr>
                       <td>Received per month</td>
-                      <td>1,000</td>
-                      <td>10,000</td>
+                      <td>500</td>
+                      <td>5,000</td>
+                      <td>20,000</td>
                       <td>50,000</td>
-                      <td>200,000</td>
+                    </tr>
+                    <tr>
+                      <td>Storage (messages and attachments)</td>
+                      <td>100 MB</td>
+                      <td>1 GB</td>
+                      <td>3 GB</td>
+                      <td>15 GB</td>
                     </tr>
                     <tr>
                       <td>Own subdomains</td>
