@@ -31,6 +31,7 @@ export default function Templates() {
                 items={[
                   ["send", "Send a template"],
                   ["syntax", "Variable syntax"],
+                  ["contact", "Contact variables"],
                   ["list", "List your templates"],
                 ]}
               />{" "}
@@ -171,6 +172,64 @@ export default function Templates() {
                   <span className="ic">{"}"}</span>.
                 </span>
               </div>{" "}
+              <h2 className="h2" id="contact">
+                Contact variables
+              </h2>{" "}
+              <p className="p">
+                {"When you send with the API, the values come from "}
+                <span className="ic">variables</span>. Campaigns, email sequences and A/B tests sent from the dashboard to an audience fill each contact’s
+                fields instead:
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "34%" }}>Kind</th>
+                      <th>Variables</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Standard fields</td>
+                      <td>
+                        <span className="ic">{"{{email}}"}</span> <span className="ic">{"{{firstName}}"}</span> <span className="ic">{"{{lastName}}"}</span>{" "}
+                        <span className="ic">{"{{name}}"}</span> <span className="ic">{"{{phone}}"}</span> <span className="ic">{"{{company}}"}</span>{" "}
+                        <span className="ic">{"{{jobTitle}}"}</span> <span className="ic">{"{{website}}"}</span> <span className="ic">{"{{country}}"}</span>{" "}
+                        <span className="ic">{"{{city}}"}</span> <span className="ic">{"{{timezone}}"}</span> <span className="ic">{"{{language}}"}</span>{" "}
+                        <span className="ic">{"{{birthday}}"}</span> <span className="ic">{"{{tags}}"}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Portuguese aliases</td>
+                      <td>
+                        <span className="ic">{"{{primeiro_nome}}"}</span> <span className="ic">{"{{sobrenome}}"}</span>{" "}
+                        <span className="ic">{"{{nome_completo}}"}</span> <span className="ic">{"{{telefone}}"}</span>{" "}
+                        <span className="ic">{"{{empresa}}"}</span> <span className="ic">{"{{cargo}}"}</span> <span className="ic">{"{{site}}"}</span>{" "}
+                        <span className="ic">{"{{pais}}"}</span> <span className="ic">{"{{cidade}}"}</span> <span className="ic">{"{{aniversario}}"}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Custom fields</td>
+                      <td>
+                        {"By key, like "}
+                        <span className="ic">{"{{nuit}}"}</span>
+                        {" or "}
+                        <span className="ic">{"{{plano}}"}</span>
+                        {". A multiselect is written as "}
+                        <span className="ic">A, B</span>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <p className="p">
+                {"The full list, with every alias, is in "}
+                <a href="/audiences/contact-profile#variables" style={{ color: "#D2C0FF" }}>
+                  Contact profile
+                </a>
+                .
+              </p>{" "}
               <h2 className="h2" id="list">
                 List your templates
               </h2>{" "}
@@ -210,6 +269,9 @@ export default function Templates() {
             </TocA>
             <TocA href="#syntax" className="toc-a">
               Variable syntax
+            </TocA>
+            <TocA href="#contact" className="toc-a">
+              Contact variables
             </TocA>
             <TocA href="#list" className="toc-a">
               List your templates

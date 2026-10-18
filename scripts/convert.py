@@ -27,6 +27,7 @@ PAGES = [
     ('Inbox', '/inbox', 'Receiving', 'Inbox'),
     ('Mcp', '/mcp', 'AI', 'MCP server'),
     ('Contacts', '/audiences/contacts', 'Audiences', 'Contacts'),
+    ('ContactProfile', '/audiences/contact-profile', 'Audiences', 'Contact profile'),
     ('Audiences', '/audiences/audiences', 'Audiences', 'Audiences'),
     ('Forms', '/audiences/forms', 'Audiences', 'Forms & submissions'),
     ('FormActions', '/forms/actions', 'Audiences', 'After a submission'),

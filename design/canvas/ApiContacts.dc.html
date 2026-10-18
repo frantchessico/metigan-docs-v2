@@ -81,29 +81,47 @@ a{color:inherit;text-decoration:none}
       <div style="max-width: 1100px">
         <nav aria-label="Breadcrumb" class="crumb">API reference <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Contacts</span></nav>
         <h1 class="h1"><span class="silver">Contacts</span></h1>
-        <p class="lead">People in your audiences. Every contact belongs to one audience; the same email can be in several. Guide: <a href="Contacts.dc.html" class="lk">Contacts</a>.</p>
+        <p class="lead">People in your audiences. Every contact belongs to one audience; the same email can be in several. Guides: <a href="Contacts.dc.html" class="lk">Contacts</a> and <a href="ContactProfile.dc.html" class="lk">Contact profile</a>.</p>
 
         <section class="sec" id="create" style="margin-top: 36px">
           <h2>Create a contact</h2>
           <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/contacts</b></div>
           <div class="split">
-            <div><p class="p" style="margin-top: 0">Adds a contact to an audience. Answers <span class="ic">201</span> with the contact, or <span class="ic">403 Contact limit reached</span> when the plan is full.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">email</span><span class="pt">string</span><span class="req">required</span><p class="pd">The address.</p></div><div class="param"><span class="pn">audienceId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The audience it goes in.</p></div><div class="param"><span class="pn">firstName, lastName, phone</span><span class="pt">string</span><p class="pd">Optional details.</p></div><div class="param"><span class="pn">status</span><span class="pt">string</span><p class="pd"><span class="ic">subscribed</span>, <span class="ic">unsubscribed</span>, <span class="ic">bounced</span> or <span class="ic">complained</span>. Default <span class="ic">subscribed</span>.</p></div><div class="param"><span class="pn">tags</span><span class="pt">string[]</span><p class="pd">Labels for grouping.</p></div><div class="param"><span class="pn">customFields</span><span class="pt">object</span><p class="pd">Anything else, as key and value.</p></div></div></div>
+            <div><p class="p" style="margin-top: 0">Adds a contact to an audience. Answers <span class="ic">201</span> with the contact, <span class="ic">400</span> when a field breaks <a href="#object" class="lk">its rule</a>, or <span class="ic">403 Contact limit reached</span> when the plan is full.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">email</span><span class="pt">string</span><span class="req">required</span><p class="pd">The address.</p></div><div class="param"><span class="pn">audienceId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The audience it goes in.</p></div><div class="param"><span class="pn">firstName, lastName, phone</span><span class="pt">string</span><p class="pd">Optional details.</p></div><div class="param"><span class="pn">company, jobTitle, city</span><span class="pt">string</span><p class="pd">Up to 200 characters each.</p></div><div class="param"><span class="pn">website</span><span class="pt">string</span><p class="pd">A URL; <span class="ic">https://</span> is added when missing.</p></div><div class="param"><span class="pn">country</span><span class="pt">string</span><p class="pd">Two-letter ISO code, like <span class="ic">MZ</span>, <span class="ic">PT</span> or <span class="ic">BR</span>. Stored in upper case.</p></div><div class="param"><span class="pn">timezone</span><span class="pt">string</span><p class="pd">IANA name, like <span class="ic">Africa/Maputo</span>.</p></div><div class="param"><span class="pn">language</span><span class="pt">string</span><p class="pd">Language code: <span class="ic">pt</span>, <span class="ic">en</span>, <span class="ic">pt-BR</span>.</p></div><div class="param"><span class="pn">birthday</span><span class="pt">string</span><p class="pd"><span class="ic">YYYY-MM-DD</span> or <span class="ic">DD/MM/YYYY</span>; <span class="ic">DD/MM</span> without a year is stored as <span class="ic">--MM-DD</span>.</p></div><div class="param"><span class="pn">notes</span><span class="pt">string</span><p class="pd">Up to 10,000 characters.</p></div><div class="param"><span class="pn">consentSource</span><span class="pt">string</span><p class="pd">Where the person gave consent. Up to 200 characters.</p></div><div class="param"><span class="pn">source</span><span class="pt">string</span><p class="pd">Where the contact came from. Default <span class="ic">api</span>.</p></div><div class="param"><span class="pn">status</span><span class="pt">string</span><p class="pd"><span class="ic">subscribed</span>, <span class="ic">unsubscribed</span>, <span class="ic">bounced</span> or <span class="ic">complained</span>. Default <span class="ic">subscribed</span>.</p></div><div class="param"><span class="pn">tags</span><span class="pt">string[]</span><p class="pd">Labels for grouping.</p></div><div class="param"><span class="pn">customFields</span><span class="pt">object</span><p class="pd">Anything else, as key and value. Keys you defined as custom fields in the dashboard are converted to their type and checked; other keys are kept as sent. See <a href="#object" class="lk">custom fields</a>.</p></div></div></div>
             <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
 <pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/contacts \
   -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
   -H <span class="s">"Content-Type: application/json"</span> \
-  -d <span class="s">'{"email": "ana@client.com", "audienceId": "69f2…", "firstName": "Ana", "tags": ["trial"]}'</span></pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">201</span></div>
+  -d <span class="s">'{
+    "email": "ana@client.com",
+    "audienceId": "69f2…",
+    "firstName": "Ana",
+    "company": "Loja Lda",
+    "jobTitle": "CEO",
+    "country": "mz",
+    "city": "Maputo",
+    "birthday": "20/05/1990",
+    "tags": ["trial"],
+    "customFields": {"plan": "pro", "score": "8"}
+  }'</span></pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">201</span></div>
 <pre class="code sm">{
   <span class="w">"_id"</span>: <span class="s">"6a1f…"</span>,
   <span class="w">"email"</span>: <span class="s">"ana@client.com"</span>,
   <span class="w">"firstName"</span>: <span class="s">"Ana"</span>,
+  <span class="w">"company"</span>: <span class="s">"Loja Lda"</span>,
+  <span class="w">"jobTitle"</span>: <span class="s">"CEO"</span>,
+  <span class="w">"country"</span>: <span class="s">"MZ"</span>,
+  <span class="w">"city"</span>: <span class="s">"Maputo"</span>,
+  <span class="w">"birthday"</span>: <span class="s">"1990-05-20"</span>,
+  <span class="w">"source"</span>: <span class="s">"api"</span>,
   <span class="w">"status"</span>: <span class="s">"subscribed"</span>,
   <span class="w">"audienceId"</span>: <span class="s">"69f2…"</span>,
   <span class="w">"tags"</span>: [
     <span class="s">"trial"</span>
   ],
   <span class="w">"customFields"</span>: {
-    <span class="w">"plan"</span>: <span class="s">"pro"</span>
+    <span class="w">"plan"</span>: <span class="s">"pro"</span>,
+    <span class="w">"score"</span>: <span class="v">8</span>
   },
   <span class="w">"createdAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>,
   <span class="w">"updatedAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>
@@ -152,12 +170,12 @@ a{color:inherit;text-decoration:none}
           <h2>Update a contact</h2>
           <div class="ep"><span class="m put">PATCH</span>https://api.metigan.io<b>/api/contacts/{id}</b></div>
           <div class="split">
-            <div><p class="p" style="margin-top: 0">Changes only the fields you send. <span class="ic">PUT</span> works the same way.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">email, firstName, lastName, phone</span><span class="pt">string</span><p class="pd">New values.</p></div><div class="param"><span class="pn">status</span><span class="pt">string</span><p class="pd"><span class="ic">subscribed</span>, <span class="ic">unsubscribed</span>, <span class="ic">bounced</span> or <span class="ic">complained</span>.</p></div><div class="param"><span class="pn">tags</span><span class="pt">string[]</span><p class="pd">Replaces all tags.</p></div><div class="param"><span class="pn">customFields</span><span class="pt">object</span><p class="pd">Replaces the custom fields.</p></div></div></div>
+            <div><p class="p" style="margin-top: 0">Changes only the fields you send. <span class="ic">PUT</span> works the same way. Send a standard field as <span class="ic">""</span> to clear it.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">email, firstName, lastName, phone</span><span class="pt">string</span><p class="pd">New values.</p></div><div class="param"><span class="pn">company, jobTitle, website, country, city, timezone, language, birthday, notes, source, consentSource</span><span class="pt">string</span><p class="pd">Same rules as when creating.</p></div><div class="param"><span class="pn">status</span><span class="pt">string</span><p class="pd"><span class="ic">subscribed</span>, <span class="ic">unsubscribed</span>, <span class="ic">bounced</span> or <span class="ic">complained</span>.</p></div><div class="param"><span class="pn">tags</span><span class="pt">string[]</span><p class="pd">Replaces all tags.</p></div><div class="param"><span class="pn">customFields</span><span class="pt">object</span><p class="pd">Replaces the whole object: send every key you want to keep. Defined keys are converted and checked as when creating.</p></div></div></div>
             <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
 <pre class="code sm">curl -X <span class="k">PATCH</span> https://api.metigan.io/api/contacts/6a1f… \
   -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
   -H <span class="s">"Content-Type: application/json"</span> \
-  -d <span class="s">'{"firstName": "Ana Maria", "customFields": {"plan": "growth"}}'</span></pre></div></div>
+  -d <span class="s">'{"firstName": "Ana Maria", "jobTitle": "COO", "notes": "", "customFields": {"plan": "growth", "score": 9}}'</span></pre></div></div>
           </div>
         </section>
 
@@ -189,7 +207,7 @@ a{color:inherit;text-decoration:none}
           <h2>Import in bulk</h2>
           <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/contacts/bulk</b></div>
           <div class="split">
-            <div><p class="p" style="margin-top: 0">Up to 10,000 contacts per request. An email already in the audience is updated instead of repeated; bad rows are reported and skipped.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">audienceId</span><span class="pt">string</span><span class="req">required</span><p class="pd">Where they go.</p></div><div class="param"><span class="pn">contacts</span><span class="pt">object[]</span><span class="req">required</span><p class="pd">Each with <span class="ic">email</span> and any contact field.</p></div></div></div>
+            <div><p class="p" style="margin-top: 0">Up to 10,000 contacts per request. An email already in the audience is updated instead of repeated; bad rows are reported and skipped.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">audienceId</span><span class="pt">string</span><span class="req">required</span><p class="pd">Where they go.</p></div><div class="param"><span class="pn">contacts</span><span class="pt">object[]</span><span class="req">required</span><p class="pd">Each with <span class="ic">email</span> and optional <span class="ic">firstName</span>, <span class="ic">lastName</span>, <span class="ic">phone</span>, <span class="ic">status</span>, <span class="ic">tags</span> and <span class="ic">customFields</span>. Set the other profile fields with create or update.</p></div></div></div>
             <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
 <pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/contacts/bulk \
   -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
@@ -210,7 +228,7 @@ a{color:inherit;text-decoration:none}
           <h2>Export</h2>
           <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/contacts/export</b></div>
           <div class="split">
-            <div><p class="p" style="margin-top: 0">Every contact matching the filters, as JSON, or as a CSV file with <span class="ic">format=csv</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Query</p><div style="margin-top: 4px"><div class="param"><span class="pn">audienceId</span><span class="pt">string</span><p class="pd">Only this audience.</p></div><div class="param"><span class="pn">format</span><span class="pt">string</span><p class="pd"><span class="ic">json</span> (default) or <span class="ic">csv</span>.</p></div></div></div>
+            <div><p class="p" style="margin-top: 0">Every contact of the audience. As JSON (<span class="ic">{"data": [...]}</span>) each contact has every field, profile and custom fields included. With <span class="ic">format=csv</span> the file has the columns <span class="ic">email</span>, <span class="ic">firstName</span>, <span class="ic">lastName</span>, <span class="ic">status</span> and <span class="ic">createdAt</span>; the dashboard export has <a href="ContactProfile.dc.html#export" class="lk">every column</a>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Query</p><div style="margin-top: 4px"><div class="param"><span class="pn">audienceId</span><span class="pt">string</span><p class="pd">Only this audience.</p></div><div class="param"><span class="pn">format</span><span class="pt">string</span><p class="pd"><span class="ic">json</span> (default) or <span class="ic">csv</span>.</p></div></div></div>
             <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
 <pre class="code sm">curl https://api.metigan.io/api/contacts/export?audienceId=69f2…&amp;format=csv \
   -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
@@ -232,13 +250,61 @@ a{color:inherit;text-decoration:none}
           </div>
         </section>
 
+        <section class="sec" id="object">
+          <h2>The contact object</h2>
+          <p class="p">Every endpoint that returns a contact uses this shape. Standard fields that are empty are left out. More on each field in <a href="ContactProfile.dc.html" class="lk">Contact profile</a>.</p>
+          <div class="split">
+            <div><p class="lbl" style="margin: 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Fields</p><div style="margin-top: 4px"><div class="param"><span class="pn">_id, audienceId</span><span class="pt">string</span><p class="pd">The contact and its audience.</p></div><div class="param"><span class="pn">email</span><span class="pt">string</span><p class="pd">Lower case.</p></div><div class="param"><span class="pn">status</span><span class="pt">string</span><p class="pd"><span class="ic">subscribed</span>, <span class="ic">unsubscribed</span>, <span class="ic">bounced</span> or <span class="ic">complained</span>.</p></div><div class="param"><span class="pn">firstName, lastName, phone, company, jobTitle, city, notes</span><span class="pt">string</span><p class="pd">Text.</p></div><div class="param"><span class="pn">website</span><span class="pt">string</span><p class="pd">With <span class="ic">https://</span>.</p></div><div class="param"><span class="pn">country, timezone, language</span><span class="pt">string</span><p class="pd"><span class="ic">MZ</span>, <span class="ic">Africa/Maputo</span>, <span class="ic">pt</span>.</p></div><div class="param"><span class="pn">birthday</span><span class="pt">string</span><p class="pd"><span class="ic">1990-05-20</span>, or <span class="ic">--05-20</span> without a year.</p></div><div class="param"><span class="pn">source, consentSource</span><span class="pt">string</span><p class="pd">Where the contact and its consent came from. <span class="ic">api</span> for contacts created with the API key.</p></div><div class="param"><span class="pn">tags</span><span class="pt">string[]</span><p class="pd">Up to 50, each up to 50 characters.</p></div><div class="param"><span class="pn">customFields</span><span class="pt">object</span><p class="pd">Values by key. Defined fields hold their type: number, <span class="ic">true</span>/<span class="ic">false</span>, <span class="ic">"YYYY-MM-DD"</span> for dates, the option value for a select, a list of values for a multiselect.</p></div><div class="param"><span class="pn">createdAt, updatedAt</span><span class="pt">string</span><p class="pd">ISO 8601.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Contact</span><span style="flex: 1"></span></div>
+<pre class="code sm">{
+  <span class="w">"_id"</span>: <span class="s">"6a1f…"</span>,
+  <span class="w">"email"</span>: <span class="s">"ana@client.com"</span>,
+  <span class="w">"status"</span>: <span class="s">"subscribed"</span>,
+  <span class="w">"firstName"</span>: <span class="s">"Ana"</span>,
+  <span class="w">"lastName"</span>: <span class="s">"Silva"</span>,
+  <span class="w">"phone"</span>: <span class="s">"+258 84 123 4567"</span>,
+  <span class="w">"company"</span>: <span class="s">"Loja Lda"</span>,
+  <span class="w">"jobTitle"</span>: <span class="s">"CEO"</span>,
+  <span class="w">"website"</span>: <span class="s">"https://loja.co.mz"</span>,
+  <span class="w">"country"</span>: <span class="s">"MZ"</span>,
+  <span class="w">"city"</span>: <span class="s">"Maputo"</span>,
+  <span class="w">"timezone"</span>: <span class="s">"Africa/Maputo"</span>,
+  <span class="w">"language"</span>: <span class="s">"pt"</span>,
+  <span class="w">"birthday"</span>: <span class="s">"1990-05-20"</span>,
+  <span class="w">"source"</span>: <span class="s">"api"</span>,
+  <span class="w">"tags"</span>: [<span class="s">"VIP"</span>, <span class="s">"lead"</span>],
+  <span class="w">"customFields"</span>: {
+    <span class="w">"nuit"</span>: <span class="s">"400123456"</span>,
+    <span class="w">"score"</span>: <span class="v">8</span>,
+    <span class="w">"plano"</span>: <span class="s">"Pro"</span>,
+    <span class="w">"temas"</span>: [<span class="s">"A"</span>, <span class="s">"B"</span>],
+    <span class="w">"ativo"</span>: <span class="k">true</span>,
+    <span class="w">"data_compra"</span>: <span class="s">"2026-01-31"</span>
+  },
+  <span class="w">"audienceId"</span>: <span class="s">"69f2…"</span>,
+  <span class="w">"createdAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>,
+  <span class="w">"updatedAt"</span>: <span class="s">"2026-10-16T09:00:00.000Z"</span>
+}</pre></div></div>
+          </div>
+          <h3 class="h3" id="custom-fields">Custom fields</h3>
+          <p class="p">When a key in <span class="ic">customFields</span> is a field you defined in the dashboard, its value is converted to the field&#8217;s type: <span class="ic">"8"</span> becomes <span class="ic">8</span> for a number, <span class="ic">"sim"</span> becomes <span class="ic">true</span> for a boolean, <span class="ic">"31/01/2026"</span> becomes <span class="ic">"2026-01-31"</span> for a date, an option&#8217;s label becomes its value for a select, <span class="ic">"A; B"</span> becomes <span class="ic">["A", "B"]</span> for a multiselect. An empty value drops the key. A value that can&#8217;t be converted is refused. Keys you haven&#8217;t defined are stored unchanged, as before.</p>
+          <h3 class="h3" id="errors">Validation errors</h3>
+          <p class="p">A create or update with a bad value answers <span class="ic">400</span> and changes nothing.</p>
+          <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="err" style="width: 100%; border-collapse: collapse"><tbody><tr><td style="width: 34%"><span class="ic">Invalid contact field</span></td><td>A standard field breaks its rule. <span class="ic">message</span> says which, like <span class="ic">country must be a two-letter code (MZ, PT, BR…)</span>.</td></tr><tr><td><span class="ic">Invalid custom field</span></td><td>A defined custom field got a value of the wrong type, like <span class="ic">customFields.score: invalid value (expected a number)</span>.</td></tr><tr><td><span class="ic">Invalid customFields</span></td><td>A key is empty, starts with <span class="ic">$</span> or contains <span class="ic">.</span>.</td></tr></tbody></table></div>
+<div class="card" style="margin-top: 16px; overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc bad" style="height: 18px; padding: 0 6px; margin-right: 6px">400</span></div>
+<pre class="code sm">{
+  <span class="w">"error"</span>: <span class="s">"Invalid contact field"</span>,
+  <span class="w">"message"</span>: <span class="s">"timezone must be an IANA name like Africa/Maputo"</span>
+}</pre></div>
+        </section>
+
         <div class="pager"><a href="ApiGetEmail.dc.html">← Get an email</a><a href="ApiAudiences.dc.html">Audiences →</a></div>
       </div>
     </main>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

@@ -225,7 +225,7 @@ export default function Audiences() {
                 .
               </p>{" "}
               <div className="pager">
-                <a href="/audiences/contacts">← Contacts</a>
+                <a href="/audiences/contact-profile">← Contact profile</a>
                 <a href="/audiences/forms">Forms →</a>
               </div>{" "}
             </div>{" "}

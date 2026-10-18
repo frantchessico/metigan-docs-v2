@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact profile · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="contact-profile" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Audiences <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Contact profile</span></nav>
+        <h1 class="h1"><span class="silver">Contact profile</span></h1>
+        <p class="lead">Besides the email, a contact has standard fields that every part of Metigan knows, custom fields that you define with a type, and tags from a catalog with colours. They are filled by the API, CSV imports and forms, and used to personalise your emails.</p>
+
+        <h2 class="h2" id="standard">Standard fields</h2>
+
+        <p class="p">These fields exist on every contact. Send them by name in the API; a field that is empty is left out of the contact&#8217;s JSON.</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 32%">Field</th><th>Rule</th></tr></thead><tbody>
+          <tr><td><span class="ic">email</span></td><td>Required. Stored in lower case. One contact per email in each audience.</td></tr>
+          <tr><td><span class="ic">firstName</span>, <span class="ic">lastName</span></td><td>Text, up to 200 characters.</td></tr>
+          <tr><td><span class="ic">phone</span></td><td>Digits, <span class="ic">+</span> and spaces, like <span class="ic">+258 84 123 4567</span>; checked and normalised in the dashboard, imports and forms.</td></tr>
+          <tr><td><span class="ic">company</span>, <span class="ic">jobTitle</span></td><td>Text, up to 200 characters.</td></tr>
+          <tr><td><span class="ic">website</span></td><td>A URL. <span class="ic">https://</span> is added when missing: <span class="ic">loja.co.mz</span> becomes <span class="ic">https://loja.co.mz</span>.</td></tr>
+          <tr><td><span class="ic">country</span></td><td>Two-letter ISO code: <span class="ic">MZ</span>, <span class="ic">PT</span>, <span class="ic">BR</span>. Lower case is accepted and stored in upper case.</td></tr>
+          <tr><td><span class="ic">city</span></td><td>Text, up to 200 characters.</td></tr>
+          <tr><td><span class="ic">timezone</span></td><td>An IANA name, like <span class="ic">Africa/Maputo</span> or <span class="ic">Europe/Lisbon</span>.</td></tr>
+          <tr><td><span class="ic">language</span></td><td>A language code: <span class="ic">pt</span>, <span class="ic">en</span>, <span class="ic">pt-BR</span>.</td></tr>
+          <tr><td><span class="ic">birthday</span></td><td><span class="ic">YYYY-MM-DD</span>. <span class="ic">DD/MM/YYYY</span> is accepted too. Without a year (<span class="ic">20/05</span>) it is stored as <span class="ic">--05-20</span>.</td></tr>
+          <tr><td><span class="ic">notes</span></td><td>Free text, up to 10,000 characters.</td></tr>
+          <tr><td><span class="ic">source</span></td><td>Where the contact came from: <span class="ic">manual</span>, <span class="ic">form</span>, <span class="ic">import</span>, <span class="ic">api</span>… Set when the contact is created; contacts created with the API key get <span class="ic">api</span> unless you send another value.</td></tr>
+          <tr><td><span class="ic">consentAt</span>, <span class="ic">consentSource</span></td><td>When and where the person gave consent. <span class="ic">consentSource</span> is text up to 200 characters.</td></tr>
+        </tbody></table></div>
+
+        <p class="p">A value that breaks a rule is refused with <span class="ic">400</span> and a message naming the field. See <a href="ApiContacts.dc.html#object" class="lk">the contact object</a> in the API reference.</p>
+
+        <h2 class="h2" id="custom">Custom fields</h2>
+
+        <p class="p">For anything else (a tax number, a plan, a score) define a custom field in the dashboard, from Audiences → Fields in the dashboard (tags are managed in Audiences → Tags). Each account can define up to 100. A field has a <b>label</b>, an optional description, a <b>type</b> and a <b>key</b>: the key is made from the label when you don&#8217;t choose one, uses lower-case letters, digits and <span class="ic">_</span> (<span class="ic">^[a-z][a-z0-9_]{0,63}$</span>) and can&#8217;t be the name of a standard field or a personalisation alias like <span class="ic">empresa</span>.</p>
+
+        <p class="p">Values live in the contact&#8217;s <span class="ic">customFields</span>, under the field&#8217;s key, so existing integrations keep working. Each value is converted to the field&#8217;s type:</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 26%">Type</th><th>Stored as</th><th>Also accepted</th></tr></thead><tbody>
+          <tr><td><span class="ic">text</span>, <span class="ic">longtext</span></td><td>Text</td><td></td></tr>
+          <tr><td><span class="ic">url</span>, <span class="ic">email</span>, <span class="ic">phone</span></td><td>Text, checked and normalised</td><td></td></tr>
+          <tr><td><span class="ic">number</span></td><td>A number: <span class="ic">8</span></td><td>A number as text: <span class="ic">"8"</span>, <span class="ic">"12,5"</span></td></tr>
+          <tr><td><span class="ic">boolean</span></td><td><span class="ic">true</span> or <span class="ic">false</span></td><td><span class="ic">"sim"</span>/<span class="ic">"não"</span>, <span class="ic">1</span>/<span class="ic">0</span></td></tr>
+          <tr><td><span class="ic">date</span></td><td><span class="ic">"YYYY-MM-DD"</span></td><td><span class="ic">DD/MM/YYYY</span></td></tr>
+          <tr><td><span class="ic">select</span></td><td>The option&#8217;s value: <span class="ic">"Pro"</span></td><td>The option&#8217;s value or label, in any case</td></tr>
+          <tr><td><span class="ic">multiselect</span></td><td>A list of option values: <span class="ic">["A", "B"]</span></td><td><span class="ic">"A; B"</span></td></tr>
+        </tbody></table></div>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0">
+          <li style="margin-top: 8px"><b>Options:</b> <span class="ic">select</span> and <span class="ic">multiselect</span> fields have 1 to 100 options, each with a value, a label and a colour.</li>
+          <li style="margin-top: 8px"><b>Keys without a definition</b> are still accepted and kept as they are. The dashboard shows them as not defined.</li>
+          <li style="margin-top: 8px"><b>Archived fields</b> are hidden from the editors; their values stay on the contacts and are still checked.</li>
+          <li style="margin-top: 8px"><b>The type can&#8217;t change.</b> Create another field instead. Deleting a field can also remove its values from every contact.</li>
+        </ul>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">customFields</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">{
+  <span class="w">"nuit"</span>: <span class="s">"400123456"</span>,
+  <span class="w">"score"</span>: <span class="v">8</span>,
+  <span class="w">"plano"</span>: <span class="s">"Pro"</span>,
+  <span class="w">"temas"</span>: [<span class="s">"Marketing"</span>, <span class="s">"Vendas"</span>],
+  <span class="w">"ativo"</span>: <span class="k">true</span>,
+  <span class="w">"data_compra"</span>: <span class="s">"2026-01-31"</span>
+}</pre></div>
+
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>With the API key, only the keys you defined are converted and checked; a value that doesn&#8217;t fit is refused with <span class="ic">400</span> naming <span class="ic">customFields.&lt;key&gt;</span>. Other keys pass through unchanged. See <a href="ApiContacts.dc.html#object" class="lk">the API reference</a>.</span></div>
+
+        <h2 class="h2" id="tags">Tags</h2>
+
+        <p class="p">Tags group contacts. A contact has up to 50 tags of up to 50 characters each; tags are compared without regard to case, so <span class="ic">VIP</span> and <span class="ic">vip</span> are the same tag.</p>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0">
+          <li style="margin-top: 8px"><b>Catalog:</b> the dashboard lists every tag in use, most used first, with how many contacts have it. Give a tag a colour and a description; a tag without one gets a fixed colour from its name.</li>
+          <li style="margin-top: 8px"><b>Rename and merge:</b> renaming a tag changes it on every contact of the account. Renaming it to a tag that already exists merges the two, without duplicates.</li>
+          <li style="margin-top: 8px"><b>Delete:</b> removes the tag from every contact.</li>
+          <li style="margin-top: 8px"><b>Bulk:</b> add or remove up to 20 tags on the contacts you select, or on every contact that matches a search, status or tag.</li>
+          <li style="margin-top: 8px"><b>Filter:</b> show only the contacts with a tag, in the dashboard or with <span class="ic">GET /api/contacts?tag=</span>.</li>
+        </ul>
+
+        <p class="p">With the API key, <span class="ic">POST</span> and <span class="ic">DELETE /api/contacts/{id}/tags</span> add or remove tags on one contact; <span class="ic">tags</span> in an update replaces the list.</p>
+
+        <h2 class="h2" id="activity">Activity</h2>
+
+        <p class="p">The contact&#8217;s page in the dashboard shows what happened with them: the last 50 emails sent to them, with status, opens and clicks, and the last 20 forms they answered.</p>
+
+        <h2 class="h2" id="import">CSV import</h2>
+
+        <p class="p">Import a CSV file into an audience from the dashboard and choose, for each column, which contact field it fills:</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 32%">Column goes to</th><th>What happens</th></tr></thead><tbody>
+          <tr><td>Email</td><td>Required, exactly one column.</td></tr>
+          <tr><td>A standard field</td><td>First name, last name, phone, company, job title, website, country, city, timezone, language, birthday, notes, source or consent source.</td></tr>
+          <tr><td>Tags</td><td>The cell is split at <span class="ic">,</span>, <span class="ic">;</span> or <span class="ic">|</span>.</td></tr>
+          <tr><td>A custom field</td><td>An existing field, or a new one created before the rows are read.</td></tr>
+          <tr><td>Ignore</td><td>The column is not imported.</td></tr>
+        </tbody></table></div>
+
+        <p class="p">You can also give tags that are added to every row, like <span class="ic">feira-2026</span>.</p>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0">
+          <li style="margin-top: 8px"><b>New emails</b> become contacts with status <span class="ic">subscribed</span>.</li>
+          <li style="margin-top: 8px"><b>Emails already in the audience:</b> filled cells update the fields and a blank cell keeps what the contact has. Tags are added to the ones the contact has, and custom fields are merged with the existing ones. <b>The status never changes</b>: an unsubscribed contact stays unsubscribed.</li>
+          <li style="margin-top: 8px"><b>Invalid cells</b> (a country that isn&#8217;t a code, a number field with text…) are skipped and counted; the rest of the row is still imported.</li>
+        </ul>
+
+        <p class="p">At the end the import says how many contacts were created and updated, how many rows were skipped and how many cells were invalid. To import from code, use <a href="ApiContacts.dc.html#bulk" class="lk"><span class="ic">POST /api/contacts/bulk</span></a>.</p>
+
+        <h2 class="h2" id="export">Export</h2>
+
+        <p class="p">Exporting an audience from the dashboard gives a CSV file with these columns, in order:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">CSV header</span><span style="flex: 1"></span></div>
+<pre class="code">Email, Status, First Name, Last Name, Phone, Company, Job Title, Website,
+Country, City, Timezone, Language, Birthday, Tags, Source, Created At,
+Updated At, Plano (plano), NUIT (nuit), …</pre></div>
+
+        <p class="p">Tags are separated by <span class="ic">; </span>. Each custom field gets one column named <span class="ic">Label (key)</span>.</p>
+
+        <h2 class="h2" id="forms">From forms</h2>
+
+        <p class="p">When a form adds respondents to an audience, the form builder lets you choose, for each question, which contact field the answer fills: the email, a standard field, a custom field, tags, or nothing. Questions you don&#8217;t map follow the rules by integration name. Custom values are converted to the field&#8217;s type; an answer that doesn&#8217;t fit is dropped, never the contact. See <a href="FormActions.dc.html#mapping" class="lk">After a submission</a>.</p>
+
+        <h2 class="h2" id="variables">Personalisation</h2>
+
+        <p class="p">Campaigns, email sequences and A/B tests sent to an audience fill these variables with each contact&#8217;s values:</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 34%">Variable</th><th>Also as</th><th>Value</th></tr></thead><tbody>
+          <tr><td><span class="ic">{{email}}</span></td><td></td><td>The email.</td></tr>
+          <tr><td><span class="ic">{{firstName}}</span></td><td><span class="ic">{{primeiro_nome}}</span>, <span class="ic">{{nome}}</span>, <span class="ic">{{first_name}}</span></td><td>The first name.</td></tr>
+          <tr><td><span class="ic">{{lastName}}</span></td><td><span class="ic">{{sobrenome}}</span>, <span class="ic">{{last_name}}</span></td><td>The last name.</td></tr>
+          <tr><td><span class="ic">{{name}}</span></td><td><span class="ic">{{nome_completo}}</span>, <span class="ic">{{full_name}}</span></td><td>First and last name.</td></tr>
+          <tr><td><span class="ic">{{phone}}</span></td><td><span class="ic">{{telefone}}</span></td><td>The phone.</td></tr>
+          <tr><td><span class="ic">{{company}}</span></td><td><span class="ic">{{empresa}}</span></td><td>The company.</td></tr>
+          <tr><td><span class="ic">{{jobTitle}}</span></td><td><span class="ic">{{cargo}}</span>, <span class="ic">{{job_title}}</span></td><td>The job title.</td></tr>
+          <tr><td><span class="ic">{{website}}</span></td><td><span class="ic">{{site}}</span></td><td>The website.</td></tr>
+          <tr><td><span class="ic">{{country}}</span></td><td><span class="ic">{{pais}}</span></td><td>The country code, like <span class="ic">MZ</span>.</td></tr>
+          <tr><td><span class="ic">{{city}}</span></td><td><span class="ic">{{cidade}}</span></td><td>The city.</td></tr>
+          <tr><td><span class="ic">{{timezone}}</span></td><td></td><td>The timezone.</td></tr>
+          <tr><td><span class="ic">{{language}}</span></td><td></td><td>The language code.</td></tr>
+          <tr><td><span class="ic">{{birthday}}</span></td><td><span class="ic">{{aniversario}}</span></td><td>The birthday, as stored.</td></tr>
+          <tr><td><span class="ic">{{tags}}</span></td><td></td><td>The tags, separated by commas.</td></tr>
+          <tr><td><span class="ic">{{&lt;key&gt;}}</span></td><td></td><td>A custom field by its key, like <span class="ic">{{nuit}}</span>. A list (multiselect) is written as <span class="ic">A, B</span>.</td></tr>
+        </tbody></table></div>
+
+        <div class="card" style="margin-top: 16px; overflow: hidden"><div class="bar"><span class="tab on">HTML</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Campaign</span></div>
+<pre class="code">&lt;p&gt;Olá <span class="v">{{primeiro_nome}}</span>,&lt;/p&gt;
+&lt;p&gt;A proposta para a <span class="v">{{empresa}}</span> em <span class="v">{{cidade}}</span> está pronta.&lt;/p&gt;
+&lt;p&gt;Temas: <span class="v">{{temas}}</span>&lt;/p&gt;</pre></div>
+
+        <p class="p">An empty field gives an empty value. For variables you pass yourself when sending with the API, see <a href="Templates.dc.html#syntax" class="lk">Templates &amp; variables</a>.</p>
+
+        <div class="pager"><a href="Contacts.dc.html">← Contacts</a><a href="Audiences.dc.html">Audiences →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#standard" class="toc-a on">Standard fields</a><a href="#custom" class="toc-a">Custom fields</a><a href="#tags" class="toc-a">Tags</a><a href="#activity" class="toc-a">Activity</a><a href="#import" class="toc-a">CSV import</a><a href="#export" class="toc-a">Export</a><a href="#forms" class="toc-a">From forms</a><a href="#variables" class="toc-a">Personalisation</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

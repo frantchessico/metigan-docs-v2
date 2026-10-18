@@ -12,6 +12,7 @@ import Smtp from "./pages/gen/Smtp"
 import Inbox from "./pages/gen/Inbox"
 import Mcp from "./pages/gen/Mcp"
 import Contacts from "./pages/gen/Contacts"
+import ContactProfile from "./pages/gen/ContactProfile"
 import Audiences from "./pages/gen/Audiences"
 import Forms from "./pages/gen/Forms"
 import FormActions from "./pages/gen/FormActions"
@@ -59,6 +60,7 @@ export const ROUTES = [
   { path: "/inbox", group: "Receiving", title: "Inbox", Page: Inbox },
   { path: "/mcp", group: "AI", title: "MCP server", Page: Mcp },
   { path: "/audiences/contacts", group: "Audiences", title: "Contacts", Page: Contacts },
+  { path: "/audiences/contact-profile", group: "Audiences", title: "Contact profile", Page: ContactProfile },
   { path: "/audiences/audiences", group: "Audiences", title: "Audiences", Page: Audiences },
   { path: "/audiences/forms", group: "Audiences", title: "Forms & submissions", Page: Forms },
   { path: "/forms/actions", group: "Audiences", title: "After a submission", Page: FormActions },

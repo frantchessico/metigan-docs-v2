@@ -255,6 +255,13 @@ export const INDEX: Entry[] = [
   "page": "Templates & variables"
  },
  {
+  "title": "Contact variables",
+  "path": "/sending/templates#contact",
+  "group": "Sending",
+  "kind": "section",
+  "page": "Templates & variables"
+ },
+ {
   "title": "List your templates",
   "path": "/sending/templates#list",
   "group": "Sending",
@@ -441,7 +448,7 @@ export const INDEX: Entry[] = [
   "path": "/audiences/contacts",
   "group": "Audiences",
   "kind": "page",
-  "text": "A contact is one person in one audience: an email, an optional name and phone, tags and any fields you need. The same email can be in more than one audience."
+  "text": "A contact is one person in one audience: an email, an optional name and phone, a profile (company, job title, country, city…), tags and any fields you need. The same email can be in more than one audience."
  },
  {
   "title": "Add a contact",
@@ -477,6 +484,69 @@ export const INDEX: Entry[] = [
   "group": "Audiences",
   "kind": "section",
   "page": "Contacts"
+ },
+ {
+  "title": "Contact profile",
+  "path": "/audiences/contact-profile",
+  "group": "Audiences",
+  "kind": "page",
+  "text": "Besides the email, a contact has standard fields that every part of Metigan knows, custom fields that you define with a type, and tags from a catalog with colours. They are filled by the API, CSV imports and forms, and used to personalise your emails."
+ },
+ {
+  "title": "Standard fields",
+  "path": "/audiences/contact-profile#standard",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "Custom fields",
+  "path": "/audiences/contact-profile#custom",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "Tags",
+  "path": "/audiences/contact-profile#tags",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "Activity",
+  "path": "/audiences/contact-profile#activity",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "CSV import",
+  "path": "/audiences/contact-profile#import",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "Export",
+  "path": "/audiences/contact-profile#export",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "From forms",
+  "path": "/audiences/contact-profile#forms",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
+ },
+ {
+  "title": "Personalisation",
+  "path": "/audiences/contact-profile#variables",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Contact profile"
  },
  {
   "title": "Audiences",
@@ -1246,7 +1316,7 @@ export const INDEX: Entry[] = [
   "path": "/api/contacts",
   "group": "API reference",
   "kind": "page",
-  "text": "People in your audiences. Every contact belongs to one audience; the same email can be in several. Guide: Contacts."
+  "text": "People in your audiences. Every contact belongs to one audience; the same email can be in several. Guides: Contacts and Contact profile."
  },
  {
   "title": "Create a contact",
@@ -1328,6 +1398,13 @@ export const INDEX: Entry[] = [
   "page": "Contacts",
   "method": "DELETE",
   "text": "/api/contacts/{id}"
+ },
+ {
+  "title": "The contact object",
+  "path": "/api/contacts#object",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Contacts"
  },
  {
   "title": "Audiences",

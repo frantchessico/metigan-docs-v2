@@ -36,6 +36,7 @@ export const GROUPS: NavGroup[] = [
     title: "Audiences",
     items: [
       { id: "contacts", label: "Contacts", path: "/audiences/contacts" },
+      { id: "contact-profile", label: "Contact profile", path: "/audiences/contact-profile" },
       { id: "audiences", label: "Audiences", path: "/audiences/audiences" },
       { id: "forms", label: "Forms & submissions", path: "/audiences/forms" },
       { id: "forms-actions", label: "After a submission", path: "/forms/actions" },

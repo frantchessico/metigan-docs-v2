@@ -84,6 +84,20 @@ a{color:inherit;text-decoration:none}
         </div>
         <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>Variable names use letters, numbers, <span class="ic">_</span> and <span class="ic">.</span>, like <span class="ic">{{order.id}}</span>. A fallback can't contain <span class="ic">}</span>.</span></div>
 
+        <h2 class="h2" id="contact">Contact variables</h2>
+        <p class="p">When you send with the API, the values come from <span class="ic">variables</span>. Campaigns, email sequences and A/B tests sent from the dashboard to an audience fill each contact&#8217;s fields instead:</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 34%">Kind</th><th>Variables</th></tr></thead>
+            <tbody>
+              <tr><td>Standard fields</td><td><span class="ic">{{email}}</span> <span class="ic">{{firstName}}</span> <span class="ic">{{lastName}}</span> <span class="ic">{{name}}</span> <span class="ic">{{phone}}</span> <span class="ic">{{company}}</span> <span class="ic">{{jobTitle}}</span> <span class="ic">{{website}}</span> <span class="ic">{{country}}</span> <span class="ic">{{city}}</span> <span class="ic">{{timezone}}</span> <span class="ic">{{language}}</span> <span class="ic">{{birthday}}</span> <span class="ic">{{tags}}</span></td></tr>
+              <tr><td>Portuguese aliases</td><td><span class="ic">{{primeiro_nome}}</span> <span class="ic">{{sobrenome}}</span> <span class="ic">{{nome_completo}}</span> <span class="ic">{{telefone}}</span> <span class="ic">{{empresa}}</span> <span class="ic">{{cargo}}</span> <span class="ic">{{site}}</span> <span class="ic">{{pais}}</span> <span class="ic">{{cidade}}</span> <span class="ic">{{aniversario}}</span></td></tr>
+              <tr><td>Custom fields</td><td>By key, like <span class="ic">{{nuit}}</span> or <span class="ic">{{plano}}</span>. A multiselect is written as <span class="ic">A, B</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p">The full list, with every alias, is in <a href="ContactProfile.dc.html#variables" style="color: #D2C0FF">Contact profile</a>.</p>
+
         <h2 class="h2" id="list">List your templates</h2>
         <div class="card" style="margin-top: 18px; overflow: hidden">
 <pre class="code">curl https://api.metigan.io/api/templates?page=1&amp;limit=20 \
@@ -96,7 +110,7 @@ a{color:inherit;text-decoration:none}
     </main>
     <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
       <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
-      <a href="#send" class="toc-a on">Send a template</a><a href="#syntax" class="toc-a">Variable syntax</a><a href="#list" class="toc-a">List your templates</a>
+      <a href="#send" class="toc-a on">Send a template</a><a href="#syntax" class="toc-a">Variable syntax</a><a href="#contact" class="toc-a">Contact variables</a><a href="#list" class="toc-a">List your templates</a>
     </aside>
   </div>
 </div>

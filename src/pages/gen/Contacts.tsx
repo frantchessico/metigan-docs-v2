@@ -25,8 +25,11 @@ export default function Contacts() {
                 <span className="silver">Contacts</span>
               </h1>{" "}
               <p className="lead">
-                A contact is one person in one audience: an email, an optional name and phone, tags and any fields you need. The same email can be in more than
-                one audience.
+                {"A contact is one person in one audience: an email, an optional name and phone, a "}
+                <a href="/audiences/contact-profile" className="lk">
+                  profile
+                </a>
+                {" (company, job title, country, city…), tags and any fields you need. The same email can be in more than one audience."}
               </p>
               <MobileToc
                 items={[
@@ -79,8 +82,6 @@ export default function Contacts() {
                       <span className="s">{"'trial'"}</span>
                       {"],\n  customFields: { plan: "}
                       <span className="s">{"'pro'"}</span>
-                      {", city: "}
-                      <span className="s">{"'Maputo'"}</span>
                       {" },\n});"}
                     </TabBody>
                   </pre>{" "}
@@ -265,12 +266,35 @@ export default function Contacts() {
                 </pre>{" "}
               </div>{" "}
               <p className="p">
+                {"Besides name and phone, a contact has standard fields like "}
+                <span className="ic">company</span>
+                {", "}
+                <span className="ic">jobTitle</span>
+                {", "}
+                <span className="ic">website</span>
+                {", "}
+                <span className="ic">country</span>
+                {", "}
+                <span className="ic">city</span>
+                {", "}
+                <span className="ic">timezone</span>
+                {", "}
+                <span className="ic">language</span>
+                {" and "}
+                <span className="ic">birthday</span>
+                {". "}
                 <span className="ic">customFields</span>
-                {" hold anything else, like plan or city."}
+                {
+                  " hold anything else, like a plan or a tax number; fields you define in the dashboard get a type (number, date, select…) and are checked. See "
+                }
+                <a href="/audiences/contact-profile" className="lk">
+                  Contact profile
+                </a>
+                .
               </p>{" "}
               <div className="pager">
                 <a href="/mcp">← MCP server</a>
-                <a href="/audiences/audiences">Audiences →</a>
+                <a href="/audiences/contact-profile">Contact profile →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}

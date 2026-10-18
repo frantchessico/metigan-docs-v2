@@ -64,7 +64,7 @@ a{color:inherit;text-decoration:none}
       <div style="max-width: 760px">
         <nav aria-label="Breadcrumb" class="crumb">Audiences <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Contacts</span></nav>
         <h1 class="h1"><span class="silver">Contacts</span></h1>
-        <p class="lead">A contact is one person in one audience: an email, an optional name and phone, tags and any fields you need. The same email can be in more than one audience.</p>
+        <p class="lead">A contact is one person in one audience: an email, an optional name and phone, a <a href="ContactProfile.dc.html" class="lk">profile</a> (company, job title, country, city…), tags and any fields you need. The same email can be in more than one audience.</p>
 
         <h2 class="h2" id="add">Add a contact</h2>
         <p class="p"><span class="ic">email</span> and <span class="ic">audienceId</span> are required. The API answers <span class="ic">201</span> with the new contact.</p>
@@ -75,7 +75,7 @@ a{color:inherit;text-decoration:none}
   audienceId: <span class="s">'&lt;audience id&gt;'</span>,
   firstName: <span class="s">'Ana'</span>,
   tags: [<span class="s">'trial'</span>],
-  customFields: { plan: <span class="s">'pro'</span>, city: <span class="s">'Maputo'</span> },
+  customFields: { plan: <span class="s">'pro'</span> },
 });</pre>
         </div>
         <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>When the plan's contact limit is reached the API answers <span class="ic">403 Contact limit reached</span>. Upgrade to add more.</span></div>
@@ -124,9 +124,9 @@ a{color:inherit;text-decoration:none}
   -H <span class="s">"Content-Type: application/json"</span> \
   -d <span class="s">'{ "tags": ["vip", "2026"] }'</span></pre>
         </div>
-        <p class="p"><span class="ic">customFields</span> hold anything else, like plan or city.</p>
+        <p class="p">Besides name and phone, a contact has standard fields like <span class="ic">company</span>, <span class="ic">jobTitle</span>, <span class="ic">website</span>, <span class="ic">country</span>, <span class="ic">city</span>, <span class="ic">timezone</span>, <span class="ic">language</span> and <span class="ic">birthday</span>. <span class="ic">customFields</span> hold anything else, like a plan or a tax number; fields you define in the dashboard get a type (number, date, select…) and are checked. See <a href="ContactProfile.dc.html" class="lk">Contact profile</a>.</p>
 
-        <div class="pager"><a href="Mcp.dc.html">← MCP server</a><a href="Audiences.dc.html">Audiences →</a></div>
+        <div class="pager"><a href="Mcp.dc.html">← MCP server</a><a href="ContactProfile.dc.html">Contact profile →</a></div>
       </div>
     </main>
     <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">

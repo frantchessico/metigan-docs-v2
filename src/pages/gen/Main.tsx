@@ -468,6 +468,10 @@ export default function Main() {
                 {"Contacts "}
                 <span className="lbl">→</span>
               </a>
+              <a href="/audiences/contact-profile" className="link">
+                {"Contact profile "}
+                <span className="lbl">→</span>
+              </a>
               <a href="/audiences/audiences" className="link">
                 {"Audiences "}
                 <span className="lbl">→</span>

@@ -219,6 +219,71 @@ export default function FormActions() {
                   </tbody>
                 </table>
               </div>{" "}
+              <h3 className="h3" id="mapping">
+                Choose the field for each question
+              </h3>{" "}
+              <p className="p">
+                In the form builder, each question can say which contact field its answer fills. A mapped question wins over the rules above; questions you
+                leave unmapped still follow them.
+              </p>{" "}
+              <div className="card scroll" style={{ marginTop: "18px", overflow: "hidden" }}>
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "30%" }}>Map to</th>
+                      <th>What happens</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <b>Email</b>
+                      </td>
+                      <td>This answer is the contact’s email, instead of the email field found by name.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>A standard field</b>
+                      </td>
+                      <td>
+                        First name, last name, phone, company, job title, website, country, city, timezone, language, birthday, notes… An answer that breaks the
+                        field’s rule (a country that isn’t a two-letter code, say) is dropped; the contact is still added.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>A custom field</b>
+                      </td>
+                      <td>The answer is converted to the field’s type (number, date, select…). An answer that doesn’t fit is dropped.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Tags</b>
+                      </td>
+                      <td>
+                        {"The answer is added as tags; a comma separates several. A checkbox question with options "}
+                        <i>Marketing</i>
+                        {" and "}
+                        <i>Sales</i>
+                        {" gives both tags."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Ignore</b>
+                      </td>
+                      <td>The answer is kept in the submission but not copied to the contact.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>{" "}
+              <p className="p">
+                {"More on the fields in "}
+                <a href="/audiences/contact-profile" className="lk">
+                  Contact profile
+                </a>
+                .
+              </p>{" "}
               <h3 className="h3">New and existing contacts</h3>{" "}
               <ul className="p" style={{ paddingLeft: "20px", marginBottom: "0" }}>
                 <li style={{ marginTop: "8px" }}>
@@ -238,7 +303,7 @@ export default function FormActions() {
                 <li style={{ marginTop: "8px" }}>
                   <b>Email already in that audience:</b>
                   {
-                    " Metigan updates the name, phone and custom fields and adds the tags. The contact’s status never changes: someone who unsubscribed stays unsubscribed (reason "
+                    " Metigan updates the name, phone, the mapped fields and the custom fields, and adds the tags. The contact’s status never changes: someone who unsubscribed stays unsubscribed (reason "
                   }
                   <span className="ic">unsubscribed</span>), and an existing contact does not start the welcome emails again.
                 </li>
@@ -659,19 +724,48 @@ export default function FormActions() {
                   <span className="s">{'"owner@acme.com, sales@acme.com"'}</span>
                   {" },\n  "}
                   <span className="w">{'"actions"'}</span>
-                  {": { "}
+                  {": {\n    "}
                   <span className="w">{'"addContact"'}</span>
                   {": "}
                   <span className="k">{"true"}</span>
-                  {", "}
+                  {",\n    "}
                   <span className="w">{'"contactTags"'}</span>
                   {": ["}
                   <span className="s">{'"site"'}</span>
                   {", "}
                   <span className="s">{'"lead"'}</span>
-                  {"] }\n}"}
+                  {"],\n    "}
+                  <span className="w">{'"mapping"'}</span>
+                  {": {\n      "}
+                  <span className="w">{'"q_company"'}</span>
+                  {": "}
+                  <span className="s">{'"company"'}</span>
+                  {",\n      "}
+                  <span className="w">{'"q_nuit"'}</span>
+                  {": "}
+                  <span className="s">{'"custom:nuit"'}</span>
+                  {",\n      "}
+                  <span className="w">{'"q_topics"'}</span>
+                  {": "}
+                  <span className="s">{'"tags"'}</span>
+                  {",\n      "}
+                  <span className="w">{'"q_comment"'}</span>
+                  {": "}
+                  <span className="s">{'"ignore"'}</span>
+                  {"\n    }\n  }\n}"}
                 </pre>
               </div>{" "}
+              <p className="p">
+                <span className="ic">mapping</span>
+                {" is always an object (empty when nothing is mapped). Each key is a question’s id and each value is "}
+                <span className="ic">email</span>
+                {", a standard field name, "}
+                <span className="ic">{"custom:<key>"}</span>
+                {", "}
+                <span className="ic">tags</span>
+                {" or "}
+                <span className="ic">ignore</span>.
+              </p>{" "}
               <p className="p">
                 {"Tags are trimmed and deduplicated; more than 10, or one longer than 50 characters, is refused with "}
                 <span className="ic">400 actions.contactTags: …</span>.
