@@ -187,7 +187,8 @@ export default function FormActions() {
                         {", "}
                         <span className="ic">seu_nome</span>
                         {", "}
-                        <span className="ic">o_seu_nome</span>. Split at the first space: “Jane van Doe” is first name “Jane”, last name “van Doe”.
+                        <span className="ic">o_seu_nome</span>. Split at the first space: “Jane van Doe” is first name “Jane”, last name “van Doe”. If a
+                        first-name field was answered too, the full name is kept as a custom field instead.
                       </td>
                     </tr>
                     <tr>
