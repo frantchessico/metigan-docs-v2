@@ -41,6 +41,22 @@ export const GROUPS: NavGroup[] = [
     ],
   },
   {
+    title: "Forms embed",
+    items: [
+      { id: "embed", label: "Overview", path: "/forms-embed" },
+      { id: "embed-html", label: "HTML, PHP & CMS", path: "/forms-embed/html" },
+      { id: "embed-wp", label: "WordPress", path: "/forms-embed/wordpress" },
+      { id: "embed-react", label: "React & Next.js", path: "/forms-embed/react" },
+      { id: "embed-vue", label: "Vue & Nuxt", path: "/forms-embed/vue" },
+      { id: "embed-angular", label: "Angular", path: "/forms-embed/angular" },
+      { id: "embed-own", label: "Your own HTML", path: "/forms-embed/your-own-html" },
+      { id: "embed-server", label: "Server-side", path: "/forms-embed/server-side" },
+      { id: "embed-styling", label: "Styling", path: "/forms-embed/styling" },
+      { id: "embed-js", label: "JavaScript API & events", path: "/forms-embed/javascript-api" },
+      { id: "embed-security", label: "Security & spam", path: "/forms-embed/security" },
+    ],
+  },
+  {
     title: "Events",
     items: [
       { id: "webhooks", label: "Webhooks", path: "/webhooks" },
@@ -59,6 +75,7 @@ export const GROUPS: NavGroup[] = [
       { id: "api-audiences", label: "Audiences", path: "/api/audiences" },
       { id: "api-templates", label: "Templates", path: "/api/templates" },
       { id: "api-forms", label: "Forms & submissions", path: "/api/forms" },
+      { id: "api-forms-embed", label: "Forms embed (public)", path: "/api/forms-embed" },
     ],
   },
   {

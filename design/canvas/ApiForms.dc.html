@@ -152,7 +152,7 @@ a{color:inherit;text-decoration:none}
           <h2>Submit an answer</h2>
           <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/submissions</b></div>
           <div class="split">
-            <div><p class="p" style="margin-top: 0">For your own UI. Call it from your server: it needs your API key. A form that isn’t accepting answers returns <span class="ic">403</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">formId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The form.</p></div><div class="param"><span class="pn">data</span><span class="pt">object</span><span class="req">required</span><p class="pd">Answers by field id, up to 200 keys.</p></div></div></div>
+            <div><p class="p" style="margin-top: 0">For your own backend. Call it from your server: it needs your API key. Browsers use the public <a href="ApiFormsEmbed.dc.html#submit-json" class="lk">embed endpoint</a> instead. A form that isn’t accepting answers returns <span class="ic">403</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">formId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The form.</p></div><div class="param"><span class="pn">data</span><span class="pt">object</span><span class="req">required</span><p class="pd">Answers by field id, up to 200 keys.</p></div></div></div>
             <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span></div>
 <pre class="code sm">curl -X <span class="k">POST</span> https://api.metigan.io/api/submissions \
   -H <span class="s">"X-API-Key: $METIGAN_API_KEY"</span> \
@@ -180,7 +180,7 @@ a{color:inherit;text-decoration:none}
           </div>
         </section>
 
-        <div class="pager"><a href="ApiTemplates.dc.html">← Templates</a><a href="SdkNode.dc.html">Node.js SDK →</a></div>
+        <div class="pager"><a href="ApiTemplates.dc.html">← Templates</a><a href="ApiFormsEmbed.dc.html">Forms embed →</a></div>
       </div>
     </main>
   </div>

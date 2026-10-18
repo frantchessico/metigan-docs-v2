@@ -11,6 +11,8 @@ const KEYWORDS: Record<Lang, string[]> = {
   sh: ["curl", "go", "pip", "npm", "composer", "swaks"],
   json: ["true", "false", "null"],
   http: ["POST", "GET"],
+  html: ["async", "defer"],
+  css: ["layer", "media", "import"],
 }
 
 const COMMENT: Record<Lang, RegExp | null> = {
@@ -21,6 +23,8 @@ const COMMENT: Record<Lang, RegExp | null> = {
   sh: /(^|\s)#.*$/,
   json: null,
   http: null,
+  html: /<!--.*-->/,
+  css: /\/\*.*\*\//,
 }
 
 export function highlight(code: string, lang: Lang): ReactNode[] {

@@ -4,7 +4,9 @@
 // written against the real SDKs (metigan-lib, github.com/metigan/go, metigan
 // python/php) and the Go API (metigan-go internal/sdkapi).
 
-export type Lang = "js" | "go" | "py" | "php" | "sh" | "json" | "http"
+import { EMBED_SNIPPETS } from "./snippets.embed"
+
+export type Lang = "js" | "go" | "py" | "php" | "sh" | "json" | "http" | "html" | "css"
 export type Snippet = { lang: Lang; code: string }
 
 const KEY = "$METIGAN_API_KEY"
@@ -533,4 +535,6 @@ bearer_token_env_var = "METIGAN_API_KEY"`,
     Cursor: json({ mcpServers: { metigan: { url: "https://mcp.metigan.io/mcp", headers: { Authorization: "Bearer <your API key>" } } } }),
     "Gemini CLI": json({ mcpServers: { metigan: { httpUrl: "https://mcp.metigan.io/mcp", headers: { Authorization: "Bearer <your API key>" } } } }),
   },
+
+  ...EMBED_SNIPPETS,
 }

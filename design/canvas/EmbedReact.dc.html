@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>React &amp; Next.js · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="embed-react" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Forms embed <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">React &amp; Next.js</span></nav>
+        <h1 class="h1"><span class="silver">React &amp; Next.js</span></h1>
+        <p class="lead"><span class="ic">@metigan/forms</span> gives you a ready <span class="ic">&lt;MetiganForm&gt;</span> component and a headless <span class="ic">useMetiganForm</span> hook when you want to write every tag yourself.</p>
+
+        <h2 class="h2" id="install">Install</h2>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">npm</span><span class="tab">pnpm</span><span class="tab">yarn</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">$ <span class="k">npm</span> i @metigan/forms</pre></div>
+
+        <p class="p">No API key and no provider: the components talk to the public form endpoints. The package has no dependencies besides React.</p>
+
+        <h2 class="h2" id="component">The component</h2>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">App Router</span><span class="tab">Pages Router</span><span class="tab">Vite + React</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="c">// app/contact/contact-form.tsx</span>
+<span class="s">"use client"</span>
+
+<span class="k">import</span> { MetiganForm } <span class="k">from</span> <span class="s">"@metigan/forms/react"</span>
+<span class="k">import</span> { useRouter } <span class="k">from</span> <span class="s">"next/navigation"</span>
+
+<span class="k">export</span> <span class="k">function</span> ContactForm() {
+  <span class="k">const</span> router = useRouter()
+  <span class="k">return</span> (
+    <span class="k">&lt;MetiganForm</span>
+      formId=<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>
+      theme=<span class="s">"minimal"</span>
+      lang=<span class="s">"en"</span>
+      onSuccess={() =&gt; router.push(<span class="s">"/thanks"</span>)}
+    /&gt;
+  )
+}
+
+<span class="c">// app/contact/page.tsx (a Server Component) renders &lt;ContactForm /&gt;.</span>
+<span class="c">// Without callbacks, a Server Component can render &lt;MetiganForm formId="…" /&gt; directly.</span></pre></div>
+
+        <p class="p">The module is marked <span class="ic">"use client"</span> and is SSR-safe: nothing touches <span class="ic">window</span> at import or during render. On the server it outputs an empty <span class="ic">&lt;div&gt;</span>; the form mounts in an effect. Functions can&#8217;t be passed from a Server Component, so put a component with callbacks in its own <span class="ic">"use client"</span> file, as above.</p>
+
+        <h3 class="h3">Props</h3>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Prop</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><span class="ic">formId</span></td><td>string</td><td>Required.</td></tr><tr><td><span class="ic">theme</span></td><td><span class="ic">"metigan" | "minimal" | "none"</span></td><td>Default <span class="ic">"metigan"</span>.</td></tr><tr><td><span class="ic">lang</span></td><td><span class="ic">"pt" | "en" | "es"</span></td><td>Default: <span class="ic">&lt;html lang&gt;</span>, then the browser.</td></tr><tr><td><span class="ic">classNames</span></td><td>object</td><td>Extra classes per part: <span class="ic">form</span>, <span class="ic">field</span>, <span class="ic">label</span>, <span class="ic">input</span>, <span class="ic">choice</span>, <span class="ic">help</span>, <span class="ic">error</span>, <span class="ic">submit</span>, <span class="ic">back</span>, <span class="ic">next</span>, <span class="ic">success</span>, <span class="ic">formError</span>.</td></tr><tr><td><span class="ic">prefill</span></td><td><span class="ic">Record&lt;string, string&gt;</span></td><td>Values by field name.</td></tr><tr><td><span class="ic">redirect</span></td><td>string</td><td>URL to open after a successful answer.</td></tr><tr><td><span class="ic">analytics</span></td><td>boolean</td><td><span class="ic">false</span>: no view/start events and nothing in <span class="ic">localStorage</span>.</td></tr><tr><td><span class="ic">nonce</span></td><td>string</td><td>CSP nonce for the theme <span class="ic">&lt;style&gt;</span>.</td></tr><tr><td><span class="ic">className</span> <span class="ic">style</span> <span class="ic">id</span></td><td></td><td>Applied to the container <span class="ic">&lt;div&gt;</span>.</td></tr><tr><td><span class="ic">apiBase</span></td><td>string</td><td>Only for testing.</td></tr><tr><td><span class="ic">onReady({ form })</span></td><td>function</td><td>The definition is loaded and the form is drawn.</td></tr><tr><td><span class="ic">onSubmit({ data })</span></td><td>function</td><td>Answers passed validation. Return <span class="ic">false</span> to cancel the submission.</td></tr><tr><td><span class="ic">onSuccess({ message, redirect })</span></td><td>function</td><td>Accepted. <span class="ic">redirect</span> is set when the form is about to navigate.</td></tr><tr><td><span class="ic">onError({ message, status, code })</span></td><td>function</td><td>Failed. <span class="ic">status</span> is <span class="ic">0</span> for a network error.</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="tailwind">Tailwind with theme none</h2>
+
+        <p class="p"><span class="ic">theme="none"</span> loads no CSS at all. Give each part your own classes:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">contact-form.tsx</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;MetiganForm</span>
+  formId=<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>
+  theme=<span class="s">"none"</span>
+  classNames={{
+    form: <span class="s">"space-y-5"</span>,
+    field: <span class="s">"space-y-1.5"</span>,
+    label: <span class="s">"text-sm font-medium text-slate-900"</span>,
+    input: <span class="s">"w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"</span>,
+    help: <span class="s">"text-xs text-slate-500"</span>,
+    error: <span class="s">"text-xs text-red-600"</span>,
+    submit: <span class="s">"rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"</span>,
+    success: <span class="s">"rounded-md bg-emerald-50 p-4 text-sm text-emerald-800"</span>,
+  }}
+/&gt;</pre></div>
+
+        <h2 class="h2" id="headless">Headless: useMetiganForm</h2>
+
+        <p class="p">The hook does the loading, validation, captcha and submission; you render the markup. Here with shadcn/ui:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">newsletter.tsx</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="s">"use client"</span>
+
+<span class="k">import</span> { useMetiganForm } <span class="k">from</span> <span class="s">"@metigan/forms/react"</span>
+<span class="k">import</span> { Button } <span class="k">from</span> <span class="s">"@/components/ui/button"</span>
+<span class="k">import</span> { Input } <span class="k">from</span> <span class="s">"@/components/ui/input"</span>
+<span class="k">import</span> { Label } <span class="k">from</span> <span class="s">"@/components/ui/label"</span>
+
+<span class="k">export</span> <span class="k">function</span> Newsletter() {
+  <span class="k">const</span> f = useMetiganForm(<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>)
+
+  <span class="k">if</span> (f.status === <span class="s">"loading"</span>) <span class="k">return</span> <span class="k">null</span>
+  <span class="k">if</span> (f.status === <span class="s">"success"</span>) <span class="k">return</span> <span class="k">&lt;p</span> className=<span class="s">"text-sm text-emerald-700"</span>&gt;{f.message}<span class="k">&lt;/p</span>&gt;
+
+  <span class="c">// errors and values are keyed by field id; look the id up by name</span>
+  <span class="k">const</span> email = f.fields.find((x) =&gt; x.name === <span class="s">"email"</span>)
+  <span class="k">const</span> emailError = email ? f.errors[email.id] : <span class="k">undefined</span>
+
+  <span class="k">return</span> (
+    <span class="k">&lt;form</span> onSubmit={f.submit} noValidate className=<span class="s">"space-y-3"</span>&gt;
+      <span class="k">&lt;div</span> className=<span class="s">"space-y-1"</span>&gt;
+        <span class="k">&lt;Label</span> htmlFor=<span class="s">"email"</span>&gt;E-mail<span class="k">&lt;/Label</span>&gt;
+        <span class="k">&lt;Input</span> id=<span class="s">"email"</span> type=<span class="s">"email"</span> placeholder=<span class="s">"you@company.com"</span> {...f.register(<span class="s">"email"</span>)} /&gt;
+        {emailError &amp;&amp; <span class="k">&lt;p</span> className=<span class="s">"text-xs text-red-600"</span>&gt;{emailError}<span class="k">&lt;/p</span>&gt;}
+      <span class="k">&lt;/div</span>&gt;
+      <span class="k">&lt;label</span> className=<span class="s">"flex items-center gap-2 text-sm"</span>&gt;
+        <span class="k">&lt;input</span> type=<span class="s">"checkbox"</span> {...f.register(<span class="s">"topics"</span>, <span class="s">"Product news"</span>)} /&gt; Product news
+      <span class="k">&lt;/label</span>&gt;
+      <span class="k">&lt;div</span> ref={f.captchaRef} /&gt;
+      <span class="k">&lt;Button</span> type=<span class="s">"submit"</span> disabled={f.status === <span class="s">"submitting"</span> || f.blocked}&gt;Subscribe<span class="k">&lt;/Button</span>&gt;
+      {f.status === <span class="s">"error"</span> &amp;&amp; <span class="k">&lt;p</span> role=<span class="s">"alert"</span> className=<span class="s">"text-xs text-red-600"</span>&gt;{f.message}<span class="k">&lt;/p</span>&gt;}
+    <span class="k">&lt;/form</span>&gt;
+  )
+}</pre></div>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Returns</th><th>What it is</th></tr></thead><tbody><tr><td><span class="ic">form</span></td><td>The public form definition, once loaded.</td></tr><tr><td><span class="ic">fields</span></td><td>The fields that take an answer, each with <span class="ic">id</span>, <span class="ic">name</span>, <span class="ic">type</span>, <span class="ic">label</span>, <span class="ic">options</span>… Map over them to render every field.</td></tr><tr><td><span class="ic">status</span></td><td><span class="ic">loading</span> · <span class="ic">ready</span> · <span class="ic">submitting</span> · <span class="ic">success</span> · <span class="ic">error</span></td></tr><tr><td><span class="ic">values</span> / <span class="ic">errors</span></td><td>Current values and error messages, <b>keyed by field id</b>.</td></tr><tr><td><span class="ic">message</span></td><td>The success message, or the error message after a failed submit.</td></tr><tr><td><span class="ic">formError</span></td><td>An error that is not about one field (network, rate limit).</td></tr><tr><td><span class="ic">register(name, option?)</span></td><td>Props for an input: <span class="ic">name</span>, <span class="ic">value</span>, <span class="ic">onChange</span>, <span class="ic">aria-invalid</span>, and <span class="ic">checked</span> when you pass <span class="ic">option</span> for a radio or checkbox of that option. <span class="ic">name</span> can also be a field id.</td></tr><tr><td><span class="ic">setValue(name, value)</span></td><td>For custom inputs (date pickers, comboboxes).</td></tr><tr><td><span class="ic">submit</span></td><td>Validates and sends. Use it as the form&#8217;s <span class="ic">onSubmit</span> (it calls <span class="ic">preventDefault</span>).</td></tr><tr><td><span class="ic">reset()</span></td><td>Back to an empty form.</td></tr><tr><td><span class="ic">steps</span> <span class="ic">step</span> <span class="ic">next()</span> <span class="ic">back()</span></td><td>Pages of a multi-step form (split at <span class="ic">step</span> fields) and moving between them.</td></tr><tr><td><span class="ic">captchaRef</span></td><td>Attach it to an element when the form uses a captcha: the captcha iframe goes there.</td></tr><tr><td><span class="ic">blocked</span></td><td><span class="ic">true</span> when the form has a required file field, which cannot be sent from an embed.</td></tr></tbody></table></div>
+
+        <p class="p">The second argument takes the controller options: <span class="ic">lang</span>, <span class="ic">prefill</span>, <span class="ic">redirect</span>, <span class="ic">analytics</span>, <span class="ic">apiBase</span>, <span class="ic">onReady</span>, <span class="ic">onSubmit</span>, <span class="ic">onSuccess</span>, <span class="ic">onError</span>. When a redirect applies (the option, else the form&#8217;s redirect URL), the hook navigates there after success. Use the same integration names as in <a href="EmbedOwnHtml.dc.html#names" class="lk">your own HTML</a>.</p>
+
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>A required field you don&#8217;t render makes every submit fail validation, so render every required field of the form.</span></div>
+
+        <div class="pager"><a href="EmbedWordpress.dc.html">← WordPress</a><a href="EmbedVue.dc.html">Vue &amp; Nuxt →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#install" class="toc-a on">Install</a><a href="#component" class="toc-a">The component</a><a href="#tailwind" class="toc-a">Tailwind with theme none</a><a href="#headless" class="toc-a">Headless: useMetiganForm</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

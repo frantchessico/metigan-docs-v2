@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML, PHP &amp; CMS · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="embed-html" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Forms embed <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">HTML, PHP &amp; CMS</span></nav>
+        <h1 class="h1"><span class="silver">HTML, PHP &amp; CMS</span></h1>
+        <p class="lead">The script works on any page that accepts a <span class="ic">&lt;script&gt;</span> tag. Paste a div where the form goes and the script once per page.</p>
+
+        <h2 class="h2" id="html">Plain HTML</h2>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">index.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="c">&lt;!-- where the form goes --&gt;</span>
+<span class="k">&lt;div</span> data-metigan-form=<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span> data-theme=<span class="s">"minimal"</span> data-lang=<span class="s">"en"</span>&gt;<span class="k">&lt;/div</span>&gt;
+
+<span class="c">&lt;!-- once per page, anywhere (end of &lt;body&gt; is fine) --&gt;</span>
+<span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/v1.js"</span> async&gt;<span class="k">&lt;/script</span>&gt;</pre></div>
+
+        <p class="p">The div can be empty or hold a fallback (a link to the hosted form, a loading text): the script replaces its content. Several forms on one page each get their own div.</p>
+
+        <h2 class="h2" id="attributes">Attributes</h2>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Attribute</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><span class="ic">data-metigan-form</span></td><td>form id</td><td>Required. <span class="ic">form-…</span> or the bare 24-character id.</td></tr><tr><td><span class="ic">data-theme</span></td><td><span class="ic">metigan</span> · <span class="ic">minimal</span> · <span class="ic">none</span></td><td>Default <span class="ic">metigan</span>, the builder&#8217;s look. See <a href="EmbedStyling.dc.html#themes" class="lk">Themes</a>.</td></tr><tr><td><span class="ic">data-lang</span></td><td><span class="ic">pt</span> · <span class="ic">en</span> · <span class="ic">es</span></td><td>Language of the script&#8217;s own texts (buttons, errors). Default: the page&#8217;s <span class="ic">&lt;html lang&gt;</span>, then the browser, then <span class="ic">en</span>. Field labels come from the builder.</td></tr><tr><td><span class="ic">data-redirect</span></td><td>https URL</td><td>Go to this page after a successful answer, instead of showing the success message. Wins over the form&#8217;s own redirect URL (see <a href="#redirects" class="lk">Redirects</a>).</td></tr><tr><td><span class="ic">data-prefill-&lt;name&gt;</span></td><td>text</td><td>Fill the field whose name is <span class="ic">&lt;name&gt;</span>, for example <span class="ic">data-prefill-email</span>.</td></tr><tr><td><span class="ic">data-analytics</span></td><td><span class="ic">off</span></td><td>Send no view/start events and keep nothing in <span class="ic">localStorage</span>.</td></tr><tr><td><span class="ic">data-api</span></td><td>URL</td><td>Another API base. Only for testing; leave it out in production.</td></tr></tbody></table></div>
+
+        <h3 class="h3">Prefill from the URL</h3>
+
+        <p class="p">A page opened as <span class="ic">/contact?email=ana@client.com</span> fills the field named <span class="ic">email</span>. Any field whose name matches a query parameter is filled. A <span class="ic">data-prefill-…</span> attribute wins over the URL. <span class="ic">utm_source</span>, <span class="ic">utm_medium</span>, <span class="ic">utm_campaign</span>, <span class="ic">utm_term</span> and <span class="ic">utm_content</span> are saved with the answer on their own.</p>
+
+        <h3 class="h3" id="redirects">Redirects</h3>
+
+        <p class="p">After a successful answer the script goes to the first of: <span class="ic">data-redirect</span> (or the <span class="ic">redirect</span> option), then a hidden <span class="ic">_mtg_redirect</span> input inside your own <span class="ic">&lt;form&gt;</span> (enhance mode), then the redirect URL in the form&#8217;s settings. With none of them, it shows the success message in place.</p>
+
+        <h2 class="h2" id="pin">Pin a version (SRI)</h2>
+
+        <p class="p"><span class="ic">v1.js</span> gets fixes and improvements within v1 (the markup, classes and events stay the same). If your policy requires Subresource Integrity, load the pinned file instead: <span class="ic">1.0.0.js</span> never changes, and it is served with <span class="ic">Access-Control-Allow-Origin: *</span> so <span class="ic">crossorigin="anonymous"</span> works.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">index.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/1.0.0.js"</span>
+        integrity=<span class="s">"sha384-cCfBGLf+JCWrD3ZrurwKJRJ5Ta66BAEyTvfFs0OMEm3XfdYJWy9VevlUUGQVEKz1"</span>
+        crossorigin=<span class="s">"anonymous"</span> async&gt;<span class="k">&lt;/script</span>&gt;</pre></div>
+
+        <p class="p">The hash of each pinned version is published next to it, at <span class="ic">https://f.metigan.io/embed/1.0.0.js.sri.txt</span>. A pinned file does not get fixes: move to a newer version on purpose.</p>
+
+        <h2 class="h2" id="php">PHP templates</h2>
+
+        <p class="p">Same two lines. Escape any value you print into an attribute.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">contact.php</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;div</span> data-metigan-form=<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>
+     data-theme=<span class="s">"minimal"</span>
+     data-prefill-email=<span class="s">"&lt;?= htmlspecialchars($user-&gt;email ?? '', ENT_QUOTES) ?&gt;"</span>&gt;<span class="k">&lt;/div</span>&gt;
+<span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/v1.js"</span> async&gt;<span class="k">&lt;/script</span>&gt;</pre></div>
+
+        <p class="p">Blade, Twig and other template engines work the same way: <span class="ic">{{ $user-&gt;email }}</span> and <span class="ic">{{ user.email }}</span> already escape.</p>
+
+        <h2 class="h2" id="webflow">Webflow</h2>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">Drag a <b>Code Embed</b> element where the form goes and paste both lines.</li><li style="margin-top: 8px">Or put the <span class="ic">&lt;script&gt;</span> once in <b>Site settings → Custom code → Footer code</b> and use Code Embed elements with only the div.</li><li style="margin-top: 8px">Custom code runs on the published site, not in the Designer. Publish and check the live page.</li></ul>
+
+        <h2 class="h2" id="shopify">Shopify</h2>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">In <b>Online Store → Themes → Customize</b>, add a <b>Custom Liquid</b> section (or block) where the form goes and paste both lines.</li><li style="margin-top: 8px">If you set allowed domains, add both your <span class="ic">*.myshopify.com</span> address and your own domain.</li></ul>
+
+        <h2 class="h2" id="wix">Wix and other builders</h2>
+
+        <p class="p">Wix: <b>Add → Embed code → Embed HTML</b> and paste both lines. Wix runs that code inside its own iframe, on a Wix domain rather than yours, so give the element enough height and, if the form has allowed domains, check which origin the answers come from (it is shown on each submission) and add it. When that gets in the way, embed the hosted form link with the iframe below.</p>
+
+        <p class="p">Squarespace, Framer, Carrd, Ghost and similar builders: use their “code” or “HTML embed” block with the same two lines.</p>
+
+        <h2 class="h2" id="static">Vite, Svelte, Astro</h2>
+
+        <p class="p">The script only uses the DOM, so it works with any framework. Load it once in the page shell and render the div in a component. It also catches divs added after client-side navigation.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">Vite · index.html</span><span class="tab">SvelteKit</span><span class="tab">Astro</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;body</span>&gt;
+  <span class="k">&lt;div</span> id=<span class="s">"app"</span>&gt;<span class="k">&lt;/div</span>&gt;
+  <span class="k">&lt;script</span> type=<span class="s">"module"</span> src=<span class="s">"/src/main.ts"</span>&gt;<span class="k">&lt;/script</span>&gt;
+  <span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/v1.js"</span> async&gt;<span class="k">&lt;/script</span>&gt;
+<span class="k">&lt;/body</span>&gt;</pre></div>
+
+        <p class="p">In Astro, <span class="ic">is:inline</span> keeps the tag as it is instead of bundling it.</p>
+
+        <h2 class="h2" id="iframe">Iframe</h2>
+
+        <p class="p">The iframe shows the hosted form page with the form&#8217;s Appearance, untouched by your CSS. Add <span class="ic">data-metigan-frame</span> and <span class="ic">?embed=1</span>, and load the script: the iframe then grows and shrinks with its content, so there is no inner scrollbar.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">index.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;iframe</span> data-metigan-frame
+        src=<span class="s">"https://f.metigan.io/f/contact?embed=1"</span>
+        style=<span class="s">"width:100%;border:0"</span>
+        title=<span class="s">"Contact form"</span>&gt;<span class="k">&lt;/iframe</span>&gt;
+<span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/v1.js"</span> async&gt;<span class="k">&lt;/script</span>&gt;</pre></div>
+
+        <p class="p"><span class="ic">contact</span> is the form&#8217;s slug, set when you publish; the Embed dialog fills it in. The hosted page posts its height to the parent page and the script resizes every <span class="ic">iframe[data-metigan-frame]</span> it came from. Without the script, give the iframe a fixed height.</p>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">Auto-height works for iframes on <span class="ic">f.metigan.io</span>. An iframe that points at the form&#8217;s custom domain needs a fixed height.</li><li style="margin-top: 8px">Answers from the iframe count as <span class="ic">hosted</span>, and the allowed-domains list does not apply, because the form runs on Metigan&#8217;s page.</li><li style="margin-top: 8px">Pass prefill and UTM values in the link: <span class="ic">…/f/contact?embed=1&amp;email=ana@client.com&amp;utm_source=site</span>.</li></ul>
+
+        <p class="p">Prefer the script when you want the form to blend into the page.</p>
+
+        <div class="pager"><a href="EmbedOverview.dc.html">← Forms embed</a><a href="EmbedWordpress.dc.html">WordPress →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#html" class="toc-a on">Plain HTML</a><a href="#attributes" class="toc-a">Attributes</a><a href="#pin" class="toc-a">Pin a version (SRI)</a><a href="#php" class="toc-a">PHP templates</a><a href="#webflow" class="toc-a">Webflow</a><a href="#shopify" class="toc-a">Shopify</a><a href="#wix" class="toc-a">Wix and other builders</a><a href="#static" class="toc-a">Vite, Svelte, Astro</a><a href="#iframe" class="toc-a">Iframe</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

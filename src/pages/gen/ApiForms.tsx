@@ -315,7 +315,11 @@ export default function ApiForms() {
                   {" "}
                   <div>
                     <p className="p" style={{ marginTop: "0" }}>
-                      {"For your own UI. Call it from your server: it needs your API key. A form that isn’t accepting answers returns "}
+                      {"For your own backend. Call it from your server: it needs your API key. Browsers use the public "}
+                      <a href="/api/forms-embed#submit-json" className="lk">
+                        embed endpoint
+                      </a>
+                      {" instead. A form that isn’t accepting answers returns "}
                       <span className="ic">403</span>.
                     </p>
                     <p className="lbl" style={{ margin: "22px 0 0", fontWeight: "500", letterSpacing: ".1em", textTransform: "uppercase" }}>
@@ -442,7 +446,7 @@ export default function ApiForms() {
               </section>{" "}
               <div className="pager">
                 <a href="/api/templates">← Templates</a>
-                <a href="/sdks/node">Node.js SDK →</a>
+                <a href="/api/forms-embed">Forms embed →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}

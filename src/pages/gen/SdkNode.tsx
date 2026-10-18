@@ -276,7 +276,7 @@ export default function SdkNode() {
                 </pre>{" "}
               </div>{" "}
               <div className="pager">
-                <a href="/api/forms">← Forms</a>
+                <a href="/api/forms-embed">← Forms embed</a>
                 <a href="/sdks/go">Go →</a>
               </div>{" "}
             </div>{" "}

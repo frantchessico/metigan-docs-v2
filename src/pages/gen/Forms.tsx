@@ -194,12 +194,18 @@ export default function Forms() {
                   <path d="M12 8h.01M11 12h1v5h1" />
                 </svg>
                 <span>
-                  Submitting from your own UI needs your API key, so do it from your server, not the browser. People filling the published link need no key.
+                  {"To put the form on your own website, use the "}
+                  <a href="/forms-embed" className="lk">
+                    Forms embed
+                  </a>
+                  {": a script, React and Vue components or a plain HTML form, none of which need a key. "}
+                  <span className="ic">POST /api/submissions</span>
+                  {" with your API key is for your server only, never the browser."}
                 </span>
               </div>{" "}
               <div className="pager">
                 <a href="/audiences/audiences">← Audiences</a>
-                <a href="/webhooks">Webhooks →</a>
+                <a href="/forms-embed">Forms embed →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}

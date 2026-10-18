@@ -549,6 +549,454 @@ export const INDEX: Entry[] = [
   "page": "Forms & submissions"
  },
  {
+  "title": "Forms embed",
+  "path": "/forms-embed",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "Put a Metigan form on any website. The form stays in Metigan: you edit it in the builder, save it to the link, and every page that embeds it shows the new version within a minute."
+ },
+ {
+  "title": "Quick start",
+  "path": "/forms-embed#quickstart",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "Ways to embed",
+  "path": "/forms-embed#ways",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "Your API key never goes in the browser",
+  "path": "/forms-embed#api-key",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "Guides by stack",
+  "path": "/forms-embed#stacks",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "Where answers show up",
+  "path": "/forms-embed#channels",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "Plans",
+  "path": "/forms-embed#plans",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "Not in v1",
+  "path": "/forms-embed#limits",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Forms embed"
+ },
+ {
+  "title": "HTML, PHP & CMS",
+  "path": "/forms-embed/html",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "The script works on any page that accepts a <script> tag. Paste a div where the form goes and the script once per page."
+ },
+ {
+  "title": "Plain HTML",
+  "path": "/forms-embed/html#html",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Attributes",
+  "path": "/forms-embed/html#attributes",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Pin a version (SRI)",
+  "path": "/forms-embed/html#pin",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "PHP templates",
+  "path": "/forms-embed/html#php",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Webflow",
+  "path": "/forms-embed/html#webflow",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Shopify",
+  "path": "/forms-embed/html#shopify",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Wix and other builders",
+  "path": "/forms-embed/html#wix",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Vite, Svelte, Astro",
+  "path": "/forms-embed/html#static",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "Iframe",
+  "path": "/forms-embed/html#iframe",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "HTML, PHP & CMS"
+ },
+ {
+  "title": "WordPress",
+  "path": "/forms-embed/wordpress",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "Install the Metigan Forms plugin and add forms with a shortcode or a block. No plugin? A Custom HTML block works too."
+ },
+ {
+  "title": "Install the plugin",
+  "path": "/forms-embed/wordpress#install",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "WordPress"
+ },
+ {
+  "title": "Shortcode",
+  "path": "/forms-embed/wordpress#shortcode",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "WordPress"
+ },
+ {
+  "title": "Gutenberg block",
+  "path": "/forms-embed/wordpress#block",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "WordPress"
+ },
+ {
+  "title": "Without the plugin",
+  "path": "/forms-embed/wordpress#custom-html",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "WordPress"
+ },
+ {
+  "title": "Caching and optimisation plugins",
+  "path": "/forms-embed/wordpress#caching",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "WordPress"
+ },
+ {
+  "title": "React & Next.js",
+  "path": "/forms-embed/react",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "@metigan/forms gives you a ready <MetiganForm> component and a headless useMetiganForm hook when you want to write every tag yourself."
+ },
+ {
+  "title": "Install",
+  "path": "/forms-embed/react#install",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "React & Next.js"
+ },
+ {
+  "title": "The component",
+  "path": "/forms-embed/react#component",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "React & Next.js"
+ },
+ {
+  "title": "Tailwind with theme none",
+  "path": "/forms-embed/react#tailwind",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "React & Next.js"
+ },
+ {
+  "title": "Headless: useMetiganForm",
+  "path": "/forms-embed/react#headless",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "React & Next.js"
+ },
+ {
+  "title": "Vue & Nuxt",
+  "path": "/forms-embed/vue",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "Use the Vue component from @metigan/forms/vue, or the plain script with a div in your template."
+ },
+ {
+  "title": "The component",
+  "path": "/forms-embed/vue#component",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Vue & Nuxt"
+ },
+ {
+  "title": "With the script",
+  "path": "/forms-embed/vue#script",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Vue & Nuxt"
+ },
+ {
+  "title": "Angular",
+  "path": "/forms-embed/angular",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "Load the embed script once and put a div in any template. It works with standalone components, modules and server-side rendering."
+ },
+ {
+  "title": "Load the script",
+  "path": "/forms-embed/angular#script",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Angular"
+ },
+ {
+  "title": "Add the form",
+  "path": "/forms-embed/angular#template",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Angular"
+ },
+ {
+  "title": "Rendering later",
+  "path": "/forms-embed/angular#scan",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Angular"
+ },
+ {
+  "title": "Your own HTML",
+  "path": "/forms-embed/your-own-html",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "Keep your own form markup. With the script, it is validated and sent without leaving the page. Without JavaScript, the same form posts to Metigan and redirects."
+ },
+ {
+  "title": "Field names",
+  "path": "/forms-embed/your-own-html#names",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Your own HTML"
+ },
+ {
+  "title": "With the script (enhance mode)",
+  "path": "/forms-embed/your-own-html#enhance",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Your own HTML"
+ },
+ {
+  "title": "Without JavaScript",
+  "path": "/forms-embed/your-own-html#no-js",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Your own HTML"
+ },
+ {
+  "title": "Redirects and errors",
+  "path": "/forms-embed/your-own-html#redirects",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Your own HTML"
+ },
+ {
+  "title": "Server-side",
+  "path": "/forms-embed/server-side",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "Your site renders and validates the form, and your backend sends the answer to Metigan with your API key. The key stays on the server."
+ },
+ {
+  "title": "When to use it",
+  "path": "/forms-embed/server-side#when",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Server-side"
+ },
+ {
+  "title": "PHP: Laravel, Symfony, plain PHP",
+  "path": "/forms-embed/server-side#php",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Server-side"
+ },
+ {
+  "title": "Node.js",
+  "path": "/forms-embed/server-side#node",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Server-side"
+ },
+ {
+  "title": "Styling",
+  "path": "/forms-embed/styling",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "The form is drawn in the normal DOM of your page, not in a shadow root, with stable class names and CSS variables. Your CSS always wins."
+ },
+ {
+  "title": "Themes",
+  "path": "/forms-embed/styling#themes",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Styling"
+ },
+ {
+  "title": "Your CSS always wins",
+  "path": "/forms-embed/styling#specificity",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Styling"
+ },
+ {
+  "title": "Markup",
+  "path": "/forms-embed/styling#dom",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Styling"
+ },
+ {
+  "title": "CSS variables",
+  "path": "/forms-embed/styling#variables",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Styling"
+ },
+ {
+  "title": "Examples",
+  "path": "/forms-embed/styling#examples",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Styling"
+ },
+ {
+  "title": "JavaScript API & events",
+  "path": "/forms-embed/javascript-api",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "The script exposes window.Metigan.forms for mounting forms by hand, and fires DOM events you can hook analytics or your own flow into."
+ },
+ {
+  "title": "mount",
+  "path": "/forms-embed/javascript-api#mount",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "JavaScript API & events"
+ },
+ {
+  "title": "scan and version",
+  "path": "/forms-embed/javascript-api#scan",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "JavaScript API & events"
+ },
+ {
+  "title": "Events",
+  "path": "/forms-embed/javascript-api#events",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "JavaScript API & events"
+ },
+ {
+  "title": "Headless core",
+  "path": "/forms-embed/javascript-api#core",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "JavaScript API & events"
+ },
+ {
+  "title": "Security & spam",
+  "path": "/forms-embed/security",
+  "group": "Forms embed",
+  "kind": "page",
+  "text": "An embedded form is on the open internet. Metigan stacks several cheap checks so that the form keeps working for people and stays closed to most bots."
+ },
+ {
+  "title": "What protects a form",
+  "path": "/forms-embed/security#layers",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
+  "title": "Allowed domains",
+  "path": "/forms-embed/security#domains",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
+  "title": "Captcha",
+  "path": "/forms-embed/security#captcha",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
+  "title": "Honeypot and timing",
+  "path": "/forms-embed/security#honeypot",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
+  "title": "Rate limits",
+  "path": "/forms-embed/security#limits",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
+  "title": "Content Security Policy",
+  "path": "/forms-embed/security#csp",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
+  "title": "Privacy",
+  "path": "/forms-embed/security#privacy",
+  "group": "Forms embed",
+  "kind": "section",
+  "page": "Security & spam"
+ },
+ {
   "title": "Webhooks",
   "path": "/webhooks",
   "group": "Events",
@@ -956,6 +1404,61 @@ export const INDEX: Entry[] = [
   "page": "Forms & submissions",
   "method": "GET",
   "text": "/api/submissions"
+ },
+ {
+  "title": "Forms embed (public)",
+  "path": "/api/forms-embed",
+  "group": "API reference",
+  "kind": "page",
+  "text": "The public endpoints that the embed script, the components and HTML forms use. They need no API key and answer to any origin (CORS *). Guide: Forms embed."
+ },
+ {
+  "title": "Get a published form",
+  "path": "/api/forms-embed#definition",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Forms embed (public)",
+  "method": "GET",
+  "text": "/api/v2/forms/{formId}/public"
+ },
+ {
+  "title": "Submit an answer (JSON)",
+  "path": "/api/forms-embed#submit-json",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Forms embed (public)",
+  "method": "POST",
+  "text": "/api/v2/submissions"
+ },
+ {
+  "title": "Submit an HTML form",
+  "path": "/api/forms-embed#submit-html",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Forms embed (public)",
+  "method": "POST",
+  "text": "/f/{formId}/submit"
+ },
+ {
+  "title": "Errors",
+  "path": "/api/forms-embed#errors",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Forms embed (public)"
+ },
+ {
+  "title": "Value shapes",
+  "path": "/api/forms-embed#values",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Forms embed (public)"
+ },
+ {
+  "title": "Field names",
+  "path": "/api/forms-embed#names",
+  "group": "API reference",
+  "kind": "section",
+  "page": "Forms embed (public)"
  },
  {
   "title": "Node.js",

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your own HTML · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="embed-own" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Forms embed <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Your own HTML</span></nav>
+        <h1 class="h1"><span class="silver">Your own HTML</span></h1>
+        <p class="lead">Keep your own form markup. With the script, it is validated and sent without leaving the page. Without JavaScript, the same form posts to Metigan and redirects.</p>
+
+        <h2 class="h2" id="names">Field names</h2>
+
+        <p class="p">Each field that takes an answer has an integration name: lowercase letters, digits and <span class="ic">_</span>, starting with a letter (for example <span class="ic">email</span>, <span class="ic">full_name</span>, <span class="ic">company_size</span>). Metigan makes it from the label the first time the form is saved; after that it stays the same when the label changes. Your inputs use these names in their <span class="ic">name</span> attribute. The field id works too.</p>
+
+        <p class="p">See and edit them in the Embed dialog, under <b>Integration names</b>. They are also in the public definition (<span class="ic">GET https://api.metigan.io/api/v2/forms/{formId}/public</span>, <span class="ic">fields[].name</span>). Name changes go live when you click <b>Save to link</b>, and changing a name breaks pages, SDK calls and webhooks that use the old one.</p>
+
+        <p class="p">The <b>Your own HTML</b> and <b>No JavaScript</b> tabs of the Embed dialog generate a complete form from your fields, ready to restyle.</p>
+
+        <h2 class="h2" id="enhance">With the script (enhance mode)</h2>
+
+        <p class="p">Put <span class="ic">data-metigan-form</span> on a <span class="ic">&lt;form&gt;</span> instead of a div. The script keeps your markup and adds the rest: it validates each input by name against the form&#8217;s rules, sends the answer as JSON, shows errors and the success message, and adds the honeypot and the captcha.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">contact.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;form</span> data-metigan-form=<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>
+      action=<span class="s">"https://api.metigan.io/f/form-6710f3a2c9e77b1a2d4e5f60/submit"</span> method=<span class="s">"POST"</span>&gt;
+  <span class="k">&lt;label</span>&gt;Name <span class="k">&lt;input</span> name=<span class="s">"full_name"</span> class=<span class="s">"input"</span> required&gt;<span class="k">&lt;/label</span>&gt;
+  <span class="k">&lt;label</span>&gt;E-mail <span class="k">&lt;input</span> name=<span class="s">"email"</span> type=<span class="s">"email"</span> class=<span class="s">"input"</span> required&gt;<span class="k">&lt;/label</span>&gt;
+  <span class="k">&lt;label</span>&gt;Message <span class="k">&lt;textarea</span> name=<span class="s">"message"</span> class=<span class="s">"input"</span>&gt;<span class="k">&lt;/textarea</span>&gt;<span class="k">&lt;/label</span>&gt;
+
+  <span class="k">&lt;label</span>&gt;<span class="k">&lt;input</span> type=<span class="s">"checkbox"</span> name=<span class="s">"topics"</span> value=<span class="s">"Pricing"</span>&gt; Pricing<span class="k">&lt;/label</span>&gt;
+  <span class="k">&lt;label</span>&gt;<span class="k">&lt;input</span> type=<span class="s">"checkbox"</span> name=<span class="s">"topics"</span> value=<span class="s">"Support"</span>&gt; Support<span class="k">&lt;/label</span>&gt;
+
+  <span class="k">&lt;button</span> class=<span class="s">"btn btn-primary"</span>&gt;Send<span class="k">&lt;/button</span>&gt;
+<span class="k">&lt;/form</span>&gt;
+
+<span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/v1.js"</span> async&gt;<span class="k">&lt;/script</span>&gt;</pre></div>
+
+        <p class="p">Keep <span class="ic">action</span> and <span class="ic">method</span>: they are what makes the form still work when the script cannot run.</p>
+
+        <h3 class="h3">Where errors appear</h3>
+
+        <p class="p">For each field, the script writes its error message into the first of: an element with <span class="ic">data-mtg-error="&lt;name&gt;"</span>, a <span class="ic">.mtg-error</span> inside the control&#8217;s <span class="ic">.mtg-field</span> wrapper, or a <span class="ic">&lt;p class="mtg-error"&gt;</span> it creates right after the control.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">contact.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;label</span>&gt;E-mail <span class="k">&lt;input</span> name=<span class="s">"email"</span> type=<span class="s">"email"</span>&gt;<span class="k">&lt;/label</span>&gt;
+<span class="k">&lt;small</span> class=<span class="s">"text-red-600"</span> data-mtg-error=<span class="s">"email"</span>&gt;<span class="k">&lt;/small</span>&gt;</pre></div>
+
+        <p class="p">A hidden <span class="ic">_mtg_redirect</span> input is used by the script too, after <span class="ic">data-redirect</span> and before the form&#8217;s own redirect URL.</p>
+
+        <h2 class="h2" id="no-js">Without JavaScript</h2>
+
+        <p class="p">Leave out the script and the form is a normal HTML form. The browser posts it to <span class="ic">https://api.metigan.io/f/{formId}/submit</span> and Metigan answers with a redirect.</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">contact.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;form</span> action=<span class="s">"https://api.metigan.io/f/form-6710f3a2c9e77b1a2d4e5f60/submit"</span> method=<span class="s">"POST"</span>&gt;
+  <span class="k">&lt;input</span> name=<span class="s">"full_name"</span> required&gt;
+  <span class="k">&lt;input</span> name=<span class="s">"email"</span> type=<span class="s">"email"</span> required&gt;
+  <span class="k">&lt;textarea</span> name=<span class="s">"message"</span>&gt;<span class="k">&lt;/textarea</span>&gt;
+
+  <span class="c">&lt;!-- honeypot: keep it empty and hidden from people --&gt;</span>
+  <span class="k">&lt;input</span> type=<span class="s">"text"</span> name=<span class="s">"_mtg_hp"</span> value=<span class="s">""</span> tabindex=<span class="s">"-1"</span> autocomplete=<span class="s">"off"</span> aria-hidden=<span class="s">"true"</span>
+         style=<span class="s">"position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"</span>&gt;
+
+  <span class="c">&lt;!-- optional: where to go on success (same site as this page) --&gt;</span>
+  <span class="k">&lt;input</span> type=<span class="s">"hidden"</span> name=<span class="s">"_mtg_redirect"</span> value=<span class="s">"https://shop.com/thanks"</span>&gt;
+
+  <span class="k">&lt;button</span>&gt;Send<span class="k">&lt;/button</span>&gt;
+<span class="k">&lt;/form</span>&gt;</pre></div>
+
+        <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>A form with <b>Bot protection</b> (captcha) on cannot be sent without JavaScript: the captcha needs the script. For a no-JS form, turn it off in the Embed dialog under <b>Domains and security</b>, or add the script, which fills in the token.</span></div>
+
+        <h3 class="h3">Reserved fields</h3>
+
+        <p class="p">These names are never stored as answers.</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><span class="ic">_mtg_hp</span></td><td>Honeypot. Must be empty; a filled one is treated as a bot.</td></tr><tr><td><span class="ic">_mtg_redirect</span></td><td>Page to open on success. Must have the same origin as the page with the form.</td></tr><tr><td><span class="ic">cf-turnstile-response</span> · <span class="ic">_mtg_captcha</span></td><td>Captcha token, when the form uses captcha.</td></tr><tr><td><span class="ic">_mtg_elapsed</span></td><td>Milliseconds the visitor spent on the form. Optional.</td></tr></tbody></table></div>
+
+        <h3 class="h3">Values</h3>
+
+        <p class="p">Repeat a name for several values: checkboxes with the same <span class="ic">name</span> arrive as a list. A single value for a checkbox field becomes a one-item list. Dates are <span class="ic">YYYY-MM-DD</span> (what <span class="ic">&lt;input type="date"&gt;</span> sends). Both <span class="ic">application/x-www-form-urlencoded</span> and <span class="ic">multipart/form-data</span> work, up to 64 KB; files are ignored. A matrix field with rows has no plain-HTML equivalent: use the script for those forms.</p>
+
+        <h2 class="h2" id="redirects">Redirects and errors</h2>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Result</th><th>What happens</th></tr></thead><tbody><tr><td>Success</td><td><span class="ic">303</span> to <span class="ic">_mtg_redirect</span>, else the form&#8217;s redirect URL, else Metigan&#8217;s thank-you page (<span class="ic">https://f.metigan.io/f/{slug}/thanks</span>).</td></tr><tr><td>Error</td><td><span class="ic">303</span> back to the page that sent it, with <span class="ic">mtg_error=&lt;message&gt;&amp;mtg_form=&lt;formId&gt;</span> added to the query.</td></tr><tr><td>Error, no referrer</td><td>A plain <span class="ic">400</span> page with the message.</td></tr></tbody></table></div>
+
+        <p class="p">Show the error on your page:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">PHP</span><span class="tab">JavaScript</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;?php</span> <span class="k">if</span> (($_GET[<span class="s">'mtg_form'</span>] ?? <span class="s">''</span>) === <span class="s">'form-6710f3a2c9e77b1a2d4e5f60'</span> &amp;&amp; <span class="k">isset</span>($_GET[<span class="s">'mtg_error'</span>])): <span class="k">?&gt;</span>
+  <span class="k">&lt;p</span> <span class="k">class</span>=<span class="s">"form-error"</span>&gt;<span class="k">&lt;?=</span> htmlspecialchars($_GET[<span class="s">'mtg_error'</span>], ENT_QUOTES) <span class="k">?&gt;</span><span class="k">&lt;/p</span>&gt;
+<span class="k">&lt;?php</span> <span class="k">endif</span>; <span class="k">?&gt;</span></pre></div>
+
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Keep the default referrer policy (<span class="ic">strict-origin-when-cross-origin</span>). With <span class="ic">no-referrer</span>, errors cannot come back to your page, and a form with allowed domains refuses the post because the browser sends no origin.</span></div>
+
+        <div class="pager"><a href="EmbedAngular.dc.html">← Angular</a><a href="EmbedServer.dc.html">Server-side →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#names" class="toc-a on">Field names</a><a href="#enhance" class="toc-a">With the script (enhance mode)</a><a href="#no-js" class="toc-a">Without JavaScript</a><a href="#redirects" class="toc-a">Redirects and errors</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

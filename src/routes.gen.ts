@@ -14,6 +14,17 @@ import Mcp from "./pages/gen/Mcp"
 import Contacts from "./pages/gen/Contacts"
 import Audiences from "./pages/gen/Audiences"
 import Forms from "./pages/gen/Forms"
+import EmbedOverview from "./pages/gen/EmbedOverview"
+import EmbedHtml from "./pages/gen/EmbedHtml"
+import EmbedWordpress from "./pages/gen/EmbedWordpress"
+import EmbedReact from "./pages/gen/EmbedReact"
+import EmbedVue from "./pages/gen/EmbedVue"
+import EmbedAngular from "./pages/gen/EmbedAngular"
+import EmbedOwnHtml from "./pages/gen/EmbedOwnHtml"
+import EmbedServer from "./pages/gen/EmbedServer"
+import EmbedStyling from "./pages/gen/EmbedStyling"
+import EmbedJsApi from "./pages/gen/EmbedJsApi"
+import EmbedSecurity from "./pages/gen/EmbedSecurity"
 import Webhooks from "./pages/gen/Webhooks"
 import Statuses from "./pages/gen/Statuses"
 import ApiOverview from "./pages/gen/ApiOverview"
@@ -25,6 +36,7 @@ import ApiContacts from "./pages/gen/ApiContacts"
 import ApiAudiences from "./pages/gen/ApiAudiences"
 import ApiTemplates from "./pages/gen/ApiTemplates"
 import ApiForms from "./pages/gen/ApiForms"
+import ApiFormsEmbed from "./pages/gen/ApiFormsEmbed"
 import SdkNode from "./pages/gen/SdkNode"
 import SdkGo from "./pages/gen/SdkGo"
 import SdkPython from "./pages/gen/SdkPython"
@@ -48,6 +60,17 @@ export const ROUTES = [
   { path: "/audiences/contacts", group: "Audiences", title: "Contacts", Page: Contacts },
   { path: "/audiences/audiences", group: "Audiences", title: "Audiences", Page: Audiences },
   { path: "/audiences/forms", group: "Audiences", title: "Forms & submissions", Page: Forms },
+  { path: "/forms-embed", group: "Forms embed", title: "Forms embed", Page: EmbedOverview },
+  { path: "/forms-embed/html", group: "Forms embed", title: "HTML, PHP & CMS", Page: EmbedHtml },
+  { path: "/forms-embed/wordpress", group: "Forms embed", title: "WordPress", Page: EmbedWordpress },
+  { path: "/forms-embed/react", group: "Forms embed", title: "React & Next.js", Page: EmbedReact },
+  { path: "/forms-embed/vue", group: "Forms embed", title: "Vue & Nuxt", Page: EmbedVue },
+  { path: "/forms-embed/angular", group: "Forms embed", title: "Angular", Page: EmbedAngular },
+  { path: "/forms-embed/your-own-html", group: "Forms embed", title: "Your own HTML", Page: EmbedOwnHtml },
+  { path: "/forms-embed/server-side", group: "Forms embed", title: "Server-side", Page: EmbedServer },
+  { path: "/forms-embed/styling", group: "Forms embed", title: "Styling", Page: EmbedStyling },
+  { path: "/forms-embed/javascript-api", group: "Forms embed", title: "JavaScript API & events", Page: EmbedJsApi },
+  { path: "/forms-embed/security", group: "Forms embed", title: "Security & spam", Page: EmbedSecurity },
   { path: "/webhooks", group: "Events", title: "Webhooks", Page: Webhooks },
   { path: "/email-statuses", group: "Events", title: "Email statuses", Page: Statuses },
   { path: "/api", group: "API reference", title: "Overview", Page: ApiOverview },
@@ -59,6 +82,7 @@ export const ROUTES = [
   { path: "/api/audiences", group: "API reference", title: "Audiences", Page: ApiAudiences },
   { path: "/api/templates", group: "API reference", title: "Templates", Page: ApiTemplates },
   { path: "/api/forms", group: "API reference", title: "Forms & submissions", Page: ApiForms },
+  { path: "/api/forms-embed", group: "API reference", title: "Forms embed (public)", Page: ApiFormsEmbed },
   { path: "/sdks/node", group: "SDKs", title: "Node.js", Page: SdkNode },
   { path: "/sdks/go", group: "SDKs", title: "Go", Page: SdkGo },
   { path: "/sdks/python", group: "SDKs", title: "Python", Page: SdkPython },

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forms embed · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="embed" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Forms embed <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Overview</span></nav>
+        <h1 class="h1"><span class="silver">Forms embed</span></h1>
+        <p class="lead">Put a Metigan form on any website. The form stays in Metigan: you edit it in the builder, save it to the link, and every page that embeds it shows the new version within a minute.</p>
+
+        <h2 class="h2" id="quickstart">Quick start</h2>
+
+        <p class="p">Publish the form, then click <b>Embed</b> in the form builder toolbar (or <b>Embed on a site</b> in the form&#8217;s menu in the forms list). The dialog has a ready snippet for each platform, with the form id (<span class="ic">form-6710f3a2c9e77b1a2d4e5f60</span>) filled in. For a plain site it is these two lines:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">index.html</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code"><span class="k">&lt;div</span> data-metigan-form=<span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>&gt;<span class="k">&lt;/div</span>&gt;
+<span class="k">&lt;script</span> src=<span class="s">"https://f.metigan.io/embed/v1.js"</span> async&gt;<span class="k">&lt;/script</span>&gt;</pre></div>
+
+        <p class="p">That is all. The script draws the form with the fields from the builder, validates the answers, shows the success message and sends the answer to Metigan. It inherits the font of your page; colours come from the form&#8217;s theme unless you pick another one (see <a href="EmbedStyling.dc.html" class="lk">Styling</a>).</p>
+
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>The script loads once per page, however many forms the page has. Forms added later (a modal, a client-side route) are picked up on their own.</span></div>
+
+        <h2 class="h2" id="ways">Ways to embed</h2>
+
+        <p class="p">Pick the one that fits how much control you want over the markup.</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Way</th><th>What you write</th><th>Good for</th></tr></thead><tbody><tr><td><b>Script</b></td><td>A <span class="ic">&lt;div data-metigan-form&gt;</span> and one <span class="ic">&lt;script&gt;</span></td><td>Any site that accepts HTML: static pages, PHP, WordPress, Webflow, Shopify, Angular, Svelte, Astro</td></tr><tr><td><b>Components</b></td><td><span class="ic">npm i @metigan/forms</span>, then <span class="ic">&lt;MetiganForm&gt;</span> or the <span class="ic">useMetiganForm</span> hook</td><td>React, Next.js, Vue, Nuxt</td></tr><tr><td><b>Your own HTML</b></td><td>Your own <span class="ic">&lt;form&gt;</span>; inputs named after the form&#8217;s fields</td><td>Sites with a form design already. Works without JavaScript too</td></tr><tr><td><b>Server-side</b></td><td>Your backend sends the answer with your API key</td><td>Laravel, Symfony, plain PHP, Node. Full control, your own validation</td></tr><tr><td><b>Iframe</b></td><td>An <span class="ic">&lt;iframe&gt;</span> with the hosted form link</td><td>The exact look of the hosted page, untouched by your CSS</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="api-key">Your API key never goes in the browser</h2>
+
+        <p class="p">Everything sent to a browser can be read by anyone: page source, devtools, the network tab. Your API key opens the whole account (it sends email, reads contacts, deletes audiences), so it must stay on your server.</p>
+
+        <p class="p">The script, the components and the HTML form need no key. They only use two public endpoints that are scoped to one published form: read its definition and submit one answer. Nothing else on your account is reachable from them. To keep a public form clean, Metigan checks the page&#8217;s domain, runs a captcha, sets a honeypot and rate-limits each visitor and each form (see <a href="EmbedSecurity.dc.html" class="lk">Security &amp; spam</a>).</p>
+
+        <div class="call warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Only the server-side way uses the API key. Keep it in an environment variable on the server, never in front-end code or in a <span class="ic">NEXT_PUBLIC_</span> / <span class="ic">VITE_</span> variable.</span></div>
+
+        <h2 class="h2" id="stacks">Guides by stack</h2>
+
+        <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><a href="EmbedHtml.dc.html" class="card way" style="display: block"><h3>HTML, PHP &amp; CMS <span class="lk">→</span></h3><p>Plain HTML, PHP templates, Webflow, Shopify, Wix, Vite, Svelte, Astro, iframe.</p></a><a href="EmbedWordpress.dc.html" class="card way" style="display: block"><h3>WordPress <span class="lk">→</span></h3><p>Plugin with a shortcode and a Gutenberg block, or a Custom HTML block.</p></a><a href="EmbedReact.dc.html" class="card way" style="display: block"><h3>React &amp; Next.js <span class="lk">→</span></h3><p><span class="ic">&lt;MetiganForm&gt;</span> and the headless <span class="ic">useMetiganForm</span> hook.</p></a><a href="EmbedVue.dc.html" class="card way" style="display: block"><h3>Vue &amp; Nuxt <span class="lk">→</span></h3><p>The Vue component, or the script.</p></a><a href="EmbedAngular.dc.html" class="card way" style="display: block"><h3>Angular <span class="lk">→</span></h3><p>The script in <span class="ic">index.html</span> and a div in the template.</p></a><a href="EmbedOwnHtml.dc.html" class="card way" style="display: block"><h3>Your own HTML <span class="lk">→</span></h3><p>Your markup, enhanced by the script or posted without JavaScript.</p></a><a href="EmbedServer.dc.html" class="card way" style="display: block"><h3>Server-side <span class="lk">→</span></h3><p>Laravel, Symfony, plain PHP and Node with your API key.</p></a><a href="EmbedStyling.dc.html" class="card way" style="display: block"><h3>Styling <span class="lk">→</span></h3><p>Themes, classes, data attributes and CSS variables.</p></a></div>
+
+        <h2 class="h2" id="channels">Where answers show up</h2>
+
+        <p class="p">Embedded answers land with the others, in the form&#8217;s submissions, its audience and your webhooks. Each submission records how it came in (<span class="ic">channel</span>: <span class="ic">hosted</span>, <span class="ic">embed</span>, <span class="ic">html</span> or <span class="ic">api</span>), the page <span class="ic">origin</span> (for example <span class="ic">https://shop.com</span>) and the <span class="ic">utm</span> parameters of the page URL.</p>
+
+        <h2 class="h2" id="plans">Plans</h2>
+
+        <p class="p">Embedding works on every plan, Free included. On Free, a form drawn by the script or the components shows a small “Made with Metigan” link under the submit button. Pro and higher plans remove it (the <span class="ic">formBranding</span> feature). After an upgrade, embedded forms drop the link within a minute, when the cached definition refreshes. Your own HTML never gets the link: you wrote the markup.</p>
+
+        <h2 class="h2" id="limits">Not in v1</h2>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">File uploads. A <span class="ic">file</span> field shows a notice with a link to the hosted form page, and nothing is sent. If the file field is required, the submit button stays disabled; use the iframe or the hosted link for such forms.</li><li style="margin-top: 8px">The form&#8217;s layout setting. Embedded forms render on one page, or in steps when the form has <span class="ic">step</span> fields. Use the iframe for the exact hosted layout.</li></ul>
+
+        <div class="pager"><a href="Forms.dc.html">← Forms</a><a href="EmbedHtml.dc.html">HTML, PHP &amp; CMS →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#quickstart" class="toc-a on">Quick start</a><a href="#ways" class="toc-a">Ways to embed</a><a href="#api-key" class="toc-a">Your API key never goes in the browser</a><a href="#stacks" class="toc-a">Guides by stack</a><a href="#channels" class="toc-a">Where answers show up</a><a href="#plans" class="toc-a">Plans</a><a href="#limits" class="toc-a">Not in v1</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

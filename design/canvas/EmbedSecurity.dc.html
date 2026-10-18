@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Security &amp; spam · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="embed-security" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Forms embed <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Security &amp; spam</span></nav>
+        <h1 class="h1"><span class="silver">Security &amp; spam</span></h1>
+        <p class="lead">An embedded form is on the open internet. Metigan stacks several cheap checks so that the form keeps working for people and stays closed to most bots.</p>
+
+        <h2 class="h2" id="layers">What protects a form</h2>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Layer</th><th>Stops</th><th>Does not stop</th></tr></thead><tbody><tr><td>No secret in the page</td><td>Stolen API keys: only the public form id is in the snippet.</td><td>—</td></tr><tr><td>Allowed domains</td><td>Other websites putting your form on their pages.</td><td>Scripts outside a browser: they can fake the <span class="ic">Origin</span> header.</td></tr><tr><td>Honeypot and timing</td><td>Most simple bots. They get a fake “success” so they learn nothing.</td><td>Bots that run JavaScript like a browser.</td></tr><tr><td>Captcha (Cloudflare Turnstile)</td><td>Bots that run JavaScript.</td><td>Spam typed by hand.</td></tr><tr><td>Rate limits</td><td>Floods that would burn your quota and notifications.</td><td>—</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="domains">Allowed domains</h2>
+
+        <p class="p">In the form builder, click <b>Embed</b> and open <b>Domains and security</b>, then add entries under <b>Allowed sites</b>. Up to 20 entries. With an empty list, any website can embed the form. Changes go live when you click <b>Save to link</b>.</p>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Entry</th><th>Matches</th></tr></thead><tbody><tr><td><span class="ic">shop.com</span></td><td><span class="ic">https://shop.com</span> only (no scheme means <span class="ic">https</span>; a path is dropped).</td></tr><tr><td><span class="ic">https://*.shop.com</span></td><td>Every subdomain, like <span class="ic">https://www.shop.com</span> and <span class="ic">https://eu.shop.com</span>. Not <span class="ic">https://shop.com</span> itself: add it too.</td></tr><tr><td><span class="ic">http://localhost:3000</span></td><td>Your local dev server. The scheme and the port must match.</td></tr></tbody></table></div>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">Always allowed: <span class="ic">metigan.io</span> and its subdomains (the hosted page) and the form&#8217;s custom domain.</li><li style="margin-top: 8px">Metigan checks the <span class="ic">Origin</span> header, or the origin of <span class="ic">Referer</span> when there is no <span class="ic">Origin</span>. If the list is not empty and the request has neither, it is refused.</li><li style="margin-top: 8px"><b>Turn off embedding</b> (same panel) refuses every other site without unpublishing the form: snippets pasted on sites stop submitting, while the form&#8217;s own page and custom domain keep working.</li><li style="margin-top: 8px">A refused submission returns <span class="ic">403</span> with <span class="ic">code: "origin_not_allowed"</span>.</li></ul>
+
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Allowed domains stop other sites from using your form in a browser. They are not authentication: anyone can send a request with a fake <span class="ic">Origin</span> from a script. That is what the captcha and the rate limits are for.</span></div>
+
+        <h2 class="h2" id="captcha">Captcha</h2>
+
+        <p class="p"><b>Bot protection</b>, in the Embed dialog under <b>Domains and security</b>, turns the captcha on or off. It is on by default. Metigan uses Cloudflare Turnstile, which is free, sets no tracking cookies and is invisible for most visitors.</p>
+
+        <p class="p">Turnstile only runs on registered domains, so the embed runs it in a small iframe from <span class="ic">https://f.metigan.io</span> and gets the token from it. It stays hidden (zero height) unless Cloudflare wants the visitor to click, then it shows a 70 px box inside <span class="ic">.mtg-captcha</span>. A fresh token is requested right before each submit; if it is rejected (<span class="ic">captcha_failed</span>), the script gets another and retries once.</p>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">The script, the React/Vue components and enhance mode handle the captcha for you.</li><li style="margin-top: 8px">A plain HTML form without the script cannot get a token: turn captcha off for no-JS forms, or add the script.</li><li style="margin-top: 8px">Server-side submissions with your API key skip the captcha.</li><li style="margin-top: 8px">If Cloudflare cannot be reached to check a token, the answer is accepted rather than lost; allowed domains, the honeypot, timing and rate limits still apply.</li></ul>
+
+        <h2 class="h2" id="honeypot">Honeypot and timing</h2>
+
+        <p class="p">The script adds a hidden field (<span class="ic">_mtg_hp</span>) that people never see; bots that fill every input fill it too. It also sends how long the form was open: an answer sent less than 1.5 seconds after the form was shown is treated as a bot. Both get the normal success answer, but nothing is stored. For no-JS forms, add the honeypot yourself (see <a href="EmbedOwnHtml.dc.html#no-js" class="lk">Your own HTML</a>).</p>
+
+        <h2 class="h2" id="limits">Rate limits</h2>
+
+        <div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td>Per visitor IP</td><td>10 submissions a minute</td></tr><tr><td>Per form</td><td>120 submissions a minute</td></tr></tbody></table></div>
+
+        <p class="p">Over the limit, the API answers <span class="ic">429</span> with a <span class="ic">Retry-After</span> header and the form shows a “try again in a moment” message. Viewing the form is not limited the same way: definitions are cached for 60 seconds.</p>
+
+        <h2 class="h2" id="csp">Content Security Policy</h2>
+
+        <p class="p">If your site sends a CSP header, allow:</p>
+
+        <div class="card" style="margin-top: 18px; overflow: hidden"><div class="bar"><span class="tab on">Content-Security-Policy</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">script-src  <span class="s">'self'</span> https://f.metigan.io;
+connect-src <span class="s">'self'</span> https://api.metigan.io;
+frame-src   https://f.metigan.io;
+img-src     <span class="s">'self'</span> https: data:;
+style-src   <span class="s">'self'</span> <span class="s">'unsafe-inline'</span>;</pre></div>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px"><span class="ic">script-src</span>: the embed script. Not needed with the npm package, which is bundled with your code.</li><li style="margin-top: 8px"><span class="ic">connect-src</span>: loading the form and sending answers.</li><li style="margin-top: 8px"><span class="ic">frame-src</span>: the captcha iframe and the iframe embed, both on <span class="ic">f.metigan.io</span>. Turnstile runs inside that iframe, under its own policy, so <span class="ic">challenges.cloudflare.com</span> is not needed on your page.</li><li style="margin-top: 8px"><span class="ic">img-src</span>: images of image-choice options and the cover image, which can be on any https host.</li><li style="margin-top: 8px"><span class="ic">style-src</span>: the theme is one <span class="ic">&lt;style id="metigan-forms-css"&gt;</span> element. Instead of <span class="ic">'unsafe-inline'</span>, use a nonce: put it on the script tag (<span class="ic">&lt;script nonce="…" src=…&gt;</span>) and it is copied to the style, or pass <span class="ic">nonce</span> to <span class="ic">mount()</span> / <span class="ic">&lt;MetiganForm nonce&gt;</span>. <span class="ic">theme="none"</span> needs no style permission.</li></ul>
+
+        <h2 class="h2" id="privacy">Privacy</h2>
+
+        <ul class="p" style="padding-left: 20px; margin-bottom: 0"><li style="margin-top: 8px">To count unique visitors, the script keeps a random visitor id in <span class="ic">localStorage</span> on your domain, under the key <span class="ic">mtg_v</span>. It is not a cookie and it is not shared across sites.</li><li style="margin-top: 8px">It reads <span class="ic">utm_*</span> parameters from the page URL and stores them with the answer.</li><li style="margin-top: 8px">The view and start events power the form&#8217;s analytics (views, starts, completion time).</li><li style="margin-top: 8px">With <span class="ic">data-analytics="off"</span> (or <span class="ic">analytics: false</span>), the script sends no view/start events and stores nothing in the browser. Submissions still work.</li><li style="margin-top: 8px">The form&#8217;s content is rendered as text, never as HTML, so a form definition cannot inject markup into your page.</li></ul>
+
+        <p class="p">Mention Metigan in your privacy notice as the processor of the form&#8217;s answers. If your consent banner blocks non-essential storage until consent, set <span class="ic">data-analytics="off"</span> until the visitor agrees.</p>
+
+        <div class="pager"><a href="EmbedJsApi.dc.html">← JavaScript API</a><a href="Webhooks.dc.html">Webhooks →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#layers" class="toc-a on">What protects a form</a><a href="#domains" class="toc-a">Allowed domains</a><a href="#captcha" class="toc-a">Captcha</a><a href="#honeypot" class="toc-a">Honeypot and timing</a><a href="#limits" class="toc-a">Rate limits</a><a href="#csp" class="toc-a">Content Security Policy</a><a href="#privacy" class="toc-a">Privacy</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

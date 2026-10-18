@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forms embed (public) · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+.param{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pn{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#FFFFFF}
+.pt{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8D899C;margin-left:8px}
+.req{margin-left:8px;font-size:11px;font-weight:500;color:#FCA5A5}
+.pd{margin:6px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.ep{margin-top:16px;display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;border-radius:12px;background:#0E0C15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-family:'JetBrains Mono',monospace;font-size:14px;color:#FFFFFF}
+.ep b{font-weight:500;color:#D2C0FF}
+.split{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
+.stick{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.code.sm{font-size:12.5px;padding:18px 20px}
+.sec{margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07)}
+.sec h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-0.03em}
+.err td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.err tr:first-child td{border-top:0}
+.sc{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.sc.ok{background:rgba(52,211,153,.12);color:#7EE6BE}.sc.amb{background:rgba(251,191,36,.12);color:#FCD34D}.sc.bad{background:rgba(248,113,113,.12);color:#FCA5A5}
+.way{padding:18px 20px}
+.way h3{margin:0;font-size:15px;font-weight:500;color:#FFFFFF}
+.way p{margin:8px 0 0;font-size:14px;line-height:1.65;font-weight:300;color:#A6A1B5}
+.scroll{overflow-x:auto}
+@media (max-width:1180px){.split{grid-template-columns:minmax(0,1fr)!important}.stick{position:static!important}}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="api" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="api-forms-embed" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 1100px">
+        <nav aria-label="Breadcrumb" class="crumb">API reference <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Forms embed</span></nav>
+        <h1 class="h1"><span class="silver">Forms embed</span></h1>
+        <p class="lead">The public endpoints that the embed script, the components and HTML forms use. They need no API key and answer to any origin (CORS <span class="ic">*</span>). Guide: <a href="EmbedOverview.dc.html" class="lk">Forms embed</a>.</p>
+
+        <section class="sec" id="definition" style="margin-top: 36px">
+          <h2>Get a published form</h2>
+          <div class="ep"><span class="m get">GET</span>https://api.metigan.io<b>/api/v2/forms/{formId}/public</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">The published form, without any owner data. <span class="ic">formId</span> is <span class="ic">form-…</span> or the bare 24-character id. The same body is served at <span class="ic">GET /f/{slug}/api</span>.</p><p class="p">Cached: <span class="ic">Cache-Control: public, max-age=60, stale-while-revalidate=300</span>, with an <span class="ic">ETag</span> (send <span class="ic">If-None-Match</span> for a <span class="ic">304</span>). A form that is missing or not published answers <span class="ic">404 {"error": "Form not found"}</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Notable fields</p><div style="margin-top: 4px"><div class="param"><span class="pn">fields[]</span><span class="pt">object[]</span><p class="pd">Each with <span class="ic">id</span>, <span class="ic">name</span>, <span class="ic">type</span>, <span class="ic">label</span>, <span class="ic">required</span>, <span class="ic">options</span>, <span class="ic">placeholder</span>, <span class="ic">helpText</span>, <span class="ic">validation</span> (<span class="ic">pattern</span>, <span class="ic">minLength</span>, <span class="ic">maxLength</span>, <span class="ic">min</span>, <span class="ic">max</span>, <span class="ic">step</span>) and type-specific keys (<span class="ic">display</span>, <span class="ic">allowOther</span>, <span class="ic">rows</span>, <span class="ic">labels</span>, <span class="ic">images</span>).</p></div><div class="param"><span class="pn">settings</span><span class="pt">object</span><p class="pd"><span class="ic">successMessage</span>, <span class="ic">redirectUrl</span>, <span class="ic">processingMessage</span>, <span class="ic">enableCaptcha</span>, <span class="ic">showProgressBar</span>, <span class="ic">layout</span>…</p></div><div class="param"><span class="pn">appearance</span><span class="pt">object</span><p class="pd"><span class="ic">theme</span> (<span class="ic">claro</span>, <span class="ic">papel</span>, <span class="ic">noite</span>, <span class="ic">marca</span>), <span class="ic">accentColor</span>, <span class="ic">inputStyle</span>, <span class="ic">backgroundType</span>.</p></div><div class="param"><span class="pn">branding</span><span class="pt">boolean</span><p class="pd"><span class="ic">true</span> on the Free plan: show “Made with Metigan”.</p></div><div class="param"><span class="pn">captcha</span><span class="pt">object | null</span><p class="pd"><span class="ic">{ "provider": "turnstile", "siteKey": "…" }</span> when submissions need a captcha token; absent or <span class="ic">null</span> otherwise.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code sm"><span class="k">curl</span> https://api.metigan.io/api/v2/forms/form-6710f3a2c9e77b1a2d4e5f60/public</pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span></div>
+<pre class="code sm">{
+  <span class="s">"id"</span>: <span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>,
+  <span class="s">"title"</span>: <span class="s">"Contact"</span>,
+  <span class="s">"description"</span>: <span class="s">"We reply within a day."</span>,
+  <span class="s">"fields"</span>: [
+    { <span class="s">"id"</span>: <span class="s">"field_ab12"</span>, <span class="s">"name"</span>: <span class="s">"email"</span>, <span class="s">"type"</span>: <span class="s">"email"</span>, <span class="s">"label"</span>: <span class="s">"E-mail"</span>, <span class="s">"required"</span>: <span class="k">true</span> },
+    { <span class="s">"id"</span>: <span class="s">"field_cd34"</span>, <span class="s">"name"</span>: <span class="s">"topics"</span>, <span class="s">"type"</span>: <span class="s">"checkbox"</span>, <span class="s">"label"</span>: <span class="s">"Topics"</span>,
+      <span class="s">"options"</span>: [<span class="s">"Pricing"</span>, <span class="s">"Support"</span>] }
+  ],
+  <span class="s">"buttonCustomization"</span>: { <span class="s">"text"</span>: <span class="s">"Send"</span>, <span class="s">"fullWidth"</span>: <span class="k">true</span> },
+  <span class="s">"appearance"</span>: { <span class="s">"theme"</span>: <span class="s">"claro"</span>, <span class="s">"accentColor"</span>: <span class="s">"#0e6b5c"</span> },
+  <span class="s">"settings"</span>: { <span class="s">"successMessage"</span>: <span class="s">"Thanks!"</span>, <span class="s">"redirectUrl"</span>: <span class="s">""</span>, <span class="s">"enableCaptcha"</span>: <span class="k">true</span> },
+  <span class="s">"published"</span>: <span class="k">true</span>,
+  <span class="s">"slug"</span>: <span class="s">"contact"</span>,
+  <span class="s">"branding"</span>: <span class="k">true</span>,
+  <span class="s">"captcha"</span>: { <span class="s">"provider"</span>: <span class="s">"turnstile"</span>, <span class="s">"siteKey"</span>: <span class="s">"0x4AAAA…"</span> }
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="submit-json">
+          <h2>Submit an answer (JSON)</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/api/v2/submissions</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">What the script and the components call. No API key; the checks, in order, are: the form exists and is published, allowed domains, rate limits, honeypot and timing, captcha, then the answers. Server code with an API key uses <a href="ApiForms.dc.html#submit" class="lk">POST /api/submissions</a> instead.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Body</p><div style="margin-top: 4px"><div class="param"><span class="pn">formId</span><span class="pt">string</span><span class="req">required</span><p class="pd">The form.</p></div><div class="param"><span class="pn">data</span><span class="pt">object</span><span class="req">required</span><p class="pd">Answers keyed by field name or field id. See <a href="#values" class="lk">value shapes</a>.</p></div><div class="param"><span class="pn">meta.channel</span><span class="pt">string</span><p class="pd"><span class="ic">embed</span> (script, npm) or <span class="ic">hosted</span> (the f.metigan.io page).</p></div><div class="param"><span class="pn">meta.captchaToken</span><span class="pt">string</span><p class="pd">Required when the definition has <span class="ic">captcha</span>. Single use, valid about 5 minutes: get it right before sending.</p></div><div class="param"><span class="pn">meta.hp</span><span class="pt">string</span><p class="pd">Honeypot value. Must be empty; a filled one gets a <span class="ic">200</span> and nothing is stored.</p></div><div class="param"><span class="pn">meta.startedAt · meta.elapsedMs</span><span class="pt">number</span><p class="pd">When the form was shown (ms epoch) and how long it was open. An <span class="ic">elapsedMs</span> from 1 to 1499 is treated as a bot (<span class="ic">200</span>, nothing stored).</p></div><div class="param"><span class="pn">meta.visitorId</span><span class="pt">string</span><p class="pd">Anonymous visitor id, for unique-visitor counts.</p></div><div class="param"><span class="pn">meta.utm</span><span class="pt">object</span><p class="pd"><span class="ic">source</span>, <span class="ic">medium</span>, <span class="ic">campaign</span>, <span class="ic">term</span>, <span class="ic">content</span>.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">cURL</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code sm"><span class="k">curl</span> -X POST https://api.metigan.io/api/v2/submissions \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d '{
+    <span class="s">"formId"</span>: <span class="s">"form-6710f3a2c9e77b1a2d4e5f60"</span>,
+    <span class="s">"data"</span>: { <span class="s">"email"</span>: <span class="s">"ana@client.com"</span>, <span class="s">"topics"</span>: [<span class="s">"Pricing"</span>], <span class="s">"nps"</span>: <span class="v">9</span> },
+    <span class="s">"meta"</span>: { <span class="s">"channel"</span>: <span class="s">"embed"</span>, <span class="s">"elapsedMs"</span>: <span class="v">8400</span>, <span class="s">"hp"</span>: <span class="s">""</span>,
+              <span class="s">"captchaToken"</span>: <span class="s">"…"</span>, <span class="s">"utm"</span>: { <span class="s">"source"</span>: <span class="s">"google"</span> } }
+  }'</pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc ok" style="height: 18px; padding: 0 6px; margin-right: 6px">200</span></div>
+<pre class="code sm">{
+  <span class="s">"success"</span>: <span class="k">true</span>,
+  <span class="s">"message"</span>: <span class="s">"Thanks!"</span>
+}</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="submit-html">
+          <h2>Submit an HTML form</h2>
+          <div class="ep"><span class="m post">POST</span>https://api.metigan.io<b>/f/{formId}/submit</b></div>
+          <div class="split">
+            <div><p class="p" style="margin-top: 0">For a plain <span class="ic">&lt;form action method="POST"&gt;</span>, no JavaScript. <span class="ic">application/x-www-form-urlencoded</span> or <span class="ic">multipart/form-data</span>, up to 64 KB; files are ignored. Keys are field names or ids; a repeated key becomes a list. <span class="ic">utm_*</span> keys are saved as the submission&#8217;s <span class="ic">utm</span>.</p><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Reserved keys</p><div style="margin-top: 4px"><div class="param"><span class="pn">_mtg_hp</span><span class="pt">string</span><p class="pd">Honeypot, must be empty.</p></div><div class="param"><span class="pn">_mtg_redirect</span><span class="pt">URL</span><p class="pd">Success page. Same origin as the page that posts.</p></div><div class="param"><span class="pn">cf-turnstile-response · _mtg_captcha</span><span class="pt">string</span><p class="pd">Captcha token.</p></div><div class="param"><span class="pn">_mtg_elapsed</span><span class="pt">number</span><p class="pd">Milliseconds the form was open.</p></div></div><p class="lbl" style="margin: 22px 0 0; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">Responses</p><div style="margin-top: 4px"><div class="param"><span class="pn">303 success</span><span class="pt">Location</span><p class="pd"><span class="ic">_mtg_redirect</span>, else the form&#8217;s <span class="ic">redirectUrl</span>, else <span class="ic">https://f.metigan.io/f/{slug}/thanks</span>.</p></div><div class="param"><span class="pn">303 error</span><span class="pt">Location</span><p class="pd">The <span class="ic">Referer</span>, with <span class="ic">mtg_error=&lt;message&gt;&amp;mtg_form=&lt;formId&gt;</span> added to its query.</p></div><div class="param"><span class="pn">400 error</span><span class="pt">text/html</span><p class="pd">When there is no usable <span class="ic">Referer</span>: a page with the message.</p></div></div></div>
+            <div class="stick"><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">HTML</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code sm"><span class="k">&lt;form</span> action=<span class="s">"https://api.metigan.io/f/form-6710f3a2c9e77b1a2d4e5f60/submit"</span> method=<span class="s">"POST"</span>&gt;
+  <span class="k">&lt;input</span> name=<span class="s">"email"</span> type=<span class="s">"email"</span> required&gt;
+  <span class="k">&lt;input</span> name=<span class="s">"topics"</span> type=<span class="s">"checkbox"</span> value=<span class="s">"Pricing"</span>&gt;
+  <span class="k">&lt;input</span> name=<span class="s">"topics"</span> type=<span class="s">"checkbox"</span> value=<span class="s">"Support"</span>&gt;
+  <span class="k">&lt;input</span> name=<span class="s">"_mtg_hp"</span> tabindex=<span class="s">"-1"</span> autocomplete=<span class="s">"off"</span> style=<span class="s">"position:absolute;left:-9999px"</span>&gt;
+  <span class="k">&lt;button</span>&gt;Send<span class="k">&lt;/button</span>&gt;
+<span class="k">&lt;/form</span>&gt;</pre></div><div class="card" style="overflow: hidden"><div class="bar"><span class="tab on">Response</span><span style="flex: 1"></span><span class="sc amb" style="height: 18px; padding: 0 6px; margin-right: 6px">303</span></div>
+<pre class="code sm">HTTP/<span class="v">1.1</span> <span class="v">303</span> See Other
+Location: https://f.metigan.io/f/contact/thanks</pre></div></div>
+          </div>
+        </section>
+
+        <section class="sec" id="errors">
+          <h2>Errors</h2>
+<p class="p">JSON errors have an <span class="ic">error</span> message and, for some, a <span class="ic">code</span>. The HTML endpoint sends the same message in <span class="ic">mtg_error</span>.</p><div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Status</th><th>Body</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="sc ok">200</span></td><td><span class="ic">{"success": true, "message": "…"}</span></td><td>Accepted. Suspected bots get the same answer, but nothing is stored.</td></tr><tr><td><span class="sc bad">400</span></td><td><span class="ic">{"error": "Validation error", "message": "field_ab12: …"}</span></td><td>Invalid data. When it is about one field, the message starts with that field&#8217;s id.</td></tr><tr><td><span class="sc bad">400</span></td><td><span class="ic">{"error": "Captcha verification failed", "code": "captcha_failed"}</span></td><td>Token missing, invalid or expired. Get a new token and retry once.</td></tr><tr><td><span class="sc bad">403</span></td><td><span class="ic">{"error": "…", "code": "origin_not_allowed"}</span></td><td>The page&#8217;s origin is not in the allowed domains, or embedding is disabled.</td></tr><tr><td><span class="sc bad">403</span></td><td><span class="ic">{"error": "This form is not currently accepting submissions"}</span></td><td>The form is not published.</td></tr><tr><td><span class="sc bad">404</span></td><td><span class="ic">{"error": "Form not found"}</span></td><td>Wrong id.</td></tr><tr><td><span class="sc bad">409</span></td><td><span class="ic">{"error": "…"}</span></td><td>The form allows one answer per person and this person already answered.</td></tr><tr><td><span class="sc bad">429</span></td><td>rate limited</td><td>10 a minute per IP or 120 a minute per form. Wait for <span class="ic">Retry-After</span> seconds.</td></tr></tbody></table></div>
+        </section>
+
+        <section class="sec" id="values">
+          <h2>Value shapes</h2>
+<p class="p">What each field type expects in <span class="ic">data</span>. Numeric strings are accepted for numbers.</p><div class="card scroll" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th>Field type</th><th>Value</th><th>Example</th></tr></thead><tbody><tr><td><span class="ic">text</span> <span class="ic">email</span> <span class="ic">url</span> <span class="ic">phone</span> <span class="ic">password</span> <span class="ic">textarea</span></td><td>string</td><td><span class="ic">"ana@client.com"</span></td></tr><tr><td><span class="ic">select</span> <span class="ic">radio</span> <span class="ic">image-choice</span></td><td>string, one of the options</td><td><span class="ic">"Pricing"</span></td></tr><tr><td><span class="ic">checkbox</span></td><td>array of option strings</td><td><span class="ic">["Pricing", "Support"]</span></td></tr><tr><td><span class="ic">date</span></td><td><span class="ic">"YYYY-MM-DD"</span></td><td><span class="ic">"2026-10-18"</span></td></tr><tr><td><span class="ic">number</span></td><td>number</td><td><span class="ic">42</span></td></tr><tr><td><span class="ic">rating</span></td><td>number, 1–5 unless the field sets <span class="ic">min</span>/<span class="ic">max</span></td><td><span class="ic">4</span></td></tr><tr><td><span class="ic">slider</span></td><td>number, 0–10 unless the field sets <span class="ic">min</span>/<span class="ic">max</span></td><td><span class="ic">7</span></td></tr><tr><td><span class="ic">matrix</span> with rows</td><td>object, row → option</td><td><span class="ic">{"Price": "Good", "Support": "Great"}</span></td></tr><tr><td><span class="ic">matrix</span> without rows</td><td>string</td><td><span class="ic">"Good"</span></td></tr><tr><td><span class="ic">heading</span> <span class="ic">step</span></td><td>no value (display only)</td><td>—</td></tr><tr><td><span class="ic">file</span></td><td>not supported when embedded in v1 (ignored by the HTML endpoint)</td><td>—</td></tr></tbody></table></div>
+        </section>
+
+        <section class="sec" id="names">
+          <h2>Field names</h2>
+<p class="p">Every field that takes an answer has a <span class="ic">name</span>, matching <span class="ic">^[a-z][a-z0-9_]{0,63}$</span> and unique in the form. Metigan makes it from the label when you do not set one: accents removed, lowercase, other characters turned into <span class="ic">_</span>, <span class="ic">f_</span> added before a leading digit, and <span class="ic">_2</span>, <span class="ic">_3</span>… for duplicates. “E-mail” becomes <span class="ic">e_mail</span>, “Tamanho da empresa” becomes <span class="ic">tamanho_da_empresa</span>.</p><p class="p">Once saved, a name does not change when the label changes. Answers are stored by field id. The API accepts keys by id or by name and maps names to ids (when both are sent, the id wins), so changing a field&#8217;s <span class="ic">name</span> breaks forms that post the old name; changing its label does not. Names starting with <span class="ic">_mtg</span> are reserved. Edit names in the Embed dialog under <b>Integration names</b>.</p>
+        </section>
+
+        <div class="pager"><a href="ApiForms.dc.html">← Forms</a><a href="SdkNode.dc.html">Node.js SDK →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#definition" class="toc-a on">Get a published form</a><a href="#submit-json" class="toc-a">Submit an answer (JSON)</a><a href="#submit-html" class="toc-a">Submit an HTML form</a><a href="#errors" class="toc-a">Errors</a><a href="#values" class="toc-a">Value shapes</a><a href="#names" class="toc-a">Field names</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
