@@ -317,9 +317,12 @@ export default function FormActions() {
                 <li style={{ marginTop: "8px" }}>
                   <b>Who receives it:</b>
                   {
-                    " only people of your account, that is the account owner’s email and the emails of your workspace members. Any other address is skipped and listed in "
+                    " people of your account (the account owner’s email and your workspace members’ emails) receive it right away. Any other address first gets one email asking it to confirm; until it does, it receives nothing and is listed in "
                   }
-                  <span className="ic">notifySkipped</span>. This stops a public form from being used to send email to strangers through Metigan.
+                  <span className="ic">notifySkipped</span>. Once confirmed it receives the notifications of every form of your account, and each notification
+                  has a link to stop. The form editor shows each address’s status and can resend the confirmation. The confirmation is sent when you save the
+                  form or when a response arrives, at most once a day per address. This stops a public form from being used to send email to strangers through
+                  Metigan.
                 </li>
                 <li style={{ marginTop: "8px" }}>
                   <b>From and Reply-To:</b>
@@ -570,7 +573,7 @@ export default function FormActions() {
                         <span className="ic">notifySkipped</span>
                       </td>
                       <td>string[]</td>
-                      <td>Addresses skipped because they are not people of your account.</td>
+                      <td>Addresses that have not confirmed yet (a confirmation email was sent to them).</td>
                     </tr>
                     <tr>
                       <td>
