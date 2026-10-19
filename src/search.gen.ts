@@ -766,6 +766,55 @@ export const INDEX: Entry[] = [
   "page": "Import from Clerk"
  },
  {
+  "title": "Import from Supabase",
+  "path": "/audiences/supabase",
+  "group": "Audiences",
+  "kind": "page",
+  "text": "If your app signs users in with Supabase Auth, connect it to Metigan: import your users into an audience, keep it up to date with every sign-up and sign-in, and send Supabase’s Auth emails from your own domain, by SMTP or through the Send Email Hook."
+ },
+ {
+  "title": "Connect Supabase",
+  "path": "/audiences/supabase#connect",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Supabase"
+ },
+ {
+  "title": "Import users",
+  "path": "/audiences/supabase#import",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Supabase"
+ },
+ {
+  "title": "Keep the audience in sync",
+  "path": "/audiences/supabase#sync",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Supabase"
+ },
+ {
+  "title": "See who came back after a campaign",
+  "path": "/audiences/supabase#returns",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Supabase"
+ },
+ {
+  "title": "Auth emails by SMTP",
+  "path": "/audiences/supabase#smtp",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Supabase"
+ },
+ {
+  "title": "Auth emails through the Send Email Hook",
+  "path": "/audiences/supabase#hook",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Supabase"
+ },
+ {
   "title": "Forms embed",
   "path": "/forms-embed",
   "group": "Forms embed",

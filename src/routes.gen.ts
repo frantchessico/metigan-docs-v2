@@ -17,6 +17,7 @@ import Audiences from "./pages/gen/Audiences"
 import Forms from "./pages/gen/Forms"
 import FormActions from "./pages/gen/FormActions"
 import Clerk from "./pages/gen/Clerk"
+import Supabase from "./pages/gen/Supabase"
 import EmbedOverview from "./pages/gen/EmbedOverview"
 import EmbedHtml from "./pages/gen/EmbedHtml"
 import EmbedWordpress from "./pages/gen/EmbedWordpress"
@@ -66,6 +67,7 @@ export const ROUTES = [
   { path: "/audiences/forms", group: "Audiences", title: "Forms & submissions", Page: Forms },
   { path: "/forms/actions", group: "Audiences", title: "After a submission", Page: FormActions },
   { path: "/audiences/clerk", group: "Audiences", title: "Import from Clerk", Page: Clerk },
+  { path: "/audiences/supabase", group: "Audiences", title: "Import from Supabase", Page: Supabase },
   { path: "/forms-embed", group: "Forms embed", title: "Forms embed", Page: EmbedOverview },
   { path: "/forms-embed/html", group: "Forms embed", title: "HTML, PHP & CMS", Page: EmbedHtml },
   { path: "/forms-embed/wordpress", group: "Forms embed", title: "WordPress", Page: EmbedWordpress },

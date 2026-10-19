@@ -339,7 +339,7 @@ export default function Clerk() {
               </div>{" "}
               <div className="pager">
                 <a href="/forms/actions">← After a submission</a>
-                <a href="/forms-embed">Forms embed →</a>
+                <a href="/audiences/supabase">Import from Supabase →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}

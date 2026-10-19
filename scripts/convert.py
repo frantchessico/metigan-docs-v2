@@ -32,6 +32,7 @@ PAGES = [
     ('Forms', '/audiences/forms', 'Audiences', 'Forms & submissions'),
     ('FormActions', '/forms/actions', 'Audiences', 'After a submission'),
     ('Clerk', '/audiences/clerk', 'Audiences', 'Import from Clerk'),
+    ('Supabase', '/audiences/supabase', 'Audiences', 'Import from Supabase'),
     ('EmbedOverview', '/forms-embed', 'Forms embed', 'Forms embed'),
     ('EmbedHtml', '/forms-embed/html', 'Forms embed', 'HTML, PHP & CMS'),
     ('EmbedWordpress', '/forms-embed/wordpress', 'Forms embed', 'WordPress'),
