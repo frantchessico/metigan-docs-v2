@@ -34,6 +34,7 @@ export default function Clerk() {
                   ["import", "Import users"],
                   ["consent", "Consent"],
                   ["sync", "Keep the audience in sync"],
+                  ["returns", "Who came back"],
                   ["emails", "Clerk’s emails through Metigan"],
                 ]}
               />{" "}
@@ -222,9 +223,29 @@ export default function Clerk() {
               </div>{" "}
               <p className="p">
                 {"In Clerk, open "}
-                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Configure → Webhooks → Add Endpoint</b>, paste the URL Metigan shows, select the three events
-                and paste the endpoint’s Signing Secret (<span className="ic">whsec_…</span>) in Metigan. Every event is checked against Clerk’s signature, and
-                repeats are ignored. The dashboard shows the last event and the last error.
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Configure → Webhooks → Add Endpoint</b>, paste the URL Metigan shows, select the events (
+                <span className="ic">user.created</span>
+                {", "}
+                <span className="ic">user.updated</span>
+                {", "}
+                <span className="ic">user.deleted</span>
+                {", "}
+                <span className="ic">session.created</span>) and paste the endpoint’s Signing Secret (<span className="ic">whsec_…</span>) in Metigan. Every
+                event is checked against Clerk’s signature, and repeats are ignored. The dashboard shows the last event and the last error.
+              </p>{" "}
+              <h2 className="h2" id="returns">
+                See who came back after a campaign
+              </h2>{" "}
+              <p className="p">
+                {"Open a campaign and pick "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Came back to the app</b>: of the recipients who are Clerk users, who signed in after the
+                send, how long they took, and whether they had opened or clicked the email. One button creates an audience with those who didn’t come back,
+                ready for a reminder. Each contact’s profile shows its last sign-in.
+              </p>{" "}
+              <p className="p">
+                {"Sign-ins arrive live when the Clerk webhook includes "}
+                <span className="ic">session.created</span>; without it, Metigan reads them from Clerk when you open the report. A sign-in after the send
+                doesn’t prove the email caused it, so the report separates those who clicked.
               </p>{" "}
               <h2 className="h2" id="emails">
                 Send Clerk’s emails through Metigan
@@ -338,6 +359,9 @@ export default function Clerk() {
             </TocA>
             <TocA href="#sync" className="toc-a">
               Keep the audience in sync
+            </TocA>
+            <TocA href="#returns" className="toc-a">
+              Who came back
             </TocA>
             <TocA href="#emails" className="toc-a">
               Clerk’s emails through Metigan

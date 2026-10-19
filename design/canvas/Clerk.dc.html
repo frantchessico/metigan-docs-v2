@@ -115,7 +115,11 @@ a{color:inherit;text-decoration:none}
             </tbody>
           </table>
         </div>
-        <p class="p">In Clerk, open <b style="font-weight: 500; color: #FFFFFF">Configure → Webhooks → Add Endpoint</b>, paste the URL Metigan shows, select the three events and paste the endpoint’s Signing Secret (<span class="ic">whsec_…</span>) in Metigan. Every event is checked against Clerk’s signature, and repeats are ignored. The dashboard shows the last event and the last error.</p>
+        <p class="p">In Clerk, open <b style="font-weight: 500; color: #FFFFFF">Configure → Webhooks → Add Endpoint</b>, paste the URL Metigan shows, select the events (<span class="ic">user.created</span>, <span class="ic">user.updated</span>, <span class="ic">user.deleted</span>, <span class="ic">session.created</span>) and paste the endpoint’s Signing Secret (<span class="ic">whsec_…</span>) in Metigan. Every event is checked against Clerk’s signature, and repeats are ignored. The dashboard shows the last event and the last error.</p>
+
+        <h2 class="h2" id="returns">See who came back after a campaign</h2>
+        <p class="p">Open a campaign and pick <b style="font-weight: 500; color: #FFFFFF">Came back to the app</b>: of the recipients who are Clerk users, who signed in after the send, how long they took, and whether they had opened or clicked the email. One button creates an audience with those who didn’t come back, ready for a reminder. Each contact’s profile shows its last sign-in.</p>
+        <p class="p">Sign-ins arrive live when the Clerk webhook includes <span class="ic">session.created</span>; without it, Metigan reads them from Clerk when you open the report. A sign-in after the send doesn’t prove the email caused it, so the report separates those who clicked.</p>
 
         <h2 class="h2" id="emails">Send Clerk’s emails through Metigan</h2>
         <p class="p">Clerk’s own emails (verification codes, magic links, invitations, security notices) can go out from your verified domain instead of Clerk’s, with your templates and the sends in your Metigan logs. In <b style="font-weight: 500; color: #FFFFFF">Integrations → Clerk → Clerk’s emails through Metigan</b>, choose the sender and, for each kind of email, a Metigan template or Clerk’s own design. Then, in Clerk, add the <span class="ic">email.created</span> event to the Metigan webhook and turn off <b style="font-weight: 500; color: #FFFFFF">Delivered by Clerk</b> on each email in Customization → Emails.</p>
@@ -137,12 +141,12 @@ a{color:inherit;text-decoration:none}
     </main>
     <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
       <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
-      <a href="#connect" class="toc-a on">Connect Clerk</a><a href="#import" class="toc-a">Import users</a><a href="#consent" class="toc-a">Consent</a><a href="#sync" class="toc-a">Keep the audience in sync</a><a href="#emails" class="toc-a">Clerk’s emails through Metigan</a>
+      <a href="#connect" class="toc-a on">Connect Clerk</a><a href="#import" class="toc-a">Import users</a><a href="#consent" class="toc-a">Consent</a><a href="#sync" class="toc-a">Keep the audience in sync</a><a href="#returns" class="toc-a">Who came back</a><a href="#emails" class="toc-a">Clerk’s emails through Metigan</a>
     </aside>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};
