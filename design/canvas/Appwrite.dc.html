@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Import from Appwrite · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="appwrite" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Audiences <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Import from Appwrite</span></nav>
+        <h1 class="h1"><span class="silver">Import from Appwrite</span></h1>
+        <p class="lead">If your app signs users in with Appwrite, connect your project to Metigan: import users and teams into an audience, keep it up to date with every sign-up and sign-in, and send Appwrite’s Auth and Messaging emails from your own domain.</p>
+        <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <div class="card stat"><span class="num">1</span><span class="lbl">API key, stored encrypted</span></div>
+          <div class="card stat"><span class="num">4</span><span class="lbl">webhook events kept in sync</span></div>
+          <div class="card stat"><span class="num">2</span><span class="lbl">ways Metigan sends your email</span></div>
+        </div>
+
+        <h2 class="h2" id="connect">Connect Appwrite</h2>
+        <p class="p">In the dashboard, open <b style="font-weight: 500; color: #FFFFFF">Integrations → Appwrite → Connect</b>. From your project’s <b style="font-weight: 500; color: #FFFFFF">Settings</b>, copy the API Endpoint (such as <span class="ic">https://fra.cloud.appwrite.io/v1</span>) and the Project ID. Then, in <b style="font-weight: 500; color: #FFFFFF">Overview → Integrations → API keys</b>, create a key just for Metigan.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 30%">Scope</th><th>Lets Metigan</th></tr></thead><tbody><tr><td><span class="ic">users.read</span></td><td>Read your users. Required.</td></tr><tr><td><span class="ic">teams.read</span></td><td>Read teams, to filter by team or tag users with their teams.</td></tr><tr><td><span class="ic">webhooks.write</span></td><td>Create (and later delete) the sync webhook for you.</td></tr><tr><td><span class="ic">project.write</span></td><td>Set the project’s SMTP to Metigan.</td></tr><tr><td><span class="ic">providers.write</span></td><td>Add Metigan as an SMTP provider in Messaging.</td></tr></tbody></table></div>
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>The key is stored encrypted, never shown again, and only used within the scopes you give it. Self-hosted Appwrite works too, as long as it’s served over HTTPS.</span></div>
+
+        <h2 class="h2" id="import">Import users</h2>
+        <p class="p"><b style="font-weight: 500; color: #FFFFFF">Import users</b> picks an audience, who comes in, the fields and consent, then shows the count before running in the background.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 32%">Appwrite</th><th>In Metigan</th></tr></thead><tbody><tr><td>email, <span class="ic">emailVerification</span></td><td>The contact’s email. “Verified only” (on by default) leaves out unverified emails.</td></tr><tr><td><span class="ic">name</span></td><td>Split into first and last name.</td></tr><tr><td><span class="ic">labels</span></td><td>Map <span class="ic">labels</span> to tags: <span class="ic">vip</span> and <span class="ic">beta</span> become tags.</td></tr><tr><td><span class="ic">prefs</span></td><td>Any key, such as <span class="ic">prefs.plan</span>, to a field or tags, or as the marketing opt-in.</td></tr><tr><td>Teams</td><td>Import one team only, or tag each user with their teams (<span class="ic">org:acme</span>).</td></tr><tr><td>Left out</td><td>Blocked users (<span class="ic">status</span> off), phone-only users and domains you exclude.</td></tr></tbody></table></div>
+
+        <h2 class="h2" id="sync">Keep the audience in sync</h2>
+        <p class="p">On Pro and up, turning on <b style="font-weight: 500; color: #FFFFFF">Live sync</b> creates a webhook in your project for <span class="ic">users.*.create</span>, <span class="ic">users.*.update</span>, <span class="ic">users.*.delete</span> and <span class="ic">users.*.sessions.*.create</span>. Every delivery is checked against Appwrite’s signature. Turning sync off deletes the webhook.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 30%">Event</th><th>In the audience</th></tr></thead><tbody><tr><td>Sign-up</td><td>A new contact, which starts the audience’s sequences and workflows and the <b style="font-weight: 500; color: #FFFFFF">New Appwrite user</b> trigger.</td></tr><tr><td>Update</td><td>The contact is updated, including a new email address.</td></tr><tr><td>New session</td><td>The contact’s last sign-in moves forward, for <b style="font-weight: 500; color: #FFFFFF">Came back to the app</b>.</td></tr><tr><td>Deletion</td><td>Unsubscribed (default), removed, or left as is.</td></tr></tbody></table></div>
+        <p class="p">Without <span class="ic">webhooks.write</span>, create the webhook yourself in <b style="font-weight: 500; color: #FFFFFF">Settings → Webhooks</b> with the URL Metigan shows and those four events, then paste its signature key in Metigan. Every day Metigan also reads the full user list, to catch anything a missed event didn’t bring.</p>
+
+        <h2 class="h2" id="returns">See who came back after a campaign</h2>
+        <p class="p">Open a campaign and pick <b style="font-weight: 500; color: #FFFFFF">Came back to the app</b>: of the recipients who are Appwrite users, who signed in after the send and whether they had opened or clicked. One button creates an audience with those who didn’t come back.</p>
+
+        <h2 class="h2" id="emails">Auth and Messaging emails</h2>
+        <p class="p">Appwrite’s Auth emails (verification, recovery, magic URL, email OTP) keep Appwrite’s templates and go out through the project’s SMTP. <b style="font-weight: 500; color: #FFFFFF">Set up the project’s SMTP</b> creates a send-only key and fills in <b style="font-weight: 500; color: #FFFFFF">Settings → SMTP</b>. <b style="font-weight: 500; color: #FFFFFF">Add to Messaging</b> makes Metigan an SMTP provider (<span class="ic">metigan</span>) for the messages your app sends with Appwrite Messaging.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden"><table class="tbl"><thead><tr><th style="width: 30%">Setting</th><th>Value</th></tr></thead><tbody><tr><td>Host</td><td><span class="ic">smtp.metigan.io</span></td></tr><tr><td>Port</td><td><span class="ic">587</span> (TLS) or <span class="ic">465</span></td></tr><tr><td>Username</td><td><span class="ic">metigan</span></td></tr><tr><td>Password</td><td>A send-only API key: <b style="font-weight: 500; color: #FFFFFF">Create a key for Appwrite</b> shows it once.</td></tr><tr><td>Sender</td><td>An address on a domain verified in Metigan.</td></tr></tbody></table></div>
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Older Appwrite versions can’t set the project’s SMTP through the API; in that case, copy these values into Settings → SMTP by hand.</span></div>
+
+        <div class="pager"><a href="Supabase.dc.html">← Import from Supabase</a><a href="EmbedOverview.dc.html">Forms embed →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#connect" class="toc-a on">Connect Appwrite</a><a href="#import" class="toc-a">Import users</a><a href="#sync" class="toc-a">Keep the audience in sync</a><a href="#returns" class="toc-a">Who came back</a><a href="#emails" class="toc-a">Auth and Messaging emails</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

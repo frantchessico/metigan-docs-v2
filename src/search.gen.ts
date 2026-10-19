@@ -815,6 +815,48 @@ export const INDEX: Entry[] = [
   "page": "Import from Supabase"
  },
  {
+  "title": "Import from Appwrite",
+  "path": "/audiences/appwrite",
+  "group": "Audiences",
+  "kind": "page",
+  "text": "If your app signs users in with Appwrite, connect your project to Metigan: import users and teams into an audience, keep it up to date with every sign-up and sign-in, and send Appwrite’s Auth and Messaging emails from your own domain."
+ },
+ {
+  "title": "Connect Appwrite",
+  "path": "/audiences/appwrite#connect",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Appwrite"
+ },
+ {
+  "title": "Import users",
+  "path": "/audiences/appwrite#import",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Appwrite"
+ },
+ {
+  "title": "Keep the audience in sync",
+  "path": "/audiences/appwrite#sync",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Appwrite"
+ },
+ {
+  "title": "See who came back after a campaign",
+  "path": "/audiences/appwrite#returns",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Appwrite"
+ },
+ {
+  "title": "Auth and Messaging emails",
+  "path": "/audiences/appwrite#emails",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Appwrite"
+ },
+ {
   "title": "Forms embed",
   "path": "/forms-embed",
   "group": "Forms embed",

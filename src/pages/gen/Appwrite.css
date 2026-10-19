@@ -1,0 +1,51 @@
+.pg-Appwrite a{color:inherit;text-decoration:none}
+.pg-Appwrite .page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.pg-Appwrite .silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-Appwrite .card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.pg-Appwrite .ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.pg-Appwrite .lbl{font-size:12px;color:#6F6A80}
+.pg-Appwrite .crumb{font-size:13px;color:#6F6A80}
+.pg-Appwrite .h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.pg-Appwrite .lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.pg-Appwrite .p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.pg-Appwrite .h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.pg-Appwrite .h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.pg-Appwrite .tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.pg-Appwrite .tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pg-Appwrite .bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.pg-Appwrite .code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.pg-Appwrite .k{color:#CDB8FF}
+.pg-Appwrite .s{color:#9EE6C4}
+.pg-Appwrite .c{color:#4E4A5C}
+.pg-Appwrite .w{color:#FFFFFF}
+.pg-Appwrite .v{color:#FDBA74}
+.pg-Appwrite .stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.pg-Appwrite .num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.pg-Appwrite .call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.pg-Appwrite .tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.pg-Appwrite .warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.pg-Appwrite .info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.pg-Appwrite .tbl{width:100%;border-collapse:collapse}
+.pg-Appwrite .tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.pg-Appwrite .tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.pg-Appwrite .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pg-Appwrite .chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.pg-Appwrite .chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}
+.pg-Appwrite .chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.pg-Appwrite .chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}
+.pg-Appwrite .chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}
+.pg-Appwrite .chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.pg-Appwrite .m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.pg-Appwrite .m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}
+.pg-Appwrite .m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.pg-Appwrite .m.put{color:#FCD34D;background:rgba(251,191,36,.1)}
+.pg-Appwrite .m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.pg-Appwrite .route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.pg-Appwrite .route:first-child{border-top:0}
+.pg-Appwrite .route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.pg-Appwrite .lk{color:#D2C0FF}
+.pg-Appwrite .toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.pg-Appwrite .toc-a.on{color:#FFFFFF}
+.pg-Appwrite .pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:1100px){.pg-Appwrite .toc{display:none!important}}
+@media (max-width:800px){.pg-Appwrite .side{display:none!important}}

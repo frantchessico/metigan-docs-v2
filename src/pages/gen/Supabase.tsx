@@ -424,7 +424,7 @@ export default function Supabase() {
               </div>{" "}
               <div className="pager">
                 <a href="/audiences/clerk">← Import from Clerk</a>
-                <a href="/forms-embed">Forms embed →</a>
+                <a href="/audiences/appwrite">Import from Appwrite →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}
