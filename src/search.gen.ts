@@ -374,6 +374,13 @@ export const INDEX: Entry[] = [
   "page": "Inbox"
  },
  {
+  "title": "Reply from your own domain",
+  "path": "/inbox#reply-from",
+  "group": "Receiving",
+  "kind": "section",
+  "page": "Inbox"
+ },
+ {
   "title": "Auto-replies",
   "path": "/inbox#autoreplies",
   "group": "Receiving",

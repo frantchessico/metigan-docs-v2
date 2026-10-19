@@ -35,6 +35,7 @@ export default function Inbox() {
                   ["replies", "Capture replies"],
                   ["webhook", "The email.received webhook"],
                   ["api", "Read and answer with the API"],
+                  ["reply-from", "Reply from your domain"],
                   ["autoreplies", "Auto-replies"],
                   ["lock", "Inbox lock"],
                   ["spam", "Spam and folders"],
@@ -393,7 +394,105 @@ export default function Inbox() {
                   <span className="s">{'\'{"text": "Sure, send me the new address and I will update it."}\''}</span>
                 </pre>{" "}
               </div>{" "}
-              <p className="p">The reply goes from the address that received the message, to its sender only, with the threading headers set.</p>{" "}
+              <p className="p">
+                {"The reply goes to the sender only, with the threading headers set. "}
+                <span className="ic">reply.fromSource</span>
+                {" says which address it goes out from: the first that applies below."}
+              </p>{" "}
+              <h2 className="h2" id="reply-from">
+                Reply from your own domain
+              </h2>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "22%" }}>fromSource</th>
+                      <th>From</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">address</span>
+                      </td>
+                      <td>
+                        {"The address’s "}
+                        <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Reply as</b>
+                        {" (for example "}
+                        <span className="ic">{"Store <hello@store.com>"}</span>
+                        {"), set in Receiving → Addresses or with "}
+                        <span className="ic">replyFrom</span>. Its domain must be verified for sending.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">receiving</span>
+                      </td>
+                      <td>
+                        {"The address that got the email, when its domain or a parent domain sends: "}
+                        <span className="ic">hello@reply.store.com</span>
+                        {" works with "}
+                        <span className="ic">store.com</span>
+                        {" verified."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">forwarded</span>
+                      </td>
+                      <td>
+                        For mail forwarded from your usual mailbox (<span className="ic">hello@store.com</span>
+                        {" → "}
+                        <span className="ic">hello@store.in.metigan.io</span>), the original recipient when its domain sends.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">original</span>
+                      </td>
+                      <td>The sender of the Metigan email it answers, with Reply-To on the receiving address.</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">shared</span>
+                      </td>
+                      <td>Metigan’s sender with your workspace name, with Reply-To on the receiving address.</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <p className="p">
+                {"To answer as "}
+                <span className="ic">hello@store.com</span>
+                {" without moving its mailbox: in Gmail or Outlook, forward it to a Metigan address, and set that address’s Reply as to "}
+                <span className="ic">hello@store.com</span>
+                {" (or let "}
+                <span className="ic">forwarded</span>
+                {" pick it). Customers’ answers come back to the conversation either way."}
+              </p>{" "}
+              <div className="call info">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#D2C0FF"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  style={{ flex: "none", marginTop: "2px" }}
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8h.01M11 12h1v5h1" />
+                </svg>
+                <span>
+                  A subdomain is signed with its parent’s DKIM key (<span className="ic">d=store.com</span>
+                  {"), which DMARC’s default relaxed alignment accepts, for any send, not only replies. A parent whose DMARC sets "}
+                  <span className="ic">adkim=s</span>
+                  {" can’t sign for its subdomains: verify the subdomain itself."}
+                </span>
+              </div>{" "}
               <h2 className="h2" id="autoreplies">
                 Auto-replies
               </h2>{" "}
@@ -442,9 +541,11 @@ export default function Inbox() {
                 <span className="ic">{"{{subject}}"}</span>
                 {" and "}
                 <span className="ic">{"{{workspace}}"}</span>
-                {
-                  ". The answer goes to the sender only, in the same conversation, from the address that received the mail when its domain is verified for sending (otherwise from Metigan’s sender, with replies back to your inbox). It shows in the conversation with an "
-                }
+                {". The answer goes to the sender only, in the same conversation, from the same address as a "}
+                <a href="#reply-from" style={{ color: "#D2C0FF" }}>
+                  reply
+                </a>
+                {" (otherwise from Metigan’s sender, with replies back to your inbox). It shows in the conversation with an "}
                 <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Auto-reply</b>
                 {" badge, and the conversation’s details say why one was or wasn’t sent."}
               </p>{" "}
@@ -678,6 +779,9 @@ export default function Inbox() {
             </TocA>
             <TocA href="#api" className="toc-a">
               Read and answer with the API
+            </TocA>
+            <TocA href="#reply-from" className="toc-a">
+              Reply from your domain
             </TocA>
             <TocA href="#autoreplies" className="toc-a">
               Auto-replies
