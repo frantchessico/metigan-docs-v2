@@ -34,6 +34,7 @@ export default function Clerk() {
                   ["import", "Import users"],
                   ["consent", "Consent"],
                   ["sync", "Keep the audience in sync"],
+                  ["emails", "Clerk’s emails through Metigan"],
                 ]}
               />{" "}
               <div style={{ marginTop: "22px", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "12px" }}>
@@ -225,6 +226,96 @@ export default function Clerk() {
                 and paste the endpoint’s Signing Secret (<span className="ic">whsec_…</span>) in Metigan. Every event is checked against Clerk’s signature, and
                 repeats are ignored. The dashboard shows the last event and the last error.
               </p>{" "}
+              <h2 className="h2" id="emails">
+                Send Clerk’s emails through Metigan
+              </h2>{" "}
+              <p className="p">
+                {
+                  "Clerk’s own emails (verification codes, magic links, invitations, security notices) can go out from your verified domain instead of Clerk’s, with your templates and the sends in your Metigan logs. In "
+                }
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Integrations → Clerk → Clerk’s emails through Metigan</b>
+                {", choose the sender and, for each kind of email, a Metigan template or Clerk’s own design. Then, in Clerk, add the "}
+                <span className="ic">email.created</span>
+                {" event to the Metigan webhook and turn off "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Delivered by Clerk</b>
+                {" on each email in Customization → Emails."}
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "34%" }}>Email</th>
+                      <th>Template variables</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Verification and password reset codes</td>
+                      <td>
+                        <span className="ic">{"{{code}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{app_name}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{email}}"}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Magic links</td>
+                      <td>
+                        <span className="ic">{"{{magic_link}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{app_name}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{email}}"}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Invitations</td>
+                      <td>
+                        <span className="ic">{"{{action_url}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{inviter_name}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{org_name}}"}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Any email</td>
+                      <td>
+                        {"Every value Clerk sends, with nested keys joined by "}
+                        <span className="ic">_</span>
+                        {": "}
+                        <span className="ic">{"{{app_name}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{user_first_name}}"}</span>
+                        {", "}
+                        <span className="ic">{"{{first_name}}"}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <div className="call info">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#D2C0FF"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  style={{ flex: "none", marginTop: "2px" }}
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8h.01M11 12h1v5h1" />
+                </svg>
+                <span>
+                  Emails Clerk still delivers are ignored, so none goes out twice. Codes and links are sent without open or click tracking. If a send can’t go
+                  out (for example, the domain stopped being verified), the dashboard shows the error until you fix it.
+                </span>
+              </div>{" "}
               <div className="pager">
                 <a href="/forms/actions">← After a submission</a>
                 <a href="/forms-embed">Forms embed →</a>
@@ -247,6 +338,9 @@ export default function Clerk() {
             </TocA>
             <TocA href="#sync" className="toc-a">
               Keep the audience in sync
+            </TocA>
+            <TocA href="#emails" className="toc-a">
+              Clerk’s emails through Metigan
             </TocA>{" "}
           </aside>{" "}
         </div>{" "}

@@ -752,6 +752,13 @@ export const INDEX: Entry[] = [
   "page": "Import from Clerk"
  },
  {
+  "title": "Send Clerk’s emails through Metigan",
+  "path": "/audiences/clerk#emails",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Clerk"
+ },
+ {
   "title": "Forms embed",
   "path": "/forms-embed",
   "group": "Forms embed",
