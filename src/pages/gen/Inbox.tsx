@@ -462,6 +462,23 @@ export default function Inbox() {
                   </tbody>
                 </table>{" "}
               </div>{" "}
+              <h3 className="p" id="connect" style={{ fontWeight: "600", color: "#FFFFFF", marginTop: "28px" }}>
+                Connect an address you already use
+              </h3>{" "}
+              <p className="p">
+                {"In Receiving → Addresses, "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Connect existing address</b>
+                {" takes an address whose mailbox lives elsewhere, such as "}
+                <span className="ic">hello@store.com</span>
+                {" on Google Workspace, Outlook or cPanel hosting. Metigan reads the domain’s MX, creates the Metigan address it forwards to (replying as "}
+                <span className="ic">hello@store.com</span>
+                {" when the domain is verified) and shows the forwarding steps for that provider. A test email checks the forward, and the address turns "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Connected</b>
+                {" when the first forwarded message arrives. The domain’s MX never changes, so its other mailboxes keep working. API: "}
+                <span className="ic">POST /api/v2/inbound/connect</span>
+                {" with "}
+                <span className="ic">{'{"email"}'}</span>.
+              </p>{" "}
               <p className="p">
                 {"To answer as "}
                 <span className="ic">hello@store.com</span>
