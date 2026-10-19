@@ -36,6 +36,7 @@ export default function Inbox() {
                   ["webhook", "The email.received webhook"],
                   ["api", "Read and answer with the API"],
                   ["autoreplies", "Auto-replies"],
+                  ["lock", "Inbox lock"],
                   ["spam", "Spam and folders"],
                   ["limits", "Limits"],
                 ]}
@@ -484,6 +485,87 @@ export default function Inbox() {
                 {" and "}
                 <span className="ic">set_autoreply</span>.
               </p>{" "}
+              <h2 className="h2" id="lock">
+                Inbox lock
+              </h2>{" "}
+              <p className="p">
+                {"A 6-digit PIN, or a password, hides the whole inbox or only some addresses (for example "}
+                <span className="ic">finance@</span>
+                {" and "}
+                <span className="ic">hr@</span>
+                {") until you unlock it. Turn it on in "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Inbox → Receiving → Lock</b>
+                {". It locks again after the minutes you choose without use, when the tab closes, or with "}
+                <span className="ic">⌘/Ctrl + L</span>; “Lock now” also locks your other devices.
+              </p>{" "}
+              <p className="p">
+                {
+                  "The API enforces it, not just the screen: without an unlock, locked conversations are left out of the list (it shows how many) and opening one answers "
+                }
+                <span className="ic">423 inbox_locked</span>. After 5 wrong tries each new one waits longer, and after 10 only “Forgot PIN” (a code sent to your
+                login email) opens it. Nothing is deleted.
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "30%" }}>Who reads</th>
+                      <th>Locked addresses</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>You, in the dashboard</td>
+                      <td>After your PIN.</td>
+                    </tr>
+                    <tr>
+                      <td>Other members</td>
+                      <td>
+                        Your lock is yours. The owner can lock addresses for the whole team (Growth and Business): each member opens them with their own PIN.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>MCP server</td>
+                      <td>
+                        {"Not read by default: "}
+                        <span className="ic">list_threads</span>
+                        {" returns "}
+                        <span className="ic">locked.count</span>
+                        {" and asks you to unlock in the dashboard. The owner can allow it."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>API keys</td>
+                      <td>Not affected by default, so integrations keep working. The owner can hide locked addresses from them too.</td>
+                    </tr>
+                    <tr>
+                      <td>Webhooks, auto-replies</td>
+                      <td>Not affected.</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <div className="call info">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#D2C0FF"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  style={{ flex: "none", marginTop: "2px" }}
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8h.01M11 12h1v5h1" />
+                </svg>
+                <span>
+                  The lock protects against whoever uses your open dashboard, screen sharing and other members. It is not encryption: messages are stored as
+                  before, because spam filtering, threads and auto-replies need to read them.
+                </span>
+              </div>{" "}
               <h2 className="h2" id="spam">
                 Spam and folders
               </h2>{" "}
@@ -599,6 +681,9 @@ export default function Inbox() {
             </TocA>
             <TocA href="#autoreplies" className="toc-a">
               Auto-replies
+            </TocA>
+            <TocA href="#lock" className="toc-a">
+              Inbox lock
             </TocA>
             <TocA href="#spam" className="toc-a">
               Spam and folders

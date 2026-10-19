@@ -235,7 +235,13 @@ export default function Mcp() {
                       <td>
                         <span className="ic">list_threads</span>
                       </td>
-                      <td>Inbox conversations by folder</td>
+                      <td>
+                        {"Inbox conversations by folder (addresses behind the "}
+                        <a href="/inbox#lock" style={{ color: "#D2C0FF" }}>
+                          inbox lock
+                        </a>
+                        {" are left out unless the owner allows the MCP server)"}
+                      </td>
                       <td>Read only</td>
                     </tr>
                     <tr>
