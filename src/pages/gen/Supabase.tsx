@@ -58,11 +58,66 @@ export default function Supabase() {
               </h2>{" "}
               <p className="p">
                 {"In the dashboard, open "}
-                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Integrations → Supabase → Connect</b>
-                {". In Supabase, open "}
-                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Project Settings → API</b>: copy the project URL (
-                <span className="ic">https://abcd.supabase.co</span>) and, under API Keys, create a secret key just for Metigan (
-                <span className="ic">sb_secret_…</span>). Metigan checks it against the Auth Admin API and shows how many users the project has.
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Integrations → Supabase → Connect with Supabase</b>. Supabase asks you to authorize Metigan
+                for your organization; then you pick the project. That’s it: no keys, SQL or secrets to copy. When you turn on sync or Auth emails, Metigan sets
+                them up in the project itself, and disconnecting takes them off again.
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "30%" }}>Metigan asks for</th>
+                      <th>To</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Projects · read</td>
+                      <td>List your projects so you can pick one.</td>
+                    </tr>
+                    <tr>
+                      <td>Database · write</td>
+                      <td>
+                        {"Read "}
+                        <span className="ic">auth.users</span>
+                        {" and install (or remove) the sync trigger. Metigan runs nothing else."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Auth · write</td>
+                      <td>Turn on the Send Email Hook or the custom SMTP, when you ask for them.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>{" "}
+              <div className="call info">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#D2C0FF"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  style={{ flex: "none", marginTop: "2px" }}
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8h.01M11 12h1v5h1" />
+                </svg>
+                <span>
+                  The authorization is stored encrypted and refreshed automatically. You can revoke it anytime in Supabase, under your organization’s authorized
+                  apps. Only the workspace owner can connect, switch the project or disconnect.
+                </span>
+              </div>{" "}
+              <h3 className="h3">With a secret key instead</h3>{" "}
+              <p className="p">
+                {"For a self-hosted project, or if you prefer not to authorize the organization, choose "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Use a secret key</b>: paste the project URL (
+                <span className="ic">https://abcd.supabase.co</span>) and a secret key created just for Metigan (<span className="ic">sb_secret_…</span>
+                {") from "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Project Settings → API Keys</b>. In this mode you run the sync SQL and paste the hook secret
+                yourself.
               </p>{" "}
               <div className="call warn">
                 <svg
@@ -80,9 +135,7 @@ export default function Supabase() {
                   <path d="M12 10v4M12 17h.01" />
                 </svg>
                 <span>
-                  {
-                    "A secret key bypasses Row Level Security and opens the whole project. Metigan stores it encrypted, never shows it again and only uses it to read Auth users. Use a dedicated key so you can revoke it without touching your app. The legacy "
-                  }
+                  {"A secret key bypasses Row Level Security. Metigan stores it encrypted and only reads Auth users with it. The legacy "}
                   <span className="ic">service_role</span>
                   {" key works too; publishable and "}
                   <span className="ic">anon</span>
@@ -160,7 +213,9 @@ export default function Supabase() {
               <p className="p">
                 {"On Pro and up, "}
                 <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Live sync</b>
-                {" shows a short SQL script. Paste it in "}
+                {
+                  " keeps the audience up to date. Connected with Supabase, Metigan installs it for you; with a secret key, it shows a short SQL script to paste in "
+                }
                 <b style={{ fontWeight: "500", color: "#FFFFFF" }}>SQL Editor → New query</b>
                 {" and run it: it adds a trigger on "}
                 <span className="ic">auth.users</span>
@@ -280,19 +335,21 @@ export default function Supabase() {
               <p className="p">
                 {"Or let Metigan do it: "}
                 <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Set it up in Supabase automatically</b>
-                {" takes a personal access token ("}
-                <span className="ic">sbp_…</span>), creates the key and fills in the project’s SMTP settings and email rate limit (100 per hour by default). The
-                token is used for that request only and isn’t stored.
+                {
+                  " creates the key and fills in the project’s SMTP settings and email rate limit (100 per hour by default). Connected with Supabase it uses that authorization; with a secret key it asks for a personal access token ("
+                }
+                <span className="ic">sbp_…</span>), used once and not stored.
               </p>{" "}
               <h2 className="h2" id="hook">
                 Auth emails through the Send Email Hook
               </h2>{" "}
               <p className="p">
                 {
-                  "For full control, Supabase asks Metigan for each Auth email and Metigan sends it with your templates, or a ready-made one in Portuguese or English with your app’s name. In Supabase, open "
+                  "For full control, Supabase asks Metigan for each Auth email and Metigan sends it with your templates, or a ready-made one in Portuguese or English with your app’s name. Connected with Supabase, saving turns the hook on in the project. With a secret key, open "
                 }
-                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Authentication → Hooks → Send Email Hook</b>, choose HTTPS, paste the URL Metigan shows,
-                generate the secret (<span className="ic">v1,whsec_…</span>) and paste it in Metigan.
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Authentication → Hooks → Send Email Hook</b>
+                {" in Supabase, choose HTTPS, paste the URL Metigan shows, generate the secret ("}
+                <span className="ic">v1,whsec_…</span>) and paste it in Metigan.
               </p>{" "}
               <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
                 <table className="tbl">
