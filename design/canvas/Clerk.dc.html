@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Import from Clerk · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="clerk" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Audiences <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">Import from Clerk</span></nav>
+        <h1 class="h1"><span class="silver">Import from Clerk</span></h1>
+        <p class="lead">If your app signs users in with Clerk, connect it to Metigan: import your users into an audience you choose, keep it up to date with every sign-up, and welcome new users with a sequence.</p>
+        <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <div class="card stat"><span class="num">1</span><span class="lbl">Secret Key, stored encrypted</span></div>
+          <div class="card stat"><span class="num">500</span><span class="lbl">users per page, in the background</span></div>
+          <div class="card stat"><span class="num">3</span><span class="lbl">webhook events kept in sync</span></div>
+        </div>
+
+        <h2 class="h2" id="connect">Connect Clerk</h2>
+        <p class="p">In the dashboard, open <b style="font-weight: 500; color: #FFFFFF">Integrations → Clerk → Connect</b>. In Clerk, pick your app’s production instance, open <b style="font-weight: 500; color: #FFFFFF">Configure → API Keys</b> and copy the Secret key (<span class="ic">sk_live_…</span>). Metigan checks it with Clerk and shows how many users the instance has.</p>
+        <div class="call info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2C0FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>The key is stored encrypted, never shown again, and only used to read users and organizations. Only the workspace owner can connect, import or disconnect. A <span class="ic">sk_test_</span> key connects your development instance.</span></div>
+
+        <h2 class="h2" id="import">Import users</h2>
+        <p class="p"><b style="font-weight: 500; color: #FFFFFF">Import users</b> walks through four steps and runs in the background with live progress; you can close the page or cancel.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 22%">Step</th><th>What you choose</th></tr></thead>
+            <tbody>
+              <tr><td>Audience</td><td>An existing audience, or a new one created on the spot.</td></tr>
+              <tr><td>Who</td><td>Verified emails only and no banned users (both on by default), signed up or active since a date, one organization, domains to leave out (your team, test accounts).</td></tr>
+              <tr><td>Fields</td><td>The primary email always becomes the contact’s email. Map first name, last name, phone, username, sign-up and last sign-in dates, and any <span class="ic">public_metadata</span>, <span class="ic">private_metadata</span> or <span class="ic">unsafe_metadata</span> key to a standard field, a custom field (converted to its type) or tags. Add tags for everyone, and organizations as <span class="ic">org:acme</span> tags.</td></tr>
+              <tr><td>Review</td><td>How many users come in, how many are new or already contacts, who is left out and why, five examples, and consent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p">Importing again is safe: existing contacts are updated, never duplicated, and keep their status. Each contact keeps its Clerk user id, sign-up and last sign-in dates. Imports count toward your plan’s contacts.</p>
+
+        <h2 class="h2" id="consent">Consent</h2>
+        <p class="p">An account in your app isn’t consent to marketing, so you choose for new contacts:</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 30%">Choice</th><th>New contacts are</th></tr></thead>
+            <tbody>
+              <tr><td>I have their consent</td><td>Subscribed, after you confirm it. Recorded as <span class="ic">consentSource: "clerk"</span>.</td></tr>
+              <tr><td>Opt-in in metadata</td><td>Subscribed when a key such as <span class="ic">public.marketing_opt_in</span> is true; unsubscribed otherwise.</td></tr>
+              <tr><td>Everyone unsubscribed</td><td>Unsubscribed: they only get transactional email.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h2" id="sync">Keep the audience in sync</h2>
+        <p class="p">On Pro and up, <b style="font-weight: 500; color: #FFFFFF">Live sync</b> applies Clerk’s webhooks with the same rules:</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 26%">Event</th><th>In the audience</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ic">user.created</span></td><td>A new contact, which starts the audience’s sequences and workflows and the <b style="font-weight: 500; color: #FFFFFF">New Clerk user</b> trigger.</td></tr>
+              <tr><td><span class="ic">user.updated</span></td><td>The contact is updated, including a new email address (no duplicate).</td></tr>
+              <tr><td><span class="ic">user.deleted</span></td><td>Unsubscribed (default), removed, or left as is.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p">In Clerk, open <b style="font-weight: 500; color: #FFFFFF">Configure → Webhooks → Add Endpoint</b>, paste the URL Metigan shows, select the three events and paste the endpoint’s Signing Secret (<span class="ic">whsec_…</span>) in Metigan. Every event is checked against Clerk’s signature, and repeats are ignored. The dashboard shows the last event and the last error.</p>
+
+        <div class="pager"><a href="FormActions.dc.html">← After a submission</a><a href="EmbedOverview.dc.html">Forms embed →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#connect" class="toc-a on">Connect Clerk</a><a href="#import" class="toc-a">Import users</a><a href="#consent" class="toc-a">Consent</a><a href="#sync" class="toc-a">Keep the audience in sync</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

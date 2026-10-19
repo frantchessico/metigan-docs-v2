@@ -717,6 +717,41 @@ export const INDEX: Entry[] = [
   "page": "After a submission"
  },
  {
+  "title": "Import from Clerk",
+  "path": "/audiences/clerk",
+  "group": "Audiences",
+  "kind": "page",
+  "text": "If your app signs users in with Clerk, connect it to Metigan: import your users into an audience you choose, keep it up to date with every sign-up, and welcome new users with a sequence."
+ },
+ {
+  "title": "Connect Clerk",
+  "path": "/audiences/clerk#connect",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Clerk"
+ },
+ {
+  "title": "Import users",
+  "path": "/audiences/clerk#import",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Clerk"
+ },
+ {
+  "title": "Consent",
+  "path": "/audiences/clerk#consent",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Clerk"
+ },
+ {
+  "title": "Keep the audience in sync",
+  "path": "/audiences/clerk#sync",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "Import from Clerk"
+ },
+ {
   "title": "Forms embed",
   "path": "/forms-embed",
   "group": "Forms embed",

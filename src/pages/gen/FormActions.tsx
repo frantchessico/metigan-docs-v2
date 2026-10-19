@@ -772,7 +772,7 @@ export default function FormActions() {
               </p>{" "}
               <div className="pager">
                 <a href="/audiences/forms">← Forms</a>
-                <a href="/forms-embed">Forms embed →</a>
+                <a href="/audiences/clerk">Import from Clerk →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}
