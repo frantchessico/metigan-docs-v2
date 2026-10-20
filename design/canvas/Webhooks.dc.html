@@ -72,6 +72,7 @@ a{color:inherit;text-decoration:none}
               <tr><td class="evn">email.failed</td><td>The message could not be sent.</td></tr>
               <tr><td class="evn">contact.created</td><td>A contact was added to an audience.</td></tr>
               <tr><td class="evn">contact.deleted</td><td>A contact was removed.</td></tr>
+              <tr><td class="evn">contact.removed</td><td>List health removed an address from all your audiences: it bounced, a list cleanup ran, or you removed it as inactive. Restorable for 90 days. See <a href="#contact-removed" style="color: #D2C0FF">payload</a>.</td></tr>
               <tr><td class="evn">form.submitted</td><td>Someone answered one of your forms: hosted page, embed, HTML post or API. See <a href="#form-submitted" style="color: #D2C0FF">payload</a>.</td></tr>
               <tr><td class="evn">automation.triggered</td><td>An active workflow fired: a contact joined its audience, or its form was answered. See <a href="#automation-triggered" style="color: #D2C0FF">payload</a>.</td></tr>
               <tr><td class="evn">audience.created · updated · deleted</td><td>An audience changed.</td></tr>
@@ -153,6 +154,30 @@ a{color:inherit;text-decoration:none}
         </div>
         <div class="card" style="margin-top: 18px; overflow-x: auto"><table class="ev" style="width: 100%; border-collapse: collapse"><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td class="evn">workflowId</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>The workflow that fired.</td></tr><tr><td class="evn">workflowName</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>Its name.</td></tr><tr><td class="evn">trigger</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>The workflow&#8217;s trigger: <span class="ic">form_submitted</span> or <span class="ic">subscriber_joins</span>.</td></tr><tr><td class="evn">source</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>What fired it this time.</td></tr><tr><td class="evn">data</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">object</td><td>For <span class="ic">form_submitted</span>: the <span class="ic">form.submitted</span> data plus the respondent&#8217;s <span class="ic">email</span>. For <span class="ic">subscriber_joins</span>: <span class="ic">contactId</span>, <span class="ic">email</span> and <span class="ic">audienceId</span>.</td></tr></tbody></table></div>
 
+        <h2 class="h2" id="contact-removed">contact.removed</h2>
+        <p class="p">Sent once per address when <a href="ListHealth.dc.html" style="color: #D2C0FF">list health</a> takes it out of every audience of the workspace. A copy of the contacts is kept for 90 days. A refusal of your sender (block list, reputation, SPF/DKIM/DMARC) never removes anyone, so it never fires this event.</p>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div style="display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="tab on">contact.removed</span><span style="flex: 1"></span><span class="lbl" style="margin-right: 6px">Copy</span></div>
+<pre class="code">{
+  <span class="s">"event"</span>: <span class="s">"contact.removed"</span>,
+  <span class="s">"messageId"</span>: <span class="s">"6ad3a91c2be4f10012cd5e71"</span>,
+  <span class="s">"data"</span>: {
+    <span class="w">"email"</span>: <span class="s">"jane@exmaple.com"</span>,
+    <span class="w">"reason"</span>: <span class="s">"bounce_invalid"</span>,
+    <span class="w">"category"</span>: <span class="s">"invalid"</span>,
+    <span class="w">"code"</span>: <span class="s">"5.1.1"</span>,
+    <span class="w">"diagnostic"</span>: <span class="s">"550 5.1.1 &lt;jane@exmaple.com&gt;: Recipient address rejected: User unknown"</span>,
+    <span class="w">"audiences"</span>: [<span class="s">"Newsletter"</span>, <span class="s">"Customers"</span>],
+    <span class="w">"contacts"</span>: <span class="v">2</span>,
+    <span class="w">"removalId"</span>: <span class="s">"6ad3a91c2be4f10012cd5e71"</span>,
+    <span class="w">"restorable"</span>: <span class="k">true</span>,
+    <span class="w">"timestamp"</span>: <span class="s">"2026-01-15T12:00:00Z"</span>
+  },
+  <span class="s">"timestamp"</span>: 1768478400000
+}</pre>
+        </div>
+        <div class="card" style="margin-top: 18px; overflow-x: auto"><table class="ev" style="width: 100%; border-collapse: collapse"><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td class="evn">email</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>The address that was removed.</td></tr><tr><td class="evn">reason</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td><span class="ic">bounce_invalid</span> (the address or domain does not exist), <span class="ic">bounce_soft</span> (it kept failing temporarily: 3 times in 30 days), <span class="ic">cleanup</span> (you cleaned the list) or <span class="ic">inactive</span> (you removed it as inactive).</td></tr><tr><td class="evn">category</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>The bounce category: <span class="ic">invalid</span>, <span class="ic">temporary</span> or <span class="ic">undetermined</span>. Empty for <span class="ic">inactive</span>.</td></tr><tr><td class="evn">code</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>The enhanced status code of the bounce, for example <span class="ic">5.1.1</span>.</td></tr><tr><td class="evn">diagnostic</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>The receiving server&#8217;s reply.</td></tr><tr><td class="evn">audiences</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string[]</td><td>The names of the audiences it was in.</td></tr><tr><td class="evn">contacts</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">number</td><td>How many contacts were removed (one per audience).</td></tr><tr><td class="evn">removalId</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>Pass it to <a href="ApiListHealth.dc.html#restore" style="color: #D2C0FF">restore</a> to bring the contacts back.</td></tr><tr><td class="evn">restorable</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">boolean</td><td><span class="ic">false</span> when the address bounced again after an earlier restore: it can&#8217;t be restored twice.</td></tr><tr><td class="evn">timestamp</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8D899C; white-space: nowrap">string</td><td>When it was removed, RFC 3339 in UTC.</td></tr></tbody></table></div>
+
         <h2 class="h2" id="verify">Verify the signature</h2>
         <p class="p"><span class="ic">X-Webhook-Signature</span> is <span class="ic">t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>, where <span class="ic">v1</span> is the HMAC-SHA256 of <span class="ic">"&lt;t&gt;.&lt;raw body&gt;"</span> with your endpoint's secret. Compute it on the raw body, before parsing the JSON.</p>
         <div class="card" style="margin-top: 18px; overflow: hidden">
@@ -175,7 +200,7 @@ a{color:inherit;text-decoration:none}
 
     <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
       <p class="lbl" style="margin: 0 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
-      <a href="#setup" class="toc-a">Add an endpoint</a><a href="#events" class="toc-a on">Event types</a><a href="#payload" class="toc-a">Payload</a><a href="#form-submitted" class="toc-a">form.submitted</a><a href="#automation-triggered" class="toc-a">automation.triggered</a><a href="#verify" class="toc-a">Verify the signature</a>
+      <a href="#setup" class="toc-a">Add an endpoint</a><a href="#events" class="toc-a on">Event types</a><a href="#payload" class="toc-a">Payload</a><a href="#form-submitted" class="toc-a">form.submitted</a><a href="#automation-triggered" class="toc-a">automation.triggered</a><a href="#contact-removed" class="toc-a">contact.removed</a><a href="#verify" class="toc-a">Verify the signature</a>
     </aside>
   </div>
 </div>

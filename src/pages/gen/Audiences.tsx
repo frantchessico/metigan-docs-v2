@@ -123,7 +123,12 @@ export default function Audiences() {
                   <b style={{ fontWeight: "500" }}>Clean</b>
                   <p className="p" style={{ fontSize: "14px" }}>
                     {"Removes contacts that unsubscribed or bounced. Returns how many with "}
-                    <span className="ic">removed</span>.
+                    <span className="ic">removed</span>
+                    {". Bounced addresses already leave every audience by themselves: see "}
+                    <a href="/audiences/list-health" className="lk">
+                      List health
+                    </a>
+                    .
                   </p>
                 </div>{" "}
                 <div className="card" style={{ padding: "20px" }}>
@@ -226,7 +231,7 @@ export default function Audiences() {
               </p>{" "}
               <div className="pager">
                 <a href="/audiences/contact-profile">← Contact profile</a>
-                <a href="/audiences/forms">Forms →</a>
+                <a href="/audiences/list-health">List health →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}

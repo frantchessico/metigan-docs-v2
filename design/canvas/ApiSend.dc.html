@@ -73,7 +73,7 @@ a{color:inherit;text-decoration:none}
             <div class="param"><span class="pn">subject</span><span class="pt">string</span><span class="req">required</span><p class="pd">Subject line. Supports <span class="ic">{{variables}}</span>.</p></div>
             <div class="param"><span class="pn">content</span><span class="pt">string</span><p class="pd">HTML body. Required unless you send <span class="ic">templateId</span>.</p></div>
             <div class="param"><span class="pn">text</span><span class="pt">string</span><p class="pd">Plain-text version. Built from the HTML when left out.</p></div>
-            <div class="param"><span class="pn">type</span><span class="pt">"transactional" | "marketing"</span><p class="pd">Transactional mail (codes, receipts) goes out right away, without List-Unsubscribe or link tracking, to at most 5 recipients. Left out, one recipient means transactional.</p></div>
+            <div class="param"><span class="pn">type</span><span class="pt">"transactional" | "marketing"</span><p class="pd">Transactional mail (codes, receipts) goes out right away, without List-Unsubscribe or link tracking, to at most 5 recipients. Left out, one recipient means transactional. A send typed <span class="ic">marketing</span> is refused with <span class="ic">409 list_cleanup_required</span> while your audiences still hold addresses that bounced; transactional mail is never held (<a href="ListHealth.dc.html" class="lk" style="color: #D2C0FF">list health</a>).</p></div>
             <div class="param"><span class="pn">templateId</span><span class="pt">string</span><p class="pd">A template made in the dashboard. Fill it with <span class="ic">variables</span>.</p></div>
             <div class="param"><span class="pn">variables</span><span class="pt">object</span><p class="pd">Values for <span class="ic">{{name}}</span> placeholders in the subject, content or template.</p></div>
             <div class="param"><span class="pn">cc</span>, <span class="pn">bcc</span><span class="pt">string[]</span><p class="pd">Copies; at most 49 addresses between them.</p></div>
@@ -93,11 +93,21 @@ a{color:inherit;text-decoration:none}
                 <tr><td><span class="chip amb mono">401</span></td><td><span class="ic">No API key provided</span>.</td></tr>
                 <tr><td><span class="chip bad mono">403</span></td><td><span class="ic">Invalid API key</span>, or <span class="ic">domain_not_verified</span>: the sender's domain is not verified in this workspace.</td></tr>
                 <tr><td><span class="chip amb mono">404</span></td><td><span class="ic">Template not found</span>.</td></tr>
-                <tr><td><span class="chip amb mono">409</span></td><td>A request with the same <span class="ic">Idempotency-Key</span> is still running.</td></tr>
+                <tr><td><span class="chip amb mono">409</span></td><td>A request with the same <span class="ic">Idempotency-Key</span> is still running, or <span class="ic">list_cleanup_required</span>: a <span class="ic">type: "marketing"</span> send while contacts that bounced are still in your audiences. Clean the list (<a href="ApiListHealth.dc.html#clean" style="color: #D2C0FF">POST /api/v1/list-health/clean</a> or <b style="font-weight: 500; color: #FFFFFF">Contacts → List health</b>) and send again.</td></tr>
                 <tr><td><span class="chip amb mono">413</span></td><td><span class="ic">Payload too large</span> — the body is over 40 MB.</td></tr>
                 <tr><td><span class="chip bad mono">429</span></td><td><span class="ic">rate_limited</span>, or the monthly or daily email limit was reached.</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="card" style="margin-top: 16px; overflow: hidden">
+            <div style="display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06)"><span class="tab on"><span class="chip amb mono" style="height: 18px; padding: 0 6px; margin-right: 6px">409</span>list_cleanup_required</span><span style="flex: 1"></span><span class="lbl" style="align-self: center; margin-right: 6px">Copy</span></div>
+<pre class="code">{
+  <span class="s">"success"</span>: <span class="k">false</span>,
+  <span class="s">"code"</span>: <span class="s">"list_cleanup_required"</span>,
+  <span class="s">"error"</span>: <span class="s">"List cleanup required"</span>,
+  <span class="s">"message"</span>: <span class="s">"12 contacts in your audiences already bounced. Clean the list (POST /api/v1/list-health/clean or Contacts → List health) before sending marketing email."</span>,
+  <span class="s">"dirtyContacts"</span>: 12
+}</pre>
           </div>
         </div>
 

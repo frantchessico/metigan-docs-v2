@@ -67,7 +67,7 @@ a{color:inherit;text-decoration:none}
         <p class="lead">Connect Claude, ChatGPT, Codex, Copilot, Cursor, Gemini and other AI clients to your Metigan account. Ask in plain words to send an email, check how a campaign did or answer the inbox, and the AI calls Metigan for you.</p>
         <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
           <div class="card stat"><span class="num" style="font-size: 18px; font-family: 'JetBrains Mono', monospace">mcp.metigan.io/mcp</span><span class="lbl">server URL, Streamable HTTP</span></div>
-          <div class="card stat"><span class="num">117</span><span class="lbl">tools: sending, inbox, contacts, campaigns, templates, domains, webhooks, reports</span></div>
+          <div class="card stat"><span class="num">123</span><span class="lbl">tools: sending, inbox, contacts, campaigns, templates, domains, webhooks, reports</span></div>
         </div>
 
         <h2 class="h2" id="connect">Connect your client</h2>
@@ -97,9 +97,9 @@ a{color:inherit;text-decoration:none}
           <table class="tbl">
             <thead><tr><th style="width: 28%">Permission</th><th>What the AI can do</th><th style="width: 14%">Tools</th></tr></thead>
             <tbody>
-              <tr><td><span class="chip gr">Read only</span></td><td>Look things up: sends, inbox, contacts, campaigns, templates, domains, webhooks and reports. Never sends or changes anything.</td><td>55</td></tr>
+              <tr><td><span class="chip gr">Read only</span></td><td>Look things up: sends, inbox, contacts, campaigns, templates, domains, webhooks and reports. Never sends or changes anything.</td><td>58</td></tr>
               <tr><td><span class="chip vi">Sending only</span></td><td>Send, answer the inbox, check a From address and follow its own sends. No campaigns, no forwarding of inbox mail.</td><td>10</td></tr>
-              <tr><td><span class="chip ok">Full access</span></td><td>Everything: contacts and audiences, campaigns, templates, senders and domains, receiving, webhooks and workflows.</td><td>117</td></tr>
+              <tr><td><span class="chip ok">Full access</span></td><td>Everything: contacts and audiences, campaigns, templates, senders and domains, receiving, webhooks and workflows, list health.</td><td>123</td></tr>
             </tbody>
           </table>
         </div>
@@ -214,6 +214,21 @@ a{color:inherit;text-decoration:none}
             </tbody>
           </table>
         </div>
+        <h3 class="h3" id="list-health">List health <span class="lbl" style="margin-left: 6px">6</span></h3>
+        <p class="p">See <a href="ListHealth.dc.html" style="color: #D2C0FF">List health</a>. The AI only cleans the list, restores or removes contacts when you ask it to: without <span class="ic">confirm: true</span> these tools only show what would happen. When a marketing send is held for a cleanup, the AI tells you and asks instead of cleaning on its own.</p>
+        <div class="card" style="margin-top: 12px; overflow: hidden">
+          <table class="tbl">
+            <thead><tr><th style="width: 38%">Tool</th><th>Does</th><th style="width: 18%">Needs</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ic">get_list_health</span></td><td>Get list health: clean or blocked, contacts that hold sending, removals, sender blocks, refused addresses</td><td>Read only</td></tr>
+              <tr><td><span class="ic">list_contact_removals</span></td><td>List contact removals, by reason</td><td>Read only</td></tr>
+              <tr><td><span class="ic">list_inactive_contacts</span></td><td>List inactive contacts (no open or click in N months)</td><td>Read only</td></tr>
+              <tr><td><span class="ic">clean_list</span></td><td>Clean the list (with <span class="ic">confirm</span>)</td><td>Full access</td></tr>
+              <tr><td><span class="ic">restore_contact</span></td><td>Restore a removed contact (with <span class="ic">confirm</span>)</td><td>Full access</td></tr>
+              <tr><td><span class="ic">remove_inactive_contacts</span></td><td>Remove inactive contacts (with <span class="ic">confirm</span>)</td><td>Full access</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h3 class="h3">Campaigns, A/B tests and scheduled emails <span class="lbl" style="margin-left: 6px">18</span></h3>
         <div class="card" style="margin-top: 12px; overflow: hidden">
           <table class="tbl">
@@ -325,8 +340,9 @@ a{color:inherit;text-decoration:none}
           <table class="tbl">
             <tbody>
               <tr><td style="width: 32%">Confirm before sending</td><td>The send tools are marked as actions that can't be undone, so clients ask you first.</td></tr>
-              <tr><td>Explicit confirmation</td><td>Sending a campaign, cancelling, deleting, merging duplicates, removing a suppression, forwarding and rotating a webhook secret need <span class="ic">confirm: true</span>. Without it, deletes only report what they would do.</td></tr>
+              <tr><td>Explicit confirmation</td><td>Sending a campaign, cancelling, deleting, merging duplicates, removing a suppression, cleaning the list, restoring or removing contacts, forwarding and rotating a webhook secret need <span class="ic">confirm: true</span>. Without it, deletes only report what they would do.</td></tr>
               <tr><td>Campaign estimate</td><td><span class="ic">send_campaign</span> needs the recipient count from <span class="ic">estimate_campaign_recipients</span> and is refused if the audience changed. Times need a time zone.</td></tr>
+              <tr><td>List cleanup</td><td>The AI never cleans the list or removes contacts unless you ask. If a marketing send is refused with <span class="ic">list_cleanup_required</span>, or a campaign would wait for a cleanup, it tells you and asks.</td></tr>
               <tr><td>Consent</td><td>Someone who unsubscribed is never re-subscribed silently: it needs an explicit consent note. Complaints can't be re-subscribed.</td></tr>
               <tr><td>Locked and private addresses</td><td>Addresses behind the inbox lock and private addresses stay hidden, and their mail is never forwarded or exported.</td></tr>
               <tr><td>Dry run</td><td><span class="ic">send_email</span> with <span class="ic">dry_run</span> checks the sender, suppressions, limits, template variables, links and attachments without sending.</td></tr>

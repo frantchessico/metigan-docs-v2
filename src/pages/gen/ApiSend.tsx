@@ -128,8 +128,17 @@ export default function ApiSend() {
                     <span className="pn">type</span>
                     <span className="pt">"transactional" | "marketing"</span>
                     <p className="pd">
-                      Transactional mail (codes, receipts) goes out right away, without List-Unsubscribe or link tracking, to at most 5 recipients. Left out,
-                      one recipient means transactional.
+                      {
+                        "Transactional mail (codes, receipts) goes out right away, without List-Unsubscribe or link tracking, to at most 5 recipients. Left out, one recipient means transactional. A send typed "
+                      }
+                      <span className="ic">marketing</span>
+                      {" is refused with "}
+                      <span className="ic">409 list_cleanup_required</span>
+                      {" while your audiences still hold addresses that bounced; transactional mail is never held ("}
+                      <a href="/audiences/list-health" className="lk" style={{ color: "#D2C0FF" }}>
+                        list health
+                      </a>
+                      ).
                     </p>
                   </div>{" "}
                   <div className="param">
@@ -256,7 +265,16 @@ export default function ApiSend() {
                         <td>
                           {"A request with the same "}
                           <span className="ic">Idempotency-Key</span>
-                          {" is still running."}
+                          {" is still running, or "}
+                          <span className="ic">list_cleanup_required</span>
+                          {": a "}
+                          <span className="ic">type: "marketing"</span>
+                          {" send while contacts that bounced are still in your audiences. Clean the list ("}
+                          <a href="/api/list-health#clean" style={{ color: "#D2C0FF" }}>
+                            POST /api/v1/list-health/clean
+                          </a>
+                          {" or "}
+                          <b style={{ fontWeight: "500", color: "#FFFFFF" }}>Contacts → List health</b>) and send again.
                         </td>
                       </tr>
                       <tr>
@@ -278,6 +296,46 @@ export default function ApiSend() {
                       </tr>
                     </tbody>
                   </table>{" "}
+                </div>{" "}
+                <div className="card" style={{ marginTop: "16px", overflow: "hidden" }}>
+                  {" "}
+                  <div style={{ display: "flex", alignItems: "center", gap: "4px", padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
+                    <span className="tab on">
+                      <span className="chip amb mono" style={{ height: "18px", padding: "0 6px", marginRight: "6px" }}>
+                        409
+                      </span>
+                      list_cleanup_required
+                    </span>
+                    <span style={{ flex: "1" }}></span>
+                    <Copy className="lbl" style={{ alignSelf: "center", marginRight: "6px" }}>
+                      Copy
+                    </Copy>
+                  </div>{" "}
+                  <pre className="code">
+                    {"{\n  "}
+                    <span className="s">{'"success"'}</span>
+                    {": "}
+                    <span className="k">{"false"}</span>
+                    {",\n  "}
+                    <span className="s">{'"code"'}</span>
+                    {": "}
+                    <span className="s">{'"list_cleanup_required"'}</span>
+                    {",\n  "}
+                    <span className="s">{'"error"'}</span>
+                    {": "}
+                    <span className="s">{'"List cleanup required"'}</span>
+                    {",\n  "}
+                    <span className="s">{'"message"'}</span>
+                    {": "}
+                    <span className="s">
+                      {
+                        '"12 contacts in your audiences already bounced. Clean the list (POST /api/v1/list-health/clean or Contacts → List health) before sending marketing email."'
+                      }
+                    </span>
+                    {",\n  "}
+                    <span className="s">{'"dirtyContacts"'}</span>
+                    {": 12\n}"}
+                  </pre>{" "}
                 </div>{" "}
               </div>{" "}
               <div className="stick" style={{ position: "sticky", top: "88px", display: "flex", flexDirection: "column", gap: "16px" }}>

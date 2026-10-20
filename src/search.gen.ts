@@ -605,6 +605,62 @@ export const INDEX: Entry[] = [
   "page": "Audiences"
  },
  {
+  "title": "List health",
+  "path": "/audiences/list-health",
+  "group": "Audiences",
+  "kind": "page",
+  "text": "Metigan keeps addresses that can’t receive mail out of your audiences. A contact leaves only when the fault is the address’s own; when a receiver refuses your sender, nobody is removed."
+ },
+ {
+  "title": "How bounces are sorted",
+  "path": "/audiences/list-health#bounces",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
+  "title": "Removed contacts",
+  "path": "/audiences/list-health#removal",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
+  "title": "When marketing waits",
+  "path": "/audiences/list-health#hold",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
+  "title": "Addresses refused at entry",
+  "path": "/audiences/list-health#entry",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
+  "title": "Inactive contacts",
+  "path": "/audiences/list-health#inactive",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
+  "title": "With an AI assistant",
+  "path": "/audiences/list-health#ai",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
+  "title": "All routes",
+  "path": "/audiences/list-health#routes",
+  "group": "Audiences",
+  "kind": "section",
+  "page": "List health"
+ },
+ {
   "title": "Forms & submissions",
   "path": "/audiences/forms",
   "group": "Audiences",
@@ -1354,6 +1410,13 @@ export const INDEX: Entry[] = [
   "page": "Webhooks"
  },
  {
+  "title": "contact.removed",
+  "path": "/webhooks#contact-removed",
+  "group": "Events",
+  "kind": "section",
+  "page": "Webhooks"
+ },
+ {
   "title": "Verify the signature",
   "path": "/webhooks#verify",
   "group": "Events",
@@ -1645,6 +1708,83 @@ export const INDEX: Entry[] = [
   "page": "Audiences",
   "method": "POST",
   "text": "/api/audiences/{id}/clean"
+ },
+ {
+  "title": "List health",
+  "path": "/api/list-health",
+  "group": "API reference",
+  "kind": "page",
+  "text": "Contacts whose address bounced, the marketing hold they cause, removals you can restore and contacts that never engage. Every answer is {\"success\": true, \"data\": …}. A read-only key can call the GET routes. Guide: List health."
+ },
+ {
+  "title": "Get the report",
+  "path": "/api/list-health#report",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "GET",
+  "text": "/api/v1/list-health"
+ },
+ {
+  "title": "List the contacts that hold sending",
+  "path": "/api/list-health#dirty",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "GET",
+  "text": "/api/v1/list-health/dirty"
+ },
+ {
+  "title": "Clean the list",
+  "path": "/api/list-health#clean",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "POST",
+  "text": "/api/v1/list-health/clean"
+ },
+ {
+  "title": "List removals",
+  "path": "/api/list-health#removals",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "GET",
+  "text": "/api/v1/list-health/removals"
+ },
+ {
+  "title": "Restore a removal",
+  "path": "/api/list-health#restore",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "POST",
+  "text": "/api/v1/list-health/removals/{id}/restore"
+ },
+ {
+  "title": "List inactive contacts",
+  "path": "/api/list-health#inactive",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "GET",
+  "text": "/api/v1/list-health/inactive"
+ },
+ {
+  "title": "Remove inactive contacts",
+  "path": "/api/list-health#remove-inactive",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health",
+  "method": "POST",
+  "text": "/api/v1/list-health/inactive/remove"
+ },
+ {
+  "title": "Marketing sends on a dirty list",
+  "path": "/api/list-health#send-hold",
+  "group": "API reference",
+  "kind": "section",
+  "page": "List health"
  },
  {
   "title": "Templates",

@@ -171,7 +171,7 @@ export default function ApiTemplates() {
                 </div>{" "}
               </section>{" "}
               <div className="pager">
-                <a href="/api/audiences">← Audiences</a>
+                <a href="/api/list-health">← List health</a>
                 <a href="/api/forms">Forms →</a>
               </div>{" "}
             </div>{" "}

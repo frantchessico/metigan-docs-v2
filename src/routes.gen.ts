@@ -14,6 +14,7 @@ import Mcp from "./pages/gen/Mcp"
 import Contacts from "./pages/gen/Contacts"
 import ContactProfile from "./pages/gen/ContactProfile"
 import Audiences from "./pages/gen/Audiences"
+import ListHealth from "./pages/gen/ListHealth"
 import Forms from "./pages/gen/Forms"
 import FormActions from "./pages/gen/FormActions"
 import Clerk from "./pages/gen/Clerk"
@@ -39,6 +40,7 @@ import ApiOtp from "./pages/gen/ApiOtp"
 import ApiGetEmail from "./pages/gen/ApiGetEmail"
 import ApiContacts from "./pages/gen/ApiContacts"
 import ApiAudiences from "./pages/gen/ApiAudiences"
+import ApiListHealth from "./pages/gen/ApiListHealth"
 import ApiTemplates from "./pages/gen/ApiTemplates"
 import ApiForms from "./pages/gen/ApiForms"
 import ApiFormsEmbed from "./pages/gen/ApiFormsEmbed"
@@ -65,6 +67,7 @@ export const ROUTES = [
   { path: "/audiences/contacts", group: "Audiences", title: "Contacts", Page: Contacts },
   { path: "/audiences/contact-profile", group: "Audiences", title: "Contact profile", Page: ContactProfile },
   { path: "/audiences/audiences", group: "Audiences", title: "Audiences", Page: Audiences },
+  { path: "/audiences/list-health", group: "Audiences", title: "List health", Page: ListHealth },
   { path: "/audiences/forms", group: "Audiences", title: "Forms & submissions", Page: Forms },
   { path: "/forms/actions", group: "Audiences", title: "After a submission", Page: FormActions },
   { path: "/audiences/clerk", group: "Audiences", title: "Import from Clerk", Page: Clerk },
@@ -90,6 +93,7 @@ export const ROUTES = [
   { path: "/api/get-an-email", group: "API reference", title: "Get an email", Page: ApiGetEmail },
   { path: "/api/contacts", group: "API reference", title: "Contacts", Page: ApiContacts },
   { path: "/api/audiences", group: "API reference", title: "Audiences", Page: ApiAudiences },
+  { path: "/api/list-health", group: "API reference", title: "List health", Page: ApiListHealth },
   { path: "/api/templates", group: "API reference", title: "Templates", Page: ApiTemplates },
   { path: "/api/forms", group: "API reference", title: "Forms & submissions", Page: ApiForms },
   { path: "/api/forms-embed", group: "API reference", title: "Forms embed (public)", Page: ApiFormsEmbed },

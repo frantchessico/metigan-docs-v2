@@ -55,7 +55,13 @@ export default function ApiContacts() {
                       </a>
                       {", or "}
                       <span className="ic">403 Contact limit reached</span>
-                      {" when the plan is full."}
+                      {" when the plan is full. An address that can’t receive mail answers "}
+                      <span className="ic">422</span>
+                      {" with a "}
+                      <a href="#refused" className="lk">
+                        code
+                      </a>
+                      .
                     </p>
                     <p className="lbl" style={{ margin: "22px 0 0", fontWeight: "500", letterSpacing: ".1em", textTransform: "uppercase" }}>
                       Body
@@ -605,7 +611,13 @@ export default function ApiContacts() {
                   {" "}
                   <div>
                     <p className="p" style={{ marginTop: "0" }}>
-                      Up to 10,000 contacts per request. An email already in the audience is updated instead of repeated; bad rows are reported and skipped.
+                      {
+                        "Up to 10,000 contacts per request. An email already in the audience is updated instead of repeated; bad rows are reported and skipped, and so are "
+                      }
+                      <a href="#refused" className="lk">
+                        addresses that can’t receive mail
+                      </a>
+                      .
                     </p>
                     <p className="lbl" style={{ margin: "22px 0 0", fontWeight: "500", letterSpacing: ".1em", textTransform: "uppercase" }}>
                       Body
@@ -1117,6 +1129,95 @@ export default function ApiContacts() {
                     <span className="w">{'"message"'}</span>
                     {": "}
                     <span className="s">{'"timezone must be an IANA name like Africa/Maputo"'}</span>
+                    {"\n}"}
+                  </pre>
+                </div>{" "}
+                <h3 className="h3" id="refused">
+                  Refused addresses
+                </h3>{" "}
+                <p className="p">
+                  {
+                    "Before a contact is created (API, import, form, dashboard or integration), its address is checked. One that already bounced in this workspace, whose domain receives no mail, that is disposable or that misspells a common domain is refused: creating one contact answers "
+                  }
+                  <span className="ic">422</span>
+                  {" with a "}
+                  <span className="ic">code</span>
+                  {", and bulk imports skip the address and report it. Every refusal shows in "}
+                  <a href="/audiences/list-health" className="lk">
+                    List health
+                  </a>
+                  .
+                </p>{" "}
+                <div className="card scroll" style={{ marginTop: "18px", overflow: "hidden" }}>
+                  <table className="err" style={{ width: "100%", borderCollapse: "collapse" }}>
+                    <tbody>
+                      <tr>
+                        <td style={{ width: "34%" }}>
+                          <span className="ic">invalid_email</span>
+                        </td>
+                        <td>
+                          {"Not a valid address, like "}
+                          <span className="ic">ana@</span>.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span className="ic">email_bounced</span>
+                        </td>
+                        <td>The address bounced before in this workspace and can’t receive messages.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span className="ic">domain_no_mx</span>
+                        </td>
+                        <td>The domain doesn’t exist or receives no email.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span className="ic">disposable_email</span>
+                        </td>
+                        <td>A temporary (disposable) mailbox.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span className="ic">email_typo</span>
+                        </td>
+                        <td>
+                          {"A misspelt common domain, like "}
+                          <span className="ic">gmial.com</span>
+                          {". "}
+                          <span className="ic">suggestion</span>
+                          {" has the probable address."}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>{" "}
+                <div className="card" style={{ marginTop: "16px", overflow: "hidden" }}>
+                  <div className="bar">
+                    <span className="tab on">Response</span>
+                    <span style={{ flex: "1" }}></span>
+                    <span className="sc bad" style={{ height: "18px", padding: "0 6px", marginRight: "6px" }}>
+                      422
+                    </span>
+                  </div>{" "}
+                  <pre className="code sm">
+                    {"{\n  "}
+                    <span className="w">{'"success"'}</span>
+                    {": "}
+                    <span className="k">{"false"}</span>
+                    {",\n  "}
+                    <span className="w">{'"code"'}</span>
+                    {": "}
+                    <span className="s">{'"email_typo"'}</span>
+                    {",\n  "}
+                    <span className="w">{'"error"'}</span>
+                    {": "}
+                    <span className="s">{'"This email does not receive messages. Did you mean ana@gmail.com?"'}</span>
+                    {",\n  "}
+                    <span className="w">{'"suggestion"'}</span>
+                    {": "}
+                    <span className="s">{'"ana@gmail.com"'}</span>
                     {"\n}"}
                   </pre>
                 </div>{" "}

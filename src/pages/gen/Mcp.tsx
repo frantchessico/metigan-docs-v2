@@ -48,7 +48,7 @@ export default function Mcp() {
                   <span className="lbl">server URL, Streamable HTTP</span>
                 </div>{" "}
                 <div className="card stat">
-                  <span className="num">117</span>
+                  <span className="num">123</span>
                   <span className="lbl">tools: sending, inbox, contacts, campaigns, templates, domains, webhooks, reports</span>
                 </div>{" "}
               </div>{" "}
@@ -141,7 +141,7 @@ export default function Mcp() {
                         <span className="chip gr">Read only</span>
                       </td>
                       <td>Look things up: sends, inbox, contacts, campaigns, templates, domains, webhooks and reports. Never sends or changes anything.</td>
-                      <td>55</td>
+                      <td>58</td>
                     </tr>
                     <tr>
                       <td>
@@ -154,8 +154,8 @@ export default function Mcp() {
                       <td>
                         <span className="chip ok">Full access</span>
                       </td>
-                      <td>Everything: contacts and audiences, campaigns, templates, senders and domains, receiving, webhooks and workflows.</td>
-                      <td>117</td>
+                      <td>Everything: contacts and audiences, campaigns, templates, senders and domains, receiving, webhooks and workflows, list health.</td>
+                      <td>123</td>
                     </tr>
                   </tbody>
                 </table>{" "}
@@ -756,6 +756,88 @@ export default function Mcp() {
                   </tbody>
                 </table>{" "}
               </div>{" "}
+              <h3 className="h3" id="list-health">
+                {"List health "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  6
+                </span>
+              </h3>{" "}
+              <p className="p">
+                {"See "}
+                <a href="/audiences/list-health" style={{ color: "#D2C0FF" }}>
+                  List health
+                </a>
+                {". The AI only cleans the list, restores or removes contacts when you ask it to: without "}
+                <span className="ic">confirm: true</span>
+                {
+                  " these tools only show what would happen. When a marketing send is held for a cleanup, the AI tells you and asks instead of cleaning on its own."
+                }
+              </p>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">get_list_health</span>
+                      </td>
+                      <td>Get list health: clean or blocked, contacts that hold sending, removals, sender blocks, refused addresses</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_contact_removals</span>
+                      </td>
+                      <td>List contact removals, by reason</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_inactive_contacts</span>
+                      </td>
+                      <td>List inactive contacts (no open or click in N months)</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">clean_list</span>
+                      </td>
+                      <td>
+                        {"Clean the list (with "}
+                        <span className="ic">confirm</span>)
+                      </td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">restore_contact</span>
+                      </td>
+                      <td>
+                        {"Restore a removed contact (with "}
+                        <span className="ic">confirm</span>)
+                      </td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">remove_inactive_contacts</span>
+                      </td>
+                      <td>
+                        {"Remove inactive contacts (with "}
+                        <span className="ic">confirm</span>)
+                      </td>
+                      <td>Full access</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
               <h3 className="h3">
                 {"Campaigns, A/B tests and scheduled emails "}
                 <span className="lbl" style={{ marginLeft: "6px" }}>
@@ -1285,7 +1367,9 @@ export default function Mcp() {
                     <tr>
                       <td>Explicit confirmation</td>
                       <td>
-                        {"Sending a campaign, cancelling, deleting, merging duplicates, removing a suppression, forwarding and rotating a webhook secret need "}
+                        {
+                          "Sending a campaign, cancelling, deleting, merging duplicates, removing a suppression, cleaning the list, restoring or removing contacts, forwarding and rotating a webhook secret need "
+                        }
                         <span className="ic">confirm: true</span>. Without it, deletes only report what they would do.
                       </td>
                     </tr>
@@ -1296,6 +1380,13 @@ export default function Mcp() {
                         {" needs the recipient count from "}
                         <span className="ic">estimate_campaign_recipients</span>
                         {" and is refused if the audience changed. Times need a time zone."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>List cleanup</td>
+                      <td>
+                        {"The AI never cleans the list or removes contacts unless you ask. If a marketing send is refused with "}
+                        <span className="ic">list_cleanup_required</span>, or a campaign would wait for a cleanup, it tells you and asks.
                       </td>
                     </tr>
                     <tr>

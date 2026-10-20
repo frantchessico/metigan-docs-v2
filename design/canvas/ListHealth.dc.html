@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>List health · Metigan Docs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060509}
+a{color:inherit;text-decoration:none}
+.page{background:#060509;color:#F4F2F8;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.silver{background:linear-gradient(180deg,#FFFFFF 30%,#A7A2B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:18px;border:1px solid transparent;background:linear-gradient(180deg,#0E0C15,#0A0910) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02)) border-box}
+.ic{font-family:'JetBrains Mono',monospace;font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:#E4DAFF}
+.lbl{font-size:12px;color:#6F6A80}
+.crumb{font-size:13px;color:#6F6A80}
+.h1{margin:16px 0 0;font-size:46px;font-weight:500;letter-spacing:-0.045em}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.75;font-weight:300;color:#A6A1B5}
+.p{margin:14px 0 0;font-size:15.5px;line-height:1.75;font-weight:300;color:#C9C5D6}
+.h2{margin:52px 0 0;font-size:24px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF}
+.h3{margin:28px 0 0;font-size:16px;font-weight:500;color:#FFFFFF}
+.tab{height:28px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;font-size:12.5px;color:#8D899C}
+.tab.on{background:rgba(255,255,255,.07);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:4px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{margin:0;padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#A9A5B6;white-space:pre;overflow-x:auto}
+.k{color:#CDB8FF}.s{color:#9EE6C4}.c{color:#4E4A5C}.w{color:#FFFFFF}.v{color:#FDBA74}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.num{font-size:26px;font-weight:500;letter-spacing:-0.03em}
+.call{margin-top:20px;display:flex;gap:12px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.65;font-weight:300}
+.tip{background:rgba(52,211,153,.07);box-shadow:inset 0 0 0 1px rgba(126,230,190,.2);color:#C9EFE0}
+.warn{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 1px rgba(252,211,77,.22);color:#F5E3B5}
+.info{background:rgba(159,103,255,.08);box-shadow:inset 0 0 0 1px rgba(183,156,255,.22);color:#E4DAFF}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:12px 16px;text-align:left;font-size:12px;font-weight:500;color:#8D899C;background:rgba(255,255,255,.02)}
+.tbl td{padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6;vertical-align:top}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:#7EE6BE;background:rgba(52,211,153,.1)}.chip.bad{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.chip.amb{color:#FCD34D;background:rgba(251,191,36,.1)}.chip.vi{color:#D2C0FF;background:rgba(159,103,255,.12)}.chip.gr{color:#B9B5C6;background:rgba(255,255,255,.06)}
+.m{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:22px;padding:0 7px;border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+.m.get{color:#7EE6BE;background:rgba(52,211,153,.1)}.m.post{color:#D2C0FF;background:rgba(159,103,255,.14)}
+.m.put{color:#FCD34D;background:rgba(251,191,36,.1)}.m.del{color:#FCA5A5;background:rgba(248,113,113,.1)}
+.route{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;font-weight:300;color:#C9C5D6}
+.route:first-child{border-top:0}
+.route code{font-family:'JetBrains Mono',monospace;font-size:13px;color:#FFFFFF;min-width:290px}
+.lk{color:#D2C0FF}
+.toc-a{display:block;padding:6px 0 6px 14px;font-size:13px;color:#8D899C;box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.toc-a.on{color:#FFFFFF}
+.pager{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:13px;color:#A9A5B6}
+@media (max-width:1100px){.toc{display:none!important}}
+@media (max-width:800px){.side{display:none!important}}
+</style>
+</helmet>
+<div class="page">
+  <dc-import name="Header" section="guides" hint-size="100%,64px"></dc-import>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; max-width: 1440px; margin: 0 auto">
+    <div class="side" style="flex: none"><dc-import name="Sidebar" active="list-health" hint-size="264px,1900px"></dc-import></div>
+    <main style="flex: 999 1 560px; min-width: 0; padding: 40px 56px 96px; box-sizing: border-box">
+      <div style="max-width: 760px">
+        <nav aria-label="Breadcrumb" class="crumb">Audiences <span style="margin: 0 6px">/</span> <span style="color: #D6D3E0">List health</span></nav>
+        <h1 class="h1"><span class="silver">List health</span></h1>
+        <p class="lead">Metigan keeps addresses that can&#8217;t receive mail out of your audiences. A contact leaves only when the fault is the address&#8217;s own; when a receiver refuses your sender, nobody is removed.</p>
+
+        <h2 class="h2" id="bounces">How bounces are sorted</h2>
+        <p class="p">Every failed delivery gets a category from the receiving server&#8217;s reply. The words of the reply count more than its code: a <span class="ic">5.7.1</span> that names a block list is a refusal of your sender, not a bad address.</p>
+        <div class="card" style="margin-top: 18px; overflow-x: auto"><table class="tbl"><thead><tr><th style="width: 18%">Category</th><th style="width: 40%">What happened</th><th>What Metigan does</th></tr></thead><tbody>
+          <tr><td><span class="chip bad">invalid</span></td><td>The address or its domain doesn&#8217;t exist, or the account is disabled. <span class="ic">550 5.1.1 User unknown</span>, <span class="ic">Host or domain name not found</span>.</td><td>Suppresses the address at once and removes its contacts.</td></tr>
+          <tr><td><span class="chip amb">temporary</span></td><td>Mailbox full, server down, rate limited. <span class="ic">452 4.2.2 Mailbox full</span>, <span class="ic">421 Try again later</span>.</td><td>Counts it. 3 in 30 days suppress the address for 30 days and remove its contacts.</td></tr>
+          <tr><td><span class="chip vi">sender_block</span></td><td>The receiver refused your sending IP or domain: a block list, reputation, SPF/DKIM/DMARC or policy. <span class="ic">550 5.7.1 … blocked using Spamhaus</span>.</td><td>Never suppresses, never touches the contact. It shows under sender blocks: check your domain, the address is fine.</td></tr>
+          <tr><td><span class="chip gr">undetermined</span></td><td>A permanent failure no rule recognises. <span class="ic">550 Requested action not taken</span>.</td><td>Treated like a temporary one, so a doubt never deletes a contact.</td></tr>
+        </tbody></table></div>
+        <p class="p">The suppression list shows each bounce&#8217;s <span class="ic">category</span>.</p>
+
+        <h2 class="h2" id="removal">Removed contacts</h2>
+        <p class="p">When an address is suppressed for a bounce, its contacts leave <b style="font-weight: 500; color: #FFFFFF">every</b> audience of the workspace. A copy is kept for 90 days and your endpoint gets the <a href="Webhooks.dc.html#contact-removed" class="lk">contact.removed</a> webhook.</p>
+        <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div class="card" style="padding: 20px"><b style="font-weight: 500">Restore</b><p class="p" style="font-size: 14px">If the address works again (it was fixed, or removed by mistake), restore the removal: its contacts go back to their audiences and the suppression is lifted. Lifting a bounce suppression by hand does the same.</p></div>
+          <div class="card" style="padding: 20px"><b style="font-weight: 500">Once</b><p class="p" style="font-size: 14px">An address that bounces again after a restore is removed for good: that removal says <span class="ic">restorable: false</span>.</p></div>
+        </div>
+        <p class="p">Removals have a <span class="ic">reason</span>: <span class="ic">bounce_invalid</span>, <span class="ic">bounce_soft</span>, <span class="ic">cleanup</span> or <span class="ic">inactive</span>.</p>
+
+        <h2 class="h2" id="hold">When marketing waits</h2>
+        <p class="p">If your audiences still hold addresses that bounced (for example from an old import), the list needs a cleanup and marketing mail waits:</p>
+        <div class="card" style="margin-top: 18px; overflow-x: auto"><table class="tbl"><thead><tr><th style="width: 40%">Send</th><th>While the list needs a cleanup</th></tr></thead><tbody>
+          <tr><td>Campaigns, schedules, sequences, A/B tests</td><td>Wait, with the reason <span class="ic">List cleanup required</span>, and start by themselves after the cleanup. A send already under way finishes.</td></tr>
+          <tr><td>API with <span class="ic">type: "marketing"</span>, dashboard composer</td><td>Refused with <a href="ApiSend.dc.html" class="lk">409 list_cleanup_required</a>.</td></tr>
+          <tr><td>Transactional, OTP, system email</td><td>Never wait.</td></tr>
+        </tbody></table></div>
+        <p class="p">Clean the list in <b style="font-weight: 500; color: #FFFFFF">Contacts → List health</b> or with <a href="ApiListHealth.dc.html#clean" class="lk">POST /api/v1/list-health/clean</a>. Every removed contact can be restored for 90 days.</p>
+
+        <h2 class="h2" id="entry">Addresses refused at entry</h2>
+        <p class="p">Contacts added by a form, an import, the API, the dashboard or an integration are checked first. An address is refused when it already bounced in this workspace, its domain receives no mail, it is disposable, or it misspells a common domain (<span class="ic">ana@gmial.com</span>, with the suggestion <span class="ic">ana@gmail.com</span>). Creating one contact by API answers <span class="ic">422</span> with the code (<a href="ApiContacts.dc.html#refused" class="lk">codes</a>); imports skip the address and report it.</p>
+
+        <h2 class="h2" id="inactive">Inactive contacts</h2>
+        <p class="p">List health also shows who never engages: contacts that got at least 3 emails in the last months and opened or clicked none. Nothing happens to them unless you remove them; they too can be restored for 90 days.</p>
+
+        <h2 class="h2" id="ai">With an AI assistant</h2>
+        <p class="p">The <a href="Mcp.dc.html#list-health" class="lk">MCP server</a> lets an assistant read the report, list removals and inactive contacts. Cleaning, restoring and removing need a full-access key and <span class="ic">confirm: true</span>, and an assistant only does them when you ask.</p>
+
+        <h2 class="h2" id="routes">All routes</h2>
+        <div class="card" style="margin-top: 18px; overflow: hidden">
+          <div class="route"><span class="m get">GET</span><code>/api/v1/list-health</code><span>Report</span></div>
+          <div class="route"><span class="m get">GET</span><code>/api/v1/list-health/dirty</code><span>Contacts that hold sending</span></div>
+          <div class="route"><span class="m post">POST</span><code>/api/v1/list-health/clean</code><span>Clean the list</span></div>
+          <div class="route"><span class="m get">GET</span><code>/api/v1/list-health/removals</code><span>Removed addresses</span></div>
+          <div class="route"><span class="m post">POST</span><code>/api/v1/list-health/removals/{id}/restore</code><span>Restore one</span></div>
+          <div class="route"><span class="m get">GET</span><code>/api/v1/list-health/inactive</code><span>Inactive contacts</span></div>
+          <div class="route"><span class="m post">POST</span><code>/api/v1/list-health/inactive/remove</code><span>Remove inactive contacts</span></div>
+        </div>
+        <p class="p">Request and response details are in the <a href="ApiListHealth.dc.html" class="lk">API reference</a>.</p>
+
+        <div class="pager"><a href="Audiences.dc.html">← Audiences</a><a href="Forms.dc.html">Forms →</a></div>
+      </div>
+    </main>
+    <aside class="toc" style="width: 232px; flex: none; padding: 40px 28px 40px 0; box-sizing: border-box">
+      <p class="lbl" style="margin: 0 0 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase">On this page</p>
+      <a href="#bounces" class="toc-a on">How bounces are sorted</a><a href="#removal" class="toc-a">Removed contacts</a><a href="#hold" class="toc-a">When marketing waits</a><a href="#entry" class="toc-a">Addresses refused at entry</a><a href="#inactive" class="toc-a">Inactive contacts</a><a href="#ai" class="toc-a">With an AI assistant</a><a href="#routes" class="toc-a">All routes</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

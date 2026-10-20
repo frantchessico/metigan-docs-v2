@@ -93,6 +93,18 @@ export default function Webhooks() {
                       <td>A contact was removed.</td>
                     </tr>
                     <tr>
+                      <td className="evn">contact.removed</td>
+                      <td>
+                        {
+                          "List health removed an address from all your audiences: it bounced, a list cleanup ran, or you removed it as inactive. Restorable for 90 days. See "
+                        }
+                        <a href="#contact-removed" style={{ color: "#D2C0FF" }}>
+                          payload
+                        </a>
+                        .
+                      </td>
+                    </tr>
+                    <tr>
                       <td className="evn">form.submitted</td>
                       <td>
                         {"Someone answered one of your forms: hosted page, embed, HTML post or API. See "}
@@ -571,6 +583,178 @@ export default function Webhooks() {
                   </tbody>
                 </table>
               </div>{" "}
+              <h2 className="h2" id="contact-removed">
+                contact.removed
+              </h2>{" "}
+              <p className="p">
+                {"Sent once per address when "}
+                <a href="/audiences/list-health" style={{ color: "#D2C0FF" }}>
+                  list health
+                </a>
+                {
+                  " takes it out of every audience of the workspace. A copy of the contacts is kept for 90 days. A refusal of your sender (block list, reputation, SPF/DKIM/DMARC) never removes anyone, so it never fires this event."
+                }
+              </p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <div style={{ display: "flex", alignItems: "center", gap: "4px", padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
+                  <span className="tab on">contact.removed</span>
+                  <span style={{ flex: "1" }}></span>
+                  <Copy className="lbl" style={{ marginRight: "6px" }}>
+                    Copy
+                  </Copy>
+                </div>{" "}
+                <pre className="code">
+                  {"{\n  "}
+                  <span className="s">{'"event"'}</span>
+                  {": "}
+                  <span className="s">{'"contact.removed"'}</span>
+                  {",\n  "}
+                  <span className="s">{'"messageId"'}</span>
+                  {": "}
+                  <span className="s">{'"6ad3a91c2be4f10012cd5e71"'}</span>
+                  {",\n  "}
+                  <span className="s">{'"data"'}</span>
+                  {": {\n    "}
+                  <span className="w">{'"email"'}</span>
+                  {": "}
+                  <span className="s">{'"jane@exmaple.com"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"reason"'}</span>
+                  {": "}
+                  <span className="s">{'"bounce_invalid"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"category"'}</span>
+                  {": "}
+                  <span className="s">{'"invalid"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"code"'}</span>
+                  {": "}
+                  <span className="s">{'"5.1.1"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"diagnostic"'}</span>
+                  {": "}
+                  <span className="s">{'"550 5.1.1 <jane@exmaple.com>: Recipient address rejected: User unknown"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"audiences"'}</span>
+                  {": ["}
+                  <span className="s">{'"Newsletter"'}</span>
+                  {", "}
+                  <span className="s">{'"Customers"'}</span>
+                  {"],\n    "}
+                  <span className="w">{'"contacts"'}</span>
+                  {": "}
+                  <span className="v">{"2"}</span>
+                  {",\n    "}
+                  <span className="w">{'"removalId"'}</span>
+                  {": "}
+                  <span className="s">{'"6ad3a91c2be4f10012cd5e71"'}</span>
+                  {",\n    "}
+                  <span className="w">{'"restorable"'}</span>
+                  {": "}
+                  <span className="k">{"true"}</span>
+                  {",\n    "}
+                  <span className="w">{'"timestamp"'}</span>
+                  {": "}
+                  <span className="s">{'"2026-01-15T12:00:00Z"'}</span>
+                  {"\n  },\n  "}
+                  <span className="s">{'"timestamp"'}</span>
+                  {": 1768478400000\n}"}
+                </pre>{" "}
+              </div>{" "}
+              <div className="card" style={{ marginTop: "18px", overflowX: "auto" }}>
+                <table className="ev" style={{ width: "100%", borderCollapse: "collapse" }}>
+                  <thead>
+                    <tr>
+                      <th>Field</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="evn">email</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>The address that was removed.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">reason</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        <span className="ic">bounce_invalid</span>
+                        {" (the address or domain does not exist), "}
+                        <span className="ic">bounce_soft</span>
+                        {" (it kept failing temporarily: 3 times in 30 days), "}
+                        <span className="ic">cleanup</span>
+                        {" (you cleaned the list) or "}
+                        <span className="ic">inactive</span>
+                        {" (you removed it as inactive)."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">category</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"The bounce category: "}
+                        <span className="ic">invalid</span>
+                        {", "}
+                        <span className="ic">temporary</span>
+                        {" or "}
+                        <span className="ic">undetermined</span>
+                        {". Empty for "}
+                        <span className="ic">inactive</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">code</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"The enhanced status code of the bounce, for example "}
+                        <span className="ic">5.1.1</span>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">diagnostic</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>The receiving server’s reply.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">audiences</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string[]</td>
+                      <td>The names of the audiences it was in.</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">contacts</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>number</td>
+                      <td>How many contacts were removed (one per audience).</td>
+                    </tr>
+                    <tr>
+                      <td className="evn">removalId</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>
+                        {"Pass it to "}
+                        <a href="/api/list-health#restore" style={{ color: "#D2C0FF" }}>
+                          restore
+                        </a>
+                        {" to bring the contacts back."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">restorable</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>boolean</td>
+                      <td>
+                        <span className="ic">false</span>
+                        {" when the address bounced again after an earlier restore: it can’t be restored twice."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="evn">timestamp</td>
+                      <td style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12.5px", color: "#8D899C", whiteSpace: "nowrap" }}>string</td>
+                      <td>When it was removed, RFC 3339 in UTC.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>{" "}
               <h2 className="h2" id="verify">
                 Verify the signature
               </h2>{" "}
@@ -687,6 +871,9 @@ export default function Webhooks() {
             </TocA>
             <TocA href="#automation-triggered" className="toc-a">
               automation.triggered
+            </TocA>
+            <TocA href="#contact-removed" className="toc-a">
+              contact.removed
             </TocA>
             <TocA href="#verify" className="toc-a">
               Verify the signature

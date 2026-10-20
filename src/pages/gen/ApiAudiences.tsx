@@ -508,7 +508,7 @@ export default function ApiAudiences() {
               </section>{" "}
               <div className="pager">
                 <a href="/api/contacts">← Contacts</a>
-                <a href="/api/templates">Templates →</a>
+                <a href="/api/list-health">List health →</a>
               </div>{" "}
             </div>{" "}
           </main>{" "}
