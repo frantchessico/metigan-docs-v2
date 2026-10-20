@@ -36,6 +36,7 @@ export default function Mcp() {
                   ["tools", "Tools"],
                   ["limits", "Limits"],
                   ["safety", "Safety"],
+                  ["not-yet", "Not available yet"],
                 ]}
               />{" "}
               <div style={{ marginTop: "22px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px" }}>
@@ -47,8 +48,8 @@ export default function Mcp() {
                   <span className="lbl">server URL, Streamable HTTP</span>
                 </div>{" "}
                 <div className="card stat">
-                  <span className="num">19</span>
-                  <span className="lbl">tools: sending, inbox, auto-replies, contacts, results, domains</span>
+                  <span className="num">117</span>
+                  <span className="lbl">tools: sending, inbox, contacts, campaigns, templates, domains, webhooks, reports</span>
                 </div>{" "}
               </div>{" "}
               <h2 className="h2" id="connect">
@@ -139,22 +140,22 @@ export default function Mcp() {
                       <td>
                         <span className="chip gr">Read only</span>
                       </td>
-                      <td>Look things up: sends, inbox, auto-replies, contacts, campaigns, domains. Never sends.</td>
-                      <td>13</td>
+                      <td>Look things up: sends, inbox, contacts, campaigns, templates, domains, webhooks and reports. Never sends or changes anything.</td>
+                      <td>55</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="chip vi">Sending only</span>
                       </td>
-                      <td>Send, answer the inbox and follow its own sends.</td>
-                      <td>6</td>
+                      <td>Send, answer the inbox, check a From address and follow its own sends. No campaigns, no forwarding of inbox mail.</td>
+                      <td>10</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="chip ok">Full access</span>
                       </td>
-                      <td>Everything, including organizing the inbox, auto-replies and contacts.</td>
-                      <td>19</td>
+                      <td>Everything: contacts and audiences, campaigns, templates, senders and domains, receiving, webhooks and workflows.</td>
+                      <td>117</td>
                     </tr>
                   </tbody>
                 </table>{" "}
@@ -173,17 +174,31 @@ export default function Mcp() {
                 >
                   <path d="M5 12l4 4 10-10" />
                 </svg>
-                <span>Start with a read-only key. Give the AI a sending key only when you want it to send.</span>
+                <span>
+                  Start with a read-only key. Give the AI a sending key only when you want it to send. A narrow key also keeps the tool list short, which helps
+                  clients that cap or struggle with many tools.
+                </span>
               </div>{" "}
               <h2 className="h2" id="tools">
                 Tools
               </h2>{" "}
-              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+              <p className="p">
+                {"The AI only sees the tools its key allows. Any address on a verified domain can send, with no sender registered for it: "}
+                <span className="ic">check_sender</span>
+                {" tells apart the domain's DNS, the registered sender and whether the address can actually send."}
+              </p>{" "}
+              <h3 className="h3">
+                {"Sending and results "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  8
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
                 {" "}
                 <table className="tbl">
                   <thead>
                     <tr>
-                      <th style={{ width: "34%" }}>Tool</th>
+                      <th style={{ width: "38%" }}>Tool</th>
                       <th>Does</th>
                       <th style={{ width: "18%" }}>Needs</th>
                     </tr>
@@ -193,90 +208,353 @@ export default function Mcp() {
                       <td>
                         <span className="ic">send_email</span>
                       </td>
-                      <td>Send an email to up to 50 recipients, with dry_run</td>
+                      <td>Send an email</td>
                       <td>Sending</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">reply_to_thread</span>
                       </td>
-                      <td>Answer an inbox conversation, threaded</td>
+                      <td>Reply to a conversation</td>
                       <td>Sending</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">get_email</span>
                       </td>
-                      <td>Status and events of a sent email</td>
+                      <td>Get a sent email</td>
                       <td>Every key</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">list_emails</span>
                       </td>
-                      <td>Recent sends, filtered by status or words</td>
+                      <td>List sent emails</td>
                       <td>Every key</td>
                     </tr>
                     <tr>
                       <td>
-                        <span className="ic">list_senders</span>
+                        <span className="ic">get_send_by_idempotency_key</span>
                       </td>
-                      <td>Addresses you can send from</td>
+                      <td>Find a send by idempotency key</td>
+                      <td>Every key</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">resend_email</span>
+                      </td>
+                      <td>Resend an email</td>
+                      <td>Sending</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">validate_email_content</span>
+                      </td>
+                      <td>Validate email content</td>
                       <td>Every key</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">get_account</span>
                       </td>
-                      <td>Plan, key permission, usage and MCP limits</td>
+                      <td>Get account</td>
+                      <td>Every key</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Senders and sending domains "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  10
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">list_senders</span>
+                      </td>
+                      <td>List senders</td>
                       <td>Every key</td>
                     </tr>
                     <tr>
                       <td>
+                        <span className="ic">check_sender</span>
+                      </td>
+                      <td>Check a From address</td>
+                      <td>Every key</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_sender</span>
+                      </td>
+                      <td>Register a sender</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_sender</span>
+                      </td>
+                      <td>Rename a sender</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_sender</span>
+                      </td>
+                      <td>Delete a sender</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_domains</span>
+                      </td>
+                      <td>List sending domains</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_domain</span>
+                      </td>
+                      <td>Get a sending domain</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">add_domain</span>
+                      </td>
+                      <td>Add a sending domain</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_domain</span>
+                      </td>
+                      <td>Delete a sending domain</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">check_domain</span>
+                      </td>
+                      <td>Check a domain's DNS</td>
+                      <td>Full access</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Receiving and settings "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  11
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">list_receiving_addresses</span>
+                      </td>
+                      <td>List receiving domains and addresses</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_inbox_address</span>
+                      </td>
+                      <td>Create a receiving address</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_inbox_address</span>
+                      </td>
+                      <td>Delete a receiving address</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">add_receiving_domain</span>
+                      </td>
+                      <td>Add a receiving domain</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">verify_receiving_domain</span>
+                      </td>
+                      <td>Check a receiving domain's MX</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_receiving_domain</span>
+                      </td>
+                      <td>Delete a receiving domain</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">connect_mailbox</span>
+                      </td>
+                      <td>Connect an existing mailbox</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">test_mailbox_connection</span>
+                      </td>
+                      <td>Test a connected mailbox</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">check_reply_path</span>
+                      </td>
+                      <td>Check where replies land</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_mail_settings</span>
+                      </td>
+                      <td>Get workspace mail settings</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_mail_settings</span>
+                      </td>
+                      <td>Update workspace mail settings</td>
+                      <td>Full access</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Inbox "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  9
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
                         <span className="ic">list_threads</span>
                       </td>
-                      <td>
-                        {"Inbox conversations by folder (addresses behind the "}
-                        <a href="/inbox#lock" style={{ color: "#D2C0FF" }}>
-                          inbox lock
-                        </a>
-                        {" are left out unless the owner allows the MCP server)"}
-                      </td>
+                      <td>List inbox conversations</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">get_thread</span>
                       </td>
-                      <td>A conversation with its messages</td>
+                      <td>Get a conversation</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">update_thread</span>
                       </td>
-                      <td>Archive, mark read, spam or trash</td>
+                      <td>Organize a conversation</td>
                       <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">forward_message</span>
+                      </td>
+                      <td>Forward a received message</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_attachments</span>
+                      </td>
+                      <td>List a conversation's files</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_attachment</span>
+                      </td>
+                      <td>Download a received file</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_message_headers</span>
+                      </td>
+                      <td>Get a received message's headers</td>
+                      <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">get_autoreplies</span>
                       </td>
-                      <td>The inbox’s auto-reply rules and what they sent</td>
+                      <td>Get inbox auto-replies</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
                         <span className="ic">set_autoreply</span>
                       </td>
-                      <td>Set, switch or delete an address’s auto-reply</td>
+                      <td>Set an inbox auto-reply</td>
                       <td>Full access</td>
                     </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Contacts, audiences and suppressions "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  29
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     <tr>
                       <td>
                         <span className="ic">find_contact</span>
                       </td>
-                      <td>Look up a contact by email or name</td>
+                      <td>Find a contact</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
@@ -290,43 +568,620 @@ export default function Mcp() {
                       <td>
                         <span className="ic">list_audiences</span>
                       </td>
-                      <td>Audiences and their sizes</td>
+                      <td>List audiences</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
-                        <span className="ic">list_templates</span>
+                        <span className="ic">get_audience</span>
                       </td>
-                      <td>Templates for send_email</td>
+                      <td>Get an audience</td>
                       <td>Read only</td>
                     </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_audience</span>
+                      </td>
+                      <td>Create an audience</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_audience</span>
+                      </td>
+                      <td>Rename an audience</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_audience</span>
+                      </td>
+                      <td>Delete an audience</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_contacts</span>
+                      </td>
+                      <td>List contacts</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">export_contacts</span>
+                      </td>
+                      <td>Export contacts (page)</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_contact</span>
+                      </td>
+                      <td>Get a contact and its consent</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">import_contacts</span>
+                      </td>
+                      <td>Import contacts</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">add_to_audience</span>
+                      </td>
+                      <td>Add contacts to an audience</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">remove_from_audience</span>
+                      </td>
+                      <td>Remove contacts from an audience</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">subscribe_contact</span>
+                      </td>
+                      <td>Subscribe a contact</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">unsubscribe_contact</span>
+                      </td>
+                      <td>Unsubscribe a contact</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">set_contact_fields</span>
+                      </td>
+                      <td>Set contact fields</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_contact_fields</span>
+                      </td>
+                      <td>List contact fields</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">save_contact_field</span>
+                      </td>
+                      <td>Create or update a custom field</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_contact_field</span>
+                      </td>
+                      <td>Delete a custom field</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_tags</span>
+                      </td>
+                      <td>List contact tags</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">tag_contacts</span>
+                      </td>
+                      <td>Tag or untag contacts</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_tag</span>
+                      </td>
+                      <td>Update or rename a tag</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_tag</span>
+                      </td>
+                      <td>Delete a tag</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">find_duplicate_contacts</span>
+                      </td>
+                      <td>Find duplicate contacts</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">merge_duplicate_contacts</span>
+                      </td>
+                      <td>Merge duplicate contacts</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_suppressions</span>
+                      </td>
+                      <td>List suppressed addresses</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_suppression</span>
+                      </td>
+                      <td>Get a suppression</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">add_suppressions</span>
+                      </td>
+                      <td>Suppress addresses</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">remove_suppression</span>
+                      </td>
+                      <td>Remove a suppression</td>
+                      <td>Full access</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Campaigns, A/B tests and scheduled emails "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  18
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     <tr>
                       <td>
                         <span className="ic">list_campaigns</span>
                       </td>
-                      <td>Campaigns with opens, clicks and bounces</td>
+                      <td>List campaigns</td>
                       <td>Read only</td>
                     </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_scheduled_campaigns</span>
+                      </td>
+                      <td>List scheduled campaigns</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_campaign</span>
+                      </td>
+                      <td>Get a campaign</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">estimate_campaign_recipients</span>
+                      </td>
+                      <td>Estimate campaign recipients</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_campaign_recipients</span>
+                      </td>
+                      <td>Get campaign recipients</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">send_campaign</span>
+                      </td>
+                      <td>Send a campaign</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_scheduled_campaign</span>
+                      </td>
+                      <td>Edit a scheduled campaign</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">cancel_scheduled_campaign</span>
+                      </td>
+                      <td>Cancel a scheduled campaign</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">send_campaign_test</span>
+                      </td>
+                      <td>Send a campaign test</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_ab_tests</span>
+                      </td>
+                      <td>List A/B tests</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_ab_test</span>
+                      </td>
+                      <td>Get an A/B test</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_ab_test</span>
+                      </td>
+                      <td>Create an A/B test</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">select_ab_test_winner</span>
+                      </td>
+                      <td>Select an A/B test winner</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_scheduled_emails</span>
+                      </td>
+                      <td>List scheduled emails</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_scheduled_email</span>
+                      </td>
+                      <td>Get a scheduled email</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">schedule_email</span>
+                      </td>
+                      <td>Schedule an email</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">cancel_scheduled_email</span>
+                      </td>
+                      <td>Cancel a scheduled email</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">retry_scheduled_email</span>
+                      </td>
+                      <td>Retry a failed scheduled email</td>
+                      <td>Full access</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Templates "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  10
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">list_templates</span>
+                      </td>
+                      <td>List templates</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_template</span>
+                      </td>
+                      <td>Get a template</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_template</span>
+                      </td>
+                      <td>Create a template</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_template</span>
+                      </td>
+                      <td>Edit a template</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">duplicate_template</span>
+                      </td>
+                      <td>Duplicate a template</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_template</span>
+                      </td>
+                      <td>Delete a template</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_template_versions</span>
+                      </td>
+                      <td>List template versions</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_template_version</span>
+                      </td>
+                      <td>Get a template version</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">restore_template_version</span>
+                      </td>
+                      <td>Restore a template version</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">render_template</span>
+                      </td>
+                      <td>Render a template</td>
+                      <td>Read only</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Webhooks and workflows "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  15
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span className="ic">list_webhooks</span>
+                      </td>
+                      <td>List webhooks</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_webhook_events</span>
+                      </td>
+                      <td>List webhook events</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_webhook_deliveries</span>
+                      </td>
+                      <td>Get webhook deliveries</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_webhook</span>
+                      </td>
+                      <td>Create a webhook</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_webhook</span>
+                      </td>
+                      <td>Update a webhook</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_webhook</span>
+                      </td>
+                      <td>Delete a webhook</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">test_webhook</span>
+                      </td>
+                      <td>Send a test webhook</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">replay_webhook_delivery</span>
+                      </td>
+                      <td>Replay a webhook delivery</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">rotate_webhook_secret</span>
+                      </td>
+                      <td>Rotate a webhook's signing secret</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">list_workflows</span>
+                      </td>
+                      <td>List workflows</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">get_workflow</span>
+                      </td>
+                      <td>Get a workflow</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">create_workflow</span>
+                      </td>
+                      <td>Create a workflow</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">update_workflow</span>
+                      </td>
+                      <td>Update a workflow</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">set_workflow_status</span>
+                      </td>
+                      <td>Turn a workflow on or off</td>
+                      <td>Full access</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delete_workflow</span>
+                      </td>
+                      <td>Delete a workflow</td>
+                      <td>Full access</td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
+              <h3 className="h3">
+                {"Reports and diagnostics "}
+                <span className="lbl" style={{ marginLeft: "6px" }}>
+                  7
+                </span>
+              </h3>{" "}
+              <div className="card" style={{ marginTop: "12px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th style={{ width: "38%" }}>Tool</th>
+                      <th>Does</th>
+                      <th style={{ width: "18%" }}>Needs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     <tr>
                       <td>
                         <span className="ic">deliverability_summary</span>
                       </td>
-                      <td>Delivery, bounce and complaint rates</td>
+                      <td>Deliverability summary</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
-                        <span className="ic">list_domains</span>
+                        <span className="ic">email_report</span>
                       </td>
-                      <td>Sending domains and their DNS status</td>
+                      <td>Report on one sent email</td>
                       <td>Read only</td>
                     </tr>
                     <tr>
                       <td>
-                        <span className="ic">check_domain</span>
+                        <span className="ic">get_email_timeline</span>
                       </td>
-                      <td>Re-check a domain's DNS now</td>
-                      <td>Full access</td>
+                      <td>Get a sent email's timeline</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">failure_report</span>
+                      </td>
+                      <td>Failure report</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">delivery_by_provider</span>
+                      </td>
+                      <td>Delivery by mailbox provider</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">engagement_report</span>
+                      </td>
+                      <td>Engagement report</td>
+                      <td>Read only</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span className="ic">export_emails</span>
+                      </td>
+                      <td>Export sent emails</td>
+                      <td>Read only</td>
                     </tr>
                   </tbody>
                 </table>{" "}
@@ -339,7 +1194,12 @@ export default function Mcp() {
                 {", "}
                 <span className="ic">quota_exceeded</span>
                 {" or "}
-                <span className="ic">recipient_suppressed</span>, so the AI can fix the call or tell you why.
+                <span className="ic">recipient_suppressed</span>
+                {", a message and a hint, so the AI can fix the call or tell you why. A successful send says it was "}
+                <b style={{ fontWeight: "500", color: "#FFFFFF" }}>queued</b>
+                {", not delivered: "}
+                <span className="ic">get_email</span>
+                {" shows delivery, bounces and opens later."}
               </p>{" "}
               <h2 className="h2" id="limits">
                 Limits
@@ -382,6 +1242,35 @@ export default function Mcp() {
                 </table>{" "}
               </div>{" "}
               <p className="p">Limits count per account. Sends through MCP also use your plan's normal credits and show in your logs like any other send.</p>{" "}
+              <div className="card" style={{ marginTop: "18px", overflow: "hidden" }}>
+                {" "}
+                <table className="tbl">
+                  <tbody>
+                    <tr>
+                      <td style={{ width: "32%" }}>Campaigns</td>
+                      <td>
+                        A campaign sent through MCP counts its eligible recipients against the daily limit (not the per-send one). If it doesn't fit, Metigan
+                        refuses it and says how many are left today.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Attachments</td>
+                      <td>
+                        <span className="ic">send_email</span>
+                        {": up to 10 files and 2 MB in total, inline images with "}
+                        <span className="ic">content_id</span>. Inbox replies: up to 5 files and 1 MB. Bigger files go through the SDK.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Imports and exports</td>
+                      <td>
+                        <span className="ic">import_contacts</span>
+                        {" takes up to 500 rows per call; exports come back in pages (100 contacts, or 1,000 sent emails)."}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>{" "}
+              </div>{" "}
               <h2 className="h2" id="safety">
                 Safety
               </h2>{" "}
@@ -394,17 +1283,45 @@ export default function Mcp() {
                       <td>The send tools are marked as actions that can't be undone, so clients ask you first.</td>
                     </tr>
                     <tr>
+                      <td>Explicit confirmation</td>
+                      <td>
+                        {"Sending a campaign, cancelling, deleting, merging duplicates, removing a suppression, forwarding and rotating a webhook secret need "}
+                        <span className="ic">confirm: true</span>. Without it, deletes only report what they would do.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Campaign estimate</td>
+                      <td>
+                        <span className="ic">send_campaign</span>
+                        {" needs the recipient count from "}
+                        <span className="ic">estimate_campaign_recipients</span>
+                        {" and is refused if the audience changed. Times need a time zone."}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Consent</td>
+                      <td>Someone who unsubscribed is never re-subscribed silently: it needs an explicit consent note. Complaints can't be re-subscribed.</td>
+                    </tr>
+                    <tr>
+                      <td>Locked and private addresses</td>
+                      <td>Addresses behind the inbox lock and private addresses stay hidden, and their mail is never forwarded or exported.</td>
+                    </tr>
+                    <tr>
                       <td>Dry run</td>
                       <td>
                         <span className="ic">send_email</span>
                         {" with "}
                         <span className="ic">dry_run</span>
-                        {" checks the sender, suppressions and limits without sending."}
+                        {" checks the sender, suppressions, limits, template variables, links and attachments without sending."}
                       </td>
                     </tr>
                     <tr>
                       <td>No double sends</td>
-                      <td>The same send repeated within 10 minutes goes out once.</td>
+                      <td>
+                        {"The same send repeated within 10 minutes goes out once. After a timeout, "}
+                        <span className="ic">get_send_by_idempotency_key</span>
+                        {" tells what happened."}
+                      </td>
                     </tr>
                     <tr>
                       <td>Untrusted email text</td>
@@ -441,6 +1358,14 @@ export default function Mcp() {
                   another.
                 </span>
               </div>{" "}
+              <h2 className="h2" id="not-yet">
+                Not available yet
+              </h2>{" "}
+              <p className="p">
+                These aren't features of Metigan today, so the AI can't do them: notes, assignment, labels and snooze in the inbox; saved reply drafts;
+                searching message bodies; forwarding an address to another mailbox; segments; campaign drafts and plain-text or Reply-To per campaign; pausing a
+                campaign in progress; tags on single sends; workflow run history.
+              </p>{" "}
               <div className="pager">
                 <a href="/inbox">← Inbox</a>
                 <a href="/audiences/contacts">Contacts →</a>
@@ -469,6 +1394,9 @@ export default function Mcp() {
             </TocA>
             <TocA href="#safety" className="toc-a">
               Safety
+            </TocA>
+            <TocA href="#not-yet" className="toc-a">
+              Not available yet
             </TocA>{" "}
           </aside>{" "}
         </div>{" "}

@@ -458,6 +458,13 @@ export const INDEX: Entry[] = [
   "page": "MCP server"
  },
  {
+  "title": "Not available yet",
+  "path": "/mcp#not-yet",
+  "group": "AI",
+  "kind": "section",
+  "page": "MCP server"
+ },
+ {
   "title": "Contacts",
   "path": "/audiences/contacts",
   "group": "Audiences",
